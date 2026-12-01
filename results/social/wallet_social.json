@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-20T18:07:17.759293+00:00",
+ "updated_at": "2026-12-01T04:31:57.712816+00:00",
  "rows": [
   {
    "address": "0xe5e702641ea86f4ae6cc3cdaed2b886f976be044",
@@ -6767,21 +6767,6 @@
    "updated_at": "2026-11-20T17:10:11.339482+00:00"
   },
   {
-   "address": "0xff335b2c27f66910e67808382de6a1fd2389321d",
-   "source": "gmgn_rank",
-   "twitter_username": "",
-   "twitter_name": "",
-   "twitter_fans": null,
-   "name": null,
-   "tags": "[\"launchpad_smart\", \"gmgn_go\", \"gmgn\"]",
-   "extra": "{\"pnl_30d\": \"0.2454332854675536\", \"winrate_30d\": 0.10843373493975904, \"realized_profit_30d\": \"37359.77961866682751331659\", \"sources\": [\"dev:1d\", \"dev:7d\", \"dev:30d\"], \"caller_avg_multiplier\": null}",
-   "x_gmgn": null,
-   "x_arkham": null,
-   "x_conflict": null,
-   "x_primary": null,
-   "updated_at": "2026-11-20T17:10:11.339482+00:00"
-  },
-  {
    "address": "0x8282216ef6e5501c23d64820c12eaa6ced9acd0b",
    "source": "gmgn_rank",
    "twitter_username": "",
@@ -6805,21 +6790,6 @@
    "name": null,
    "tags": "[\"gmgn_go\", \"launchpad_smart\", \"gmgn\"]",
    "extra": "{\"pnl_30d\": \"0.7192069177162502\", \"winrate_30d\": 0.5581395348837209, \"realized_profit_30d\": \"18431.50830505209144358226\", \"sources\": [\"dev:1d\", \"dev:7d\", \"dev:30d\"], \"caller_avg_multiplier\": null}",
-   "x_gmgn": null,
-   "x_arkham": null,
-   "x_conflict": null,
-   "x_primary": null,
-   "updated_at": "2026-11-20T17:10:11.339482+00:00"
-  },
-  {
-   "address": "0xba30aefa3a84e40c8ed047b110761ac10d0b4c1c",
-   "source": "gmgn_rank",
-   "twitter_username": "",
-   "twitter_name": "",
-   "twitter_fans": null,
-   "name": null,
-   "tags": "[\"launchpad_smart\", \"gmgn\", \"gmgn_go\"]",
-   "extra": "{\"pnl_30d\": \"0.0401687685074874\", \"winrate_30d\": 0.1853932584269663, \"realized_profit_30d\": \"8707.8841650255970493397\", \"sources\": [\"dev:1d\", \"dev:7d\", \"dev:30d\"], \"caller_avg_multiplier\": null}",
    "x_gmgn": null,
    "x_arkham": null,
    "x_conflict": null,
@@ -7090,21 +7060,6 @@
    "name": null,
    "tags": "[\"launchpad_smart\", \"gmgn\"]",
    "extra": "{\"pnl_30d\": \"0.1859592672214604\", \"winrate_30d\": 0.5039370078740157, \"realized_profit_30d\": \"3577.77516245734944929748\", \"sources\": [\"dev:1d\", \"dev:7d\"], \"caller_avg_multiplier\": null}",
-   "x_gmgn": null,
-   "x_arkham": null,
-   "x_conflict": null,
-   "x_primary": null,
-   "updated_at": "2026-11-20T17:10:11.339482+00:00"
-  },
-  {
-   "address": "0x5671931edf52097bee96b8d791b3cb4d06510da4",
-   "source": "gmgn_rank",
-   "twitter_username": "",
-   "twitter_name": "",
-   "twitter_fans": null,
-   "name": null,
-   "tags": "[\"launchpad_smart\", \"smart_degen\", \"gmgn\"]",
-   "extra": "{\"pnl_30d\": \"0.0886585558688954\", \"winrate_30d\": 0.5, \"realized_profit_30d\": \"140.14385497934666584881\", \"sources\": [\"dev:1d\", \"dev:7d\", \"dev:30d\"], \"caller_avg_multiplier\": null}",
    "x_gmgn": null,
    "x_arkham": null,
    "x_conflict": null,
@@ -19907,21 +19862,6 @@
    "updated_at": "2026-11-20T17:10:11.339482+00:00"
   },
   {
-   "address": "0x102f56db39b388640a2c9f3e9bf4a43791c649bf",
-   "source": "gmgn_rank",
-   "twitter_username": "",
-   "twitter_name": "",
-   "twitter_fans": null,
-   "name": null,
-   "tags": "[\"smart_degen\", \"gmgn\"]",
-   "extra": "{\"pnl_30d\": \"-0.0094588399180945\", \"winrate_30d\": 0.5, \"realized_profit_30d\": \"-26.97784313835973843143\", \"sources\": [\"smart_degen:1d\", \"smart_degen:7d\"], \"caller_avg_multiplier\": null}",
-   "x_gmgn": null,
-   "x_arkham": null,
-   "x_conflict": null,
-   "x_primary": null,
-   "updated_at": "2026-11-20T17:10:11.339482+00:00"
-  },
-  {
    "address": "0x2b73c5d32482988b92d9bf2bdda2f077af8848b5",
    "source": "gmgn_rank",
    "twitter_username": "",
@@ -22105,21 +22045,6 @@
    "name": null,
    "tags": "[\"launchpad_smart\", \"gmgn\"]",
    "extra": "{\"pnl_30d\": \"1.4742284226721431\", \"winrate_30d\": 1, \"realized_profit_30d\": \"863.73816920033055822187\", \"sources\": [\"dev:1d\", \"dev:7d\", \"dev:30d\"], \"caller_avg_multiplier\": null}",
-   "x_gmgn": null,
-   "x_arkham": null,
-   "x_conflict": null,
-   "x_primary": null,
-   "updated_at": "2026-11-20T17:10:11.339482+00:00"
-  },
-  {
-   "address": "0xca227657b0ffc755cccf9f063cc430d1d663ae8c",
-   "source": "gmgn_rank",
-   "twitter_username": "",
-   "twitter_name": "",
-   "twitter_fans": null,
-   "name": null,
-   "tags": "[\"launchpad_smart\", \"fomo\", \"smart_degen\", \"gmgn\", \"axiom\"]",
-   "extra": "{\"pnl_30d\": \"0.0560733899859246\", \"winrate_30d\": 0.2727272727272727, \"realized_profit_30d\": \"3421.12964700861421328912\", \"sources\": [\"dev:30d\"], \"caller_avg_multiplier\": null}",
    "x_gmgn": null,
    "x_arkham": null,
    "x_conflict": null,

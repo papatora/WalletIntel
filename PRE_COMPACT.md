@@ -2225,3 +2225,38 @@ lain — JANGAN disentuh).
 - scores VPS: menunggu analyze pass penuh pasca fix S-59b/c + ingest;
   pantau delta berikutnya.
 - ZAI masih habis (watchdog LLM diam) — recharge user.
+
+## SNAPSHOT S-64 — 2026-12-01: DELTA CATCH-UP 11 HARI (data terbesar) + RESET KUOTA ALCHEMY
+
+### A. VPS sehat sepanjang periode — ingest mengalir 11 hari penuh
+- S-63 rotasi key akun-lain TERBUKTI: swaps 3,26 jt → **3,84 jt (+576K dalam
+  11 hari)** · max_ts **1 Des 00:52** · wallets **390.768** · uptime VPS 30
+  hari tanpa insiden. Supervisor + sweep watchdog + cycle lancar.
+- **RESET KUOTA 1 DES BEKERJA**: bII/T39/ZAM (429 kemarin) hidup lagi →
+  DITAMBAHKAN BALIK ke rotasi (VPS+lokal) = **7 key alchemy (2 akun) +
+  public RPC**. RPC 1 (koEw) tetap mati permanen (team inactive).
+
+### B. Delta 11 hari — dump terbesar (rebuild 13 jt+ statement)
+- Catatan proses: extract_wallets VPS >15 menit di bawah load (sh() timeout
+  mengembalikan kosong — csv/labels VPS bisa stale; DUMP tetap valid karena
+  baca DB langsung); SSH connect lambat di VPS berload (spawn dump baru
+  tereksekusi terlambat — dump.log mtime membuktikan fresh, fix S-59d).
+- classify_contracts_noise --mode all lambat lagi → dibunuh (pola tetap;
+  ANTREAN: bound incremental).
+- **HASIL: swaps 3.837.050 (+576K) · wallets 390.768 raw → 182K-an lokal
+  pasca-kerucutkan · kerucutkan otomatis −1.520 MB (DB 5.131 → 3.611 MB —
+  terbesar sejauh ini).** Reapply 34.150 label restore + classify
+  **+24.155 label baru** (INSIDER 18.020 — 2x lipat; AIRDROP 15.867).
+- Explorer rebuilt: dataset **54.938 wallet berlabel · 3.243 token ·
+  8,27 jt price_points (terbesar) · priced 98,7%**.
+- Playbook recount: **SMART 402 (bersih 285) · confluence 146 token ·
+  tier ≥100K: 4 wallet** — kandidat copytrade terlengkap sejauh ini.
+
+### C. STATUS BERJALAN
+- scores VPS masih 1 — analyze pass penuh belum pernah tuntas sejak
+  pemulihan (backlog enrich raksasa; tiap cycle makan waktu di enrich).
+  Dampak nyata: kolom realized/unrealized di explorer = snapshot lama.
+  ANTREAN PENGENALAN: analisis kenapa analyze tak pernah tuntas (mungkin
+  perlu pipeline --stages analyze manual terpisah saat idle).
+- ZAI masih habis (watchdog LLM diam) — recharge user.
+- SHUTDOWN_ABORT.flag lama dihapus dari repo (dipakai watcher shutdown).

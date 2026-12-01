@@ -1,62 +1,146 @@
 {
- "generated_at": "2026-11-20T18:13:05.828365+00:00",
+ "generated_at": "2026-12-01T04:38:16.311125+00:00",
  "db": "C:\\Users\\ROG\\Documents\\ClaudeCode\\AlphaIntel\\WalletIntel\\data\\topwallet.db",
- "db_max_ts": "2026-11-17 07:27:52.000000",
- "pump_tokens": 517,
- "early_wallets_ge1": 41186,
- "early_ge2_before_filters": 8169,
- "excluded_bot": 158,
- "excluded_dead_gt30d": 5334,
- "smart_wallets": 397,
- "smart_clean_wallets": 297,
+ "db_max_ts": "2026-12-01 00:52:48.000000",
+ "pump_tokens": 553,
+ "early_wallets_ge1": 38334,
+ "early_ge2_before_filters": 8309,
+ "excluded_bot": 197,
+ "excluded_dead_gt30d": 5304,
+ "smart_wallets": 402,
+ "smart_clean_wallets": 285,
  "smart_tiers": {
-  "10K-100K": 8,
-  "1K-10K": 45,
-  "<1K": 343,
-  ">=100K": 1
+  "10K-100K": 12,
+  "1K-10K": 47,
+  "<1K": 339,
+  ">=100K": 4
  },
- "smart_first20_any": 176,
- "confluence_tokens": 122,
- "confluence_tokens_clean": 87,
+ "smart_first20_any": 185,
+ "confluence_tokens": 146,
+ "confluence_tokens_clean": 99,
  "pricing_provenance": {
   "all_swaps": {
-   "priced_series": 2813705,
-   "priced_fallback": 404288,
-   "unpriced": 23079,
-   "outlier": 23079
+   "priced_series": 3335421,
+   "priced_fallback": 427043,
+   "unpriced": 33600,
+   "outlier": 33600
   },
   "pump_swaps": {
-   "priced": 1384827,
-   "unpriced": 482
+   "priced": 1735959,
+   "unpriced": 960
   },
-  "series_tokens": 1949,
-  "calibrated_series_ge1000x": 11,
-  "series_dataset30x_would_rescale": 141,
+  "series_tokens": 2069,
+  "calibrated_series_ge1000x": 12,
+  "series_dataset30x_would_rescale": 146,
   "calibrate_policy": "rescale hanya rasio >= 1000x (bug skala); harga historis dari series mentah — lihat temuan BLAST 0x724a163f"
  },
  "top_smart_wallets": [
   {
    "wallet": "0xe200007fb83b7916a300dfa97c00000073e2edd2",
    "n_early_pumps": 8,
-   "net_all_usd": 314155.02,
+   "net_all_usd": 314311.48,
    "net_pump_usd": -0.44,
-   "buy_all_usd": 74.37,
+   "buy_all_usd": 75.2,
    "first20_buys": 2,
    "labels": [],
    "last_active": "2026-11-12 18:32:32.000000",
    "clean": true
   },
   {
+   "wallet": "0x0714b8878bc795f61c368eeede71f049e7c3afc7",
+   "n_early_pumps": 2,
+   "net_all_usd": 151999.56,
+   "net_pump_usd": 37783.08,
+   "buy_all_usd": 0.0,
+   "first20_buys": 0,
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "last_active": "2026-11-28 17:52:51.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0x6035f8e196b9ff8238fc9b3aee477f93c98169db",
+   "n_early_pumps": 2,
+   "net_all_usd": 147868.01,
+   "net_pump_usd": 65978.92,
+   "buy_all_usd": 0.0,
+   "first20_buys": 0,
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "last_active": "2026-11-28 17:53:35.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0x71ee8b4c1700c1c92f3d1a482347e4dc50e3f327",
+   "n_early_pumps": 2,
+   "net_all_usd": 137395.59,
+   "net_pump_usd": 58584.88,
+   "buy_all_usd": 0.0,
+   "first20_buys": 0,
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "last_active": "2026-11-28 17:53:35.000000",
+   "clean": false
+  },
+  {
    "wallet": "0x91dc0fbd6d30783abea7291b512bfe59d2294a3c",
    "n_early_pumps": 4,
-   "net_all_usd": 95611.24,
-   "net_pump_usd": 19556.99,
-   "buy_all_usd": 397710.57,
+   "net_all_usd": 90540.07,
+   "net_pump_usd": 19574.84,
+   "buy_all_usd": 390214.19,
    "first20_buys": 0,
    "labels": [
     "INSIDER"
    ],
-   "last_active": "2026-11-15 21:05:15.000000",
+   "last_active": "2026-11-27 04:47:36.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0x59f4f179d9a456c88c7c7e30228764f35b64b241",
+   "n_early_pumps": 2,
+   "net_all_usd": 82126.83,
+   "net_pump_usd": 14843.68,
+   "buy_all_usd": 0.0,
+   "first20_buys": 0,
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "last_active": "2026-11-28 17:53:35.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0x19fea5b4d14a0b3da427be0e975ffa2145e029ed",
+   "n_early_pumps": 2,
+   "net_all_usd": 80863.27,
+   "net_pump_usd": 42317.36,
+   "buy_all_usd": 0.0,
+   "first20_buys": 0,
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "last_active": "2026-11-28 17:53:35.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0x84dc1e5d2b15b8d6732bd5b7db476833d959d3b8",
+   "n_early_pumps": 2,
+   "net_all_usd": 60252.89,
+   "net_pump_usd": 40029.26,
+   "buy_all_usd": 0.0,
+   "first20_buys": 2,
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "last_active": "2026-11-28 17:52:18.000000",
    "clean": false
   },
   {
@@ -75,61 +159,62 @@
   {
    "wallet": "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
    "n_early_pumps": 2,
-   "net_all_usd": 20855.65,
+   "net_all_usd": 21359.0,
    "net_pump_usd": 21599.92,
-   "buy_all_usd": 117764.81,
+   "buy_all_usd": 117819.03,
    "first20_buys": 1,
    "labels": [
     "ACTIVE_MIN"
    ],
-   "last_active": "2026-11-16 19:50:42.000000",
+   "last_active": "2026-11-26 23:43:54.000000",
    "clean": true
   },
   {
-   "wallet": "0x4b36ca44383f9df00b2798b396ce7dcc72653e40",
+   "wallet": "0xa450f6dbf9737495c9b723ec11a269f9cdf700bb",
    "n_early_pumps": 2,
-   "net_all_usd": 18590.39,
-   "net_pump_usd": 18269.28,
-   "buy_all_usd": 10508.39,
-   "first20_buys": 2,
+   "net_all_usd": 20730.99,
+   "net_pump_usd": -23.58,
+   "buy_all_usd": 6065.83,
+   "first20_buys": 1,
    "labels": [
-    "ACTIVE_MIN"
+    "CT_ATTRIBUTED",
+    "INSIDER"
    ],
-   "last_active": "2026-10-31 18:46:18.000000",
-   "clean": true
+   "last_active": "2026-11-27 14:37:17.000000",
+   "clean": false
   },
   {
    "wallet": "0x2e27296db73efa090c33823b0b637f031d1a1f97",
    "n_early_pumps": 9,
-   "net_all_usd": 17493.48,
+   "net_all_usd": 16863.5,
    "net_pump_usd": 2392.59,
-   "buy_all_usd": 87969.14,
+   "buy_all_usd": 88666.06,
    "first20_buys": 6,
    "labels": [
     "DEV_SERIAL_RUGGER",
     "INSIDER"
    ],
-   "last_active": "2026-11-16 19:44:13.000000",
+   "last_active": "2026-11-18 14:38:42.000000",
    "clean": false
   },
   {
    "wallet": "0xee92a5cce917da8d1552900def6d381bc0392ae7",
    "n_early_pumps": 6,
-   "net_all_usd": 15147.68,
-   "net_pump_usd": 13771.46,
-   "buy_all_usd": 70184.63,
+   "net_all_usd": 15628.43,
+   "net_pump_usd": 13256.49,
+   "buy_all_usd": 72087.4,
    "first20_buys": 2,
    "labels": [
-    "ACTIVE_MIN"
+    "INSIDER"
    ],
-   "last_active": "2026-11-09 17:08:14.000000",
-   "clean": true
+   "last_active": "2026-11-26 23:29:40.000000",
+   "clean": false
   },
   {
    "wallet": "0xb750f03e86980a3dffdfad269a88f008bb78ea51",
-   "n_early_pumps": 3,
+   "n_early_pumps": 2,
    "net_all_usd": 12541.39,
-   "net_pump_usd": 7055.25,
+   "net_pump_usd": 3249.7,
    "buy_all_usd": 12428.94,
    "first20_buys": 2,
    "labels": [
@@ -141,9 +226,9 @@
   {
    "wallet": "0x6078ee8a93697c6d67863fcbff77141d9ab358b2",
    "n_early_pumps": 2,
-   "net_all_usd": 11661.06,
-   "net_pump_usd": 3917.93,
-   "buy_all_usd": 38661.54,
+   "net_all_usd": 12315.04,
+   "net_pump_usd": 5183.31,
+   "buy_all_usd": 40896.06,
    "first20_buys": 2,
    "labels": [
     "CT_ATTRIBUTED",
@@ -151,7 +236,21 @@
     "DEV_SERIAL_RUGGER",
     "INSIDER"
    ],
-   "last_active": "2026-11-12 21:28:29.000000",
+   "last_active": "2026-11-29 23:16:27.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0xf49ec68104754ba77e24b015a022282f85375386",
+   "n_early_pumps": 2,
+   "net_all_usd": 11690.85,
+   "net_pump_usd": 1777.16,
+   "buy_all_usd": 17563.11,
+   "first20_buys": 1,
+   "labels": [
+    "INSIDER",
+    "SNIPER"
+   ],
+   "last_active": "2026-11-27 10:19:04.000000",
    "clean": false
   },
   {
@@ -170,34 +269,49 @@
   },
   {
    "wallet": "0x8c50b739c78922e1c25a92f0dd5ef5ca4c176364",
-   "n_early_pumps": 6,
-   "net_all_usd": 9368.1,
-   "net_pump_usd": 7219.19,
-   "buy_all_usd": 7136.41,
+   "n_early_pumps": 5,
+   "net_all_usd": 9406.95,
+   "net_pump_usd": 3679.33,
+   "buy_all_usd": 7660.43,
+   "first20_buys": 1,
+   "labels": [
+    "INSIDER"
+   ],
+   "last_active": "2026-11-29 17:51:55.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0xbb47795e52d502e25b398eda4f0b5eb40b217da5",
+   "n_early_pumps": 2,
+   "net_all_usd": 8315.75,
+   "net_pump_usd": 5872.2,
+   "buy_all_usd": 1047.73,
    "first20_buys": 2,
    "labels": [
     "INSIDER"
    ],
-   "last_active": "2026-11-16 00:57:46.000000",
+   "last_active": "2026-11-23 13:16:33.000000",
    "clean": false
   },
   {
-   "wallet": "0x139d5cb2867441511bd163ed5c522cc76702d5ca",
+   "wallet": "0xbeab1b74c4cd920f28b497b273d4265d61ff292a",
    "n_early_pumps": 2,
-   "net_all_usd": 8063.83,
-   "net_pump_usd": 11759.77,
-   "buy_all_usd": 36314.5,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-14 21:09:53.000000",
-   "clean": true
+   "net_all_usd": 6925.65,
+   "net_pump_usd": 88.18,
+   "buy_all_usd": 1484.85,
+   "first20_buys": 2,
+   "labels": [
+    "INSIDER"
+   ],
+   "last_active": "2026-11-26 23:13:15.000000",
+   "clean": false
   },
   {
    "wallet": "0xfac39a19d60cb0b36f8aa66f00cc96a5c4e484f2",
    "n_early_pumps": 3,
-   "net_all_usd": 5820.83,
+   "net_all_usd": 5325.01,
    "net_pump_usd": 229.25,
-   "buy_all_usd": 9728.69,
+   "buy_all_usd": 7692.71,
    "first20_buys": 2,
    "labels": [
     "CT_ATTRIBUTED",
@@ -207,27 +321,38 @@
    "clean": false
   },
   {
-   "wallet": "0x9631335762e3603d2a7507d84838aa3236d52745",
+   "wallet": "0xf47c4e37ac1917d9f1b99a5e022fa72cee6cd0be",
    "n_early_pumps": 2,
-   "net_all_usd": 5724.19,
-   "net_pump_usd": 8003.4,
-   "buy_all_usd": 25266.37,
-   "first20_buys": 1,
-   "labels": [
-    "CT_ATTRIBUTED"
-   ],
-   "last_active": "2026-10-31 01:15:18.000000",
+   "net_all_usd": 5156.93,
+   "net_pump_usd": 5156.93,
+   "buy_all_usd": 4801.37,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-12 21:28:26.000000",
    "clean": true
   },
   {
-   "wallet": "0xf47c4e37ac1917d9f1b99a5e022fa72cee6cd0be",
+   "wallet": "0x14c8de276386391d205d13b2e19cf1f3d39f4b34",
    "n_early_pumps": 2,
-   "net_all_usd": 5373.73,
-   "net_pump_usd": 5373.73,
-   "buy_all_usd": 4584.57,
-   "first20_buys": 0,
+   "net_all_usd": 4901.34,
+   "net_pump_usd": 4725.79,
+   "buy_all_usd": 2577.45,
+   "first20_buys": 2,
+   "labels": [
+    "INSIDER"
+   ],
+   "last_active": "2026-11-25 19:00:31.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
+   "n_early_pumps": 2,
+   "net_all_usd": 4723.76,
+   "net_pump_usd": 4723.76,
+   "buy_all_usd": 8571.91,
+   "first20_buys": 1,
    "labels": [],
-   "last_active": "2026-11-12 21:26:10.000000",
+   "last_active": "2026-11-22 21:43:36.000000",
    "clean": true
   },
   {
@@ -257,17 +382,6 @@
    "clean": true
   },
   {
-   "wallet": "0xbef9fc7326d7437cc8d8b412ce5a98cc4017e7d6",
-   "n_early_pumps": 2,
-   "net_all_usd": 4377.79,
-   "net_pump_usd": 4914.02,
-   "buy_all_usd": 7224.91,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-11 15:31:46.000000",
-   "clean": true
-  },
-  {
    "wallet": "0x78f62550e11f6675df148b633abe2c38fb9957dc",
    "n_early_pumps": 2,
    "net_all_usd": 3945.93,
@@ -294,17 +408,6 @@
    "clean": false
   },
   {
-   "wallet": "0xcfbd50e6b24f196cf759d8697dac0c8fc35c02c4",
-   "n_early_pumps": 2,
-   "net_all_usd": 3570.33,
-   "net_pump_usd": 3570.33,
-   "buy_all_usd": 8507.13,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-12 21:29:51.000000",
-   "clean": true
-  },
-  {
    "wallet": "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
    "n_early_pumps": 4,
    "net_all_usd": 3541.91,
@@ -316,28 +419,28 @@
    "clean": true
   },
   {
-   "wallet": "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
-   "n_early_pumps": 3,
-   "net_all_usd": 3295.84,
-   "net_pump_usd": 3322.99,
-   "buy_all_usd": 6657.8,
-   "first20_buys": 1,
-   "labels": [],
-   "last_active": "2026-11-11 20:57:45.000000",
-   "clean": true
-  },
-  {
    "wallet": "0xaa7f5ec828fec4ec58f36cec7a6f76ee6d7b047c",
    "n_early_pumps": 3,
    "net_all_usd": 3205.88,
    "net_pump_usd": 1317.03,
    "buy_all_usd": 7683.09,
-   "first20_buys": 1,
+   "first20_buys": 2,
    "labels": [
     "DEV_SERIAL_RUGGER"
    ],
    "last_active": "2026-11-06 18:00:49.000000",
    "clean": false
+  },
+  {
+   "wallet": "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
+   "n_early_pumps": 3,
+   "net_all_usd": 3199.58,
+   "net_pump_usd": 3226.73,
+   "buy_all_usd": 7010.89,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-26 23:45:47.000000",
+   "clean": true
   },
   {
    "wallet": "0x264cccc1466ebe65a44df3d157bc9b3abae047b0",
@@ -353,14 +456,14 @@
    "clean": true
   },
   {
-   "wallet": "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
-   "n_early_pumps": 2,
-   "net_all_usd": 2852.43,
-   "net_pump_usd": 2852.43,
-   "buy_all_usd": 8571.91,
+   "wallet": "0x5a43fdd4ffb21336c20c12b419d3ff86eabd66ef",
+   "n_early_pumps": 3,
+   "net_all_usd": 2904.54,
+   "net_pump_usd": 2904.54,
+   "buy_all_usd": 11747.63,
    "first20_buys": 1,
    "labels": [],
-   "last_active": "2026-11-12 02:53:15.000000",
+   "last_active": "2026-11-20 16:16:41.000000",
    "clean": true
   },
   {
@@ -372,6 +475,30 @@
    "first20_buys": 0,
    "labels": [],
    "last_active": "2026-11-07 22:28:03.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xa589cbe1422d8fd7d774e292bdc02a609b28c1c7",
+   "n_early_pumps": 2,
+   "net_all_usd": 2671.17,
+   "net_pump_usd": -107.59,
+   "buy_all_usd": 4775.93,
+   "first20_buys": 2,
+   "labels": [
+    "INSIDER"
+   ],
+   "last_active": "2026-11-17 06:38:02.000000",
+   "clean": false
+  },
+  {
+   "wallet": "0xcfbd50e6b24f196cf759d8697dac0c8fc35c02c4",
+   "n_early_pumps": 2,
+   "net_all_usd": 2614.74,
+   "net_pump_usd": 2614.74,
+   "buy_all_usd": 9462.72,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-16 22:05:28.000000",
    "clean": true
   },
   {
@@ -388,32 +515,6 @@
    "clean": false
   },
   {
-   "wallet": "0xa589cbe1422d8fd7d774e292bdc02a609b28c1c7",
-   "n_early_pumps": 2,
-   "net_all_usd": 2484.94,
-   "net_pump_usd": -107.59,
-   "buy_all_usd": 4775.93,
-   "first20_buys": 2,
-   "labels": [
-    "INSIDER"
-   ],
-   "last_active": "2026-11-10 07:24:40.000000",
-   "clean": false
-  },
-  {
-   "wallet": "0x23a714b3f98d53c3e09b7c8c27af8e0c966ec3ad",
-   "n_early_pumps": 3,
-   "net_all_usd": 2368.32,
-   "net_pump_usd": 2360.19,
-   "buy_all_usd": 2065.66,
-   "first20_buys": 0,
-   "labels": [
-    "INSIDER"
-   ],
-   "last_active": "2026-11-10 02:28:00.000000",
-   "clean": false
-  },
-  {
    "wallet": "0xb1fe8d7274efcad6571f11465709a7df0521b2a9",
    "n_early_pumps": 2,
    "net_all_usd": 2348.66,
@@ -427,28 +528,17 @@
    "clean": true
   },
   {
-   "wallet": "0x43f488267c0bf410c2e0fb68f47d3384ad033531",
-   "n_early_pumps": 2,
-   "net_all_usd": 2189.82,
-   "net_pump_usd": 2189.82,
-   "buy_all_usd": 3675.19,
-   "first20_buys": 2,
-   "labels": [],
-   "last_active": "2026-10-27 21:22:58.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
-   "n_early_pumps": 2,
-   "net_all_usd": 2152.08,
-   "net_pump_usd": 2176.69,
-   "buy_all_usd": 11081.93,
-   "first20_buys": 1,
+   "wallet": "0x23a714b3f98d53c3e09b7c8c27af8e0c966ec3ad",
+   "n_early_pumps": 3,
+   "net_all_usd": 2166.74,
+   "net_pump_usd": 2360.19,
+   "buy_all_usd": 3402.74,
+   "first20_buys": 0,
    "labels": [
-    "ACTIVE_MIN"
+    "INSIDER"
    ],
-   "last_active": "2026-11-06 04:05:18.000000",
-   "clean": true
+   "last_active": "2026-11-29 21:22:13.000000",
+   "clean": false
   },
   {
    "wallet": "0x2189d00ee86bc6c952ea62f62d2cfd0182c74cdc",
@@ -456,7 +546,7 @@
    "net_all_usd": 2123.86,
    "net_pump_usd": 1363.07,
    "buy_all_usd": 4375.63,
-   "first20_buys": 1,
+   "first20_buys": 2,
    "labels": [
     "DEV",
     "INSIDER"
@@ -467,17 +557,30 @@
   {
    "wallet": "0x018f7c9613cac1ec9ebec4232cd466414c628dea",
    "n_early_pumps": 3,
-   "net_all_usd": 2072.54,
+   "net_all_usd": 2097.68,
    "net_pump_usd": 593.27,
    "buy_all_usd": 1755.46,
-   "first20_buys": 2,
+   "first20_buys": 3,
    "labels": [
     "DEV_SERIAL_RUGGER",
     "INSIDER",
     "SNIPER"
    ],
-   "last_active": "2026-11-10 17:49:22.000000",
+   "last_active": "2026-11-16 22:16:37.000000",
    "clean": false
+  },
+  {
+   "wallet": "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
+   "n_early_pumps": 2,
+   "net_all_usd": 2097.64,
+   "net_pump_usd": 2176.69,
+   "buy_all_usd": 11507.49,
+   "first20_buys": 1,
+   "labels": [
+    "ACTIVE_MIN"
+   ],
+   "last_active": "2026-11-28 04:01:56.000000",
+   "clean": true
   },
   {
    "wallet": "0x10effb8ad8a3ff08b3249fa82a747372a35443f0",
@@ -491,15 +594,17 @@
    "clean": true
   },
   {
-   "wallet": "0x8e0f9376deb006f5a4ecde35fd2586bc1601476c",
+   "wallet": "0x4a432882b9468421e18d006a4bbf17bb940d3a90",
    "n_early_pumps": 2,
-   "net_all_usd": 1870.13,
-   "net_pump_usd": 1870.13,
-   "buy_all_usd": 2933.68,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-06 06:35:32.000000",
-   "clean": true
+   "net_all_usd": 1812.12,
+   "net_pump_usd": 1806.14,
+   "buy_all_usd": 3474.57,
+   "first20_buys": 1,
+   "labels": [
+    "INSIDER"
+   ],
+   "last_active": "2026-11-24 23:13:18.000000",
+   "clean": false
   },
   {
    "wallet": "0x1725b0f877246c869da8480013054897d91116e4",
@@ -517,9 +622,9 @@
   },
   {
    "wallet": "0x5ddbf2250d77c5d0a269e3af1b56dd894d43be07",
-   "n_early_pumps": 3,
+   "n_early_pumps": 2,
    "net_all_usd": 1743.59,
-   "net_pump_usd": 547.13,
+   "net_pump_usd": 128.47,
    "buy_all_usd": 0.0,
    "first20_buys": 0,
    "labels": [
@@ -530,22 +635,35 @@
    "clean": false
   },
   {
-   "wallet": "0xb17858bb4a6b73a9c759758792d53db664d54697",
-   "n_early_pumps": 6,
-   "net_all_usd": 1735.01,
-   "net_pump_usd": 1851.96,
-   "buy_all_usd": 2089.8,
-   "first20_buys": 3,
+   "wallet": "0xd8ba9e5886b7000bace2c9dbdd0be98ac77d4a28",
+   "n_early_pumps": 2,
+   "net_all_usd": 1638.92,
+   "net_pump_usd": 1022.39,
+   "buy_all_usd": 9371.82,
+   "first20_buys": 2,
    "labels": [
     "ACTIVE_MIN"
    ],
-   "last_active": "2026-11-13 09:56:37.000000",
+   "last_active": "2026-11-26 23:37:31.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xb17858bb4a6b73a9c759758792d53db664d54697",
+   "n_early_pumps": 7,
+   "net_all_usd": 1566.07,
+   "net_pump_usd": 1619.93,
+   "buy_all_usd": 3036.68,
+   "first20_buys": 5,
+   "labels": [
+    "ACTIVE_MIN"
+   ],
+   "last_active": "2026-11-27 05:07:08.000000",
    "clean": true
   },
   {
    "wallet": "0xc2cce10d7e47e5d0681f82070fe6d72d0f7ae5c0",
    "n_early_pumps": 4,
-   "net_all_usd": 1611.03,
+   "net_all_usd": 1549.17,
    "net_pump_usd": 933.67,
    "buy_all_usd": 0.0,
    "first20_buys": 0,
@@ -557,118 +675,16 @@
    "clean": false
   },
   {
-   "wallet": "0x6d3f31e56e5d1d25f39c1d2d3dfbce849c29da7d",
+   "wallet": "0x17e9aa8f8277e99aceb1c123734f7e14c594413a",
    "n_early_pumps": 2,
-   "net_all_usd": 1386.06,
-   "net_pump_usd": 222.71,
-   "buy_all_usd": 0.0,
-   "first20_buys": 1,
-   "labels": [
-    "AIRDROP_FARMER",
-    "INSIDER"
-   ],
-   "last_active": "2026-11-13 01:48:16.000000",
-   "clean": false
-  },
-  {
-   "wallet": "0x3db390d1babed215ef380dd3308b13aeff811bda",
-   "n_early_pumps": 5,
-   "net_all_usd": 1366.85,
-   "net_pump_usd": 1348.49,
-   "buy_all_usd": 13539.15,
-   "first20_buys": 1,
-   "labels": [],
-   "last_active": "2026-11-08 16:30:19.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0xc7f1dce49db860c865ce34e4eb65dbef625919ef",
-   "n_early_pumps": 2,
-   "net_all_usd": 1352.94,
-   "net_pump_usd": 1035.44,
-   "buy_all_usd": 8191.86,
-   "first20_buys": 1,
-   "labels": [
-    "CT_ATTRIBUTED",
-    "INSIDER"
-   ],
-   "last_active": "2026-11-03 09:10:46.000000",
-   "clean": false
-  },
-  {
-   "wallet": "0xd8ba9e5886b7000bace2c9dbdd0be98ac77d4a28",
-   "n_early_pumps": 2,
-   "net_all_usd": 1326.24,
-   "net_pump_usd": 1022.39,
-   "buy_all_usd": 9147.99,
-   "first20_buys": 2,
-   "labels": [
-    "ACTIVE_MIN"
-   ],
-   "last_active": "2026-11-09 23:14:54.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x8bfee4f379d78955c5a42e9335af361a7e9101e3",
-   "n_early_pumps": 2,
-   "net_all_usd": 1262.4,
-   "net_pump_usd": 926.25,
-   "buy_all_usd": 1518.15,
-   "first20_buys": 2,
-   "labels": [
-    "ACTIVE_MIN"
-   ],
-   "last_active": "2026-11-08 02:57:29.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0xe171a7095e4d211fa48e2024ee25f8845178349c",
-   "n_early_pumps": 2,
-   "net_all_usd": 1253.72,
-   "net_pump_usd": 1253.72,
-   "buy_all_usd": 4650.26,
-   "first20_buys": 1,
-   "labels": [],
-   "last_active": "2026-11-05 08:37:44.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x081046e4a4bea047268deb19b85c000cde43e18d",
-   "n_early_pumps": 2,
-   "net_all_usd": 1228.34,
-   "net_pump_usd": 980.23,
-   "buy_all_usd": 1924.23,
-   "first20_buys": 1,
+   "net_all_usd": 1528.92,
+   "net_pump_usd": 689.59,
+   "buy_all_usd": 12675.4,
+   "first20_buys": 0,
    "labels": [
     "INSIDER"
    ],
-   "last_active": "2026-11-07 17:48:59.000000",
-   "clean": false
-  },
-  {
-   "wallet": "0x4a432882b9468421e18d006a4bbf17bb940d3a90",
-   "n_early_pumps": 2,
-   "net_all_usd": 1191.75,
-   "net_pump_usd": 1806.14,
-   "buy_all_usd": 3474.57,
-   "first20_buys": 1,
-   "labels": [
-    "INSIDER"
-   ],
-   "last_active": "2026-11-14 07:51:33.000000",
-   "clean": false
-  },
-  {
-   "wallet": "0x0ac2407468e253114f96b8b78e17c73a07a90cb8",
-   "n_early_pumps": 2,
-   "net_all_usd": 1171.42,
-   "net_pump_usd": 1171.42,
-   "buy_all_usd": 271.09,
-   "first20_buys": 1,
-   "labels": [
-    "SNIPER"
-   ],
-   "last_active": "2026-10-31 19:20:40.000000",
+   "last_active": "2026-11-30 09:16:04.000000",
    "clean": false
   }
  ],
@@ -676,9 +692,9 @@
   {
    "wallet": "0xe200007fb83b7916a300dfa97c00000073e2edd2",
    "n_early_pumps": 8,
-   "net_all_usd": 314155.02,
+   "net_all_usd": 314311.48,
    "net_pump_usd": -0.44,
-   "buy_all_usd": 74.37,
+   "buy_all_usd": 75.2,
    "first20_buys": 2,
    "labels": [],
    "last_active": "2026-11-12 18:32:32.000000",
@@ -687,75 +703,36 @@
   {
    "wallet": "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
    "n_early_pumps": 2,
-   "net_all_usd": 20855.65,
+   "net_all_usd": 21359.0,
    "net_pump_usd": 21599.92,
-   "buy_all_usd": 117764.81,
+   "buy_all_usd": 117819.03,
    "first20_buys": 1,
    "labels": [
     "ACTIVE_MIN"
    ],
-   "last_active": "2026-11-16 19:50:42.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x4b36ca44383f9df00b2798b396ce7dcc72653e40",
-   "n_early_pumps": 2,
-   "net_all_usd": 18590.39,
-   "net_pump_usd": 18269.28,
-   "buy_all_usd": 10508.39,
-   "first20_buys": 2,
-   "labels": [
-    "ACTIVE_MIN"
-   ],
-   "last_active": "2026-10-31 18:46:18.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0xee92a5cce917da8d1552900def6d381bc0392ae7",
-   "n_early_pumps": 6,
-   "net_all_usd": 15147.68,
-   "net_pump_usd": 13771.46,
-   "buy_all_usd": 70184.63,
-   "first20_buys": 2,
-   "labels": [
-    "ACTIVE_MIN"
-   ],
-   "last_active": "2026-11-09 17:08:14.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x139d5cb2867441511bd163ed5c522cc76702d5ca",
-   "n_early_pumps": 2,
-   "net_all_usd": 8063.83,
-   "net_pump_usd": 11759.77,
-   "buy_all_usd": 36314.5,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-14 21:09:53.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x9631335762e3603d2a7507d84838aa3236d52745",
-   "n_early_pumps": 2,
-   "net_all_usd": 5724.19,
-   "net_pump_usd": 8003.4,
-   "buy_all_usd": 25266.37,
-   "first20_buys": 1,
-   "labels": [
-    "CT_ATTRIBUTED"
-   ],
-   "last_active": "2026-10-31 01:15:18.000000",
+   "last_active": "2026-11-26 23:43:54.000000",
    "clean": true
   },
   {
    "wallet": "0xf47c4e37ac1917d9f1b99a5e022fa72cee6cd0be",
    "n_early_pumps": 2,
-   "net_all_usd": 5373.73,
-   "net_pump_usd": 5373.73,
-   "buy_all_usd": 4584.57,
+   "net_all_usd": 5156.93,
+   "net_pump_usd": 5156.93,
+   "buy_all_usd": 4801.37,
    "first20_buys": 0,
    "labels": [],
-   "last_active": "2026-11-12 21:26:10.000000",
+   "last_active": "2026-11-12 21:28:26.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
+   "n_early_pumps": 2,
+   "net_all_usd": 4723.76,
+   "net_pump_usd": 4723.76,
+   "buy_all_usd": 8571.91,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-22 21:43:36.000000",
    "clean": true
   },
   {
@@ -772,17 +749,6 @@
    "clean": true
   },
   {
-   "wallet": "0xbef9fc7326d7437cc8d8b412ce5a98cc4017e7d6",
-   "n_early_pumps": 2,
-   "net_all_usd": 4377.79,
-   "net_pump_usd": 4914.02,
-   "buy_all_usd": 7224.91,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-11 15:31:46.000000",
-   "clean": true
-  },
-  {
    "wallet": "0x78f62550e11f6675df148b633abe2c38fb9957dc",
    "n_early_pumps": 2,
    "net_all_usd": 3945.93,
@@ -793,17 +759,6 @@
     "ACTIVE_MIN"
    ],
    "last_active": "2026-11-09 08:22:59.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0xcfbd50e6b24f196cf759d8697dac0c8fc35c02c4",
-   "n_early_pumps": 2,
-   "net_all_usd": 3570.33,
-   "net_pump_usd": 3570.33,
-   "buy_all_usd": 8507.13,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-12 21:29:51.000000",
    "clean": true
   },
   {
@@ -820,12 +775,12 @@
   {
    "wallet": "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
    "n_early_pumps": 3,
-   "net_all_usd": 3295.84,
-   "net_pump_usd": 3322.99,
-   "buy_all_usd": 6657.8,
+   "net_all_usd": 3199.58,
+   "net_pump_usd": 3226.73,
+   "buy_all_usd": 7010.89,
    "first20_buys": 1,
    "labels": [],
-   "last_active": "2026-11-11 20:57:45.000000",
+   "last_active": "2026-11-26 23:45:47.000000",
    "clean": true
   },
   {
@@ -842,14 +797,14 @@
    "clean": true
   },
   {
-   "wallet": "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
-   "n_early_pumps": 2,
-   "net_all_usd": 2852.43,
-   "net_pump_usd": 2852.43,
-   "buy_all_usd": 8571.91,
+   "wallet": "0x5a43fdd4ffb21336c20c12b419d3ff86eabd66ef",
+   "n_early_pumps": 3,
+   "net_all_usd": 2904.54,
+   "net_pump_usd": 2904.54,
+   "buy_all_usd": 11747.63,
    "first20_buys": 1,
    "labels": [],
-   "last_active": "2026-11-12 02:53:15.000000",
+   "last_active": "2026-11-20 16:16:41.000000",
    "clean": true
   },
   {
@@ -861,6 +816,17 @@
    "first20_buys": 0,
    "labels": [],
    "last_active": "2026-11-07 22:28:03.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xcfbd50e6b24f196cf759d8697dac0c8fc35c02c4",
+   "n_early_pumps": 2,
+   "net_all_usd": 2614.74,
+   "net_pump_usd": 2614.74,
+   "buy_all_usd": 9462.72,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-16 22:05:28.000000",
    "clean": true
   },
   {
@@ -877,27 +843,16 @@
    "clean": true
   },
   {
-   "wallet": "0x43f488267c0bf410c2e0fb68f47d3384ad033531",
-   "n_early_pumps": 2,
-   "net_all_usd": 2189.82,
-   "net_pump_usd": 2189.82,
-   "buy_all_usd": 3675.19,
-   "first20_buys": 2,
-   "labels": [],
-   "last_active": "2026-10-27 21:22:58.000000",
-   "clean": true
-  },
-  {
    "wallet": "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
    "n_early_pumps": 2,
-   "net_all_usd": 2152.08,
+   "net_all_usd": 2097.64,
    "net_pump_usd": 2176.69,
-   "buy_all_usd": 11081.93,
+   "buy_all_usd": 11507.49,
    "first20_buys": 1,
    "labels": [
     "ACTIVE_MIN"
    ],
-   "last_active": "2026-11-06 04:05:18.000000",
+   "last_active": "2026-11-28 04:01:56.000000",
    "clean": true
   },
   {
@@ -912,27 +867,29 @@
    "clean": true
   },
   {
-   "wallet": "0x8e0f9376deb006f5a4ecde35fd2586bc1601476c",
+   "wallet": "0xd8ba9e5886b7000bace2c9dbdd0be98ac77d4a28",
    "n_early_pumps": 2,
-   "net_all_usd": 1870.13,
-   "net_pump_usd": 1870.13,
-   "buy_all_usd": 2933.68,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-06 06:35:32.000000",
+   "net_all_usd": 1638.92,
+   "net_pump_usd": 1022.39,
+   "buy_all_usd": 9371.82,
+   "first20_buys": 2,
+   "labels": [
+    "ACTIVE_MIN"
+   ],
+   "last_active": "2026-11-26 23:37:31.000000",
    "clean": true
   },
   {
    "wallet": "0xb17858bb4a6b73a9c759758792d53db664d54697",
-   "n_early_pumps": 6,
-   "net_all_usd": 1735.01,
-   "net_pump_usd": 1851.96,
-   "buy_all_usd": 2089.8,
-   "first20_buys": 3,
+   "n_early_pumps": 7,
+   "net_all_usd": 1566.07,
+   "net_pump_usd": 1619.93,
+   "buy_all_usd": 3036.68,
+   "first20_buys": 5,
    "labels": [
     "ACTIVE_MIN"
    ],
-   "last_active": "2026-11-13 09:56:37.000000",
+   "last_active": "2026-11-27 05:07:08.000000",
    "clean": true
   },
   {
@@ -944,19 +901,6 @@
    "first20_buys": 1,
    "labels": [],
    "last_active": "2026-11-08 16:30:19.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0xd8ba9e5886b7000bace2c9dbdd0be98ac77d4a28",
-   "n_early_pumps": 2,
-   "net_all_usd": 1326.24,
-   "net_pump_usd": 1022.39,
-   "buy_all_usd": 9147.99,
-   "first20_buys": 2,
-   "labels": [
-    "ACTIVE_MIN"
-   ],
-   "last_active": "2026-11-09 23:14:54.000000",
    "clean": true
   },
   {
@@ -984,6 +928,28 @@
    "clean": true
   },
   {
+   "wallet": "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
+   "n_early_pumps": 3,
+   "net_all_usd": 1243.04,
+   "net_pump_usd": 1923.47,
+   "buy_all_usd": 2010.25,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-20 20:01:46.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xfe75f77167b82bf9a58d8b8e75f19985d56237be",
+   "n_early_pumps": 2,
+   "net_all_usd": 1181.01,
+   "net_pump_usd": 1389.52,
+   "buy_all_usd": 3286.11,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-18 16:12:37.000000",
+   "clean": true
+  },
+  {
    "wallet": "0xb7add57322056bf2c71a22be6e305958c53913b6",
    "n_early_pumps": 2,
    "net_all_usd": 1149.69,
@@ -995,36 +961,58 @@
    "clean": true
   },
   {
-   "wallet": "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
-   "n_early_pumps": 2,
-   "net_all_usd": 1140.44,
-   "net_pump_usd": 1820.87,
-   "buy_all_usd": 1612.8,
-   "first20_buys": 0,
+   "wallet": "0xf4be2cb04a79b08aa5c8a25a3e367ee947fbdbd1",
+   "n_early_pumps": 3,
+   "net_all_usd": 1146.51,
+   "net_pump_usd": 1126.81,
+   "buy_all_usd": 11056.92,
+   "first20_buys": 1,
    "labels": [],
-   "last_active": "2026-11-09 21:08:04.000000",
+   "last_active": "2026-11-26 03:07:33.000000",
    "clean": true
   },
   {
-   "wallet": "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
-   "n_early_pumps": 3,
-   "net_all_usd": 1137.97,
-   "net_pump_usd": 316.3,
-   "buy_all_usd": 4155.29,
+   "wallet": "0x999557b4702cabc012526728a5d56f1b70199999",
+   "n_early_pumps": 5,
+   "net_all_usd": 1093.88,
+   "net_pump_usd": 370.05,
+   "buy_all_usd": 5826.95,
    "first20_buys": 0,
    "labels": [],
-   "last_active": "2026-11-09 01:34:42.000000",
+   "last_active": "2026-11-29 13:30:59.000000",
    "clean": true
   },
   {
    "wallet": "0xf315aa3ef2981bf33f64fbe8a5bf74dfe961ba55",
    "n_early_pumps": 2,
-   "net_all_usd": 1041.23,
+   "net_all_usd": 1076.79,
    "net_pump_usd": 74.06,
-   "buy_all_usd": 5182.4,
+   "buy_all_usd": 5070.99,
    "first20_buys": 0,
    "labels": [],
    "last_active": "2026-11-16 20:44:08.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
+   "n_early_pumps": 3,
+   "net_all_usd": 1056.71,
+   "net_pump_usd": 316.3,
+   "buy_all_usd": 5011.59,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-26 22:39:41.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xeffa40dc3907f12e05f4ac8634d2288871fd849b",
+   "n_early_pumps": 2,
+   "net_all_usd": 991.66,
+   "net_pump_usd": 991.66,
+   "buy_all_usd": 1465.59,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-30 07:27:36.000000",
    "clean": true
   },
   {
@@ -1039,60 +1027,14 @@
    "clean": true
   },
   {
-   "wallet": "0xc1ff53f2007ffc8b32caf48e84d09a59bce9252f",
-   "n_early_pumps": 2,
-   "net_all_usd": 977.12,
-   "net_pump_usd": 977.12,
-   "buy_all_usd": 3017.1,
-   "first20_buys": 1,
-   "labels": [
-    "ACTIVE_MIN"
-   ],
-   "last_active": "2026-10-29 16:29:47.000000",
-   "clean": true
-  },
-  {
    "wallet": "0xb5b2489af98327ed5e15a90962264c9b1d93cf16",
    "n_early_pumps": 2,
-   "net_all_usd": 954.71,
+   "net_all_usd": 949.86,
    "net_pump_usd": 1099.85,
-   "buy_all_usd": 757.71,
+   "buy_all_usd": 844.3,
    "first20_buys": 1,
    "labels": [],
-   "last_active": "2026-11-12 16:00:25.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x5a43fdd4ffb21336c20c12b419d3ff86eabd66ef",
-   "n_early_pumps": 2,
-   "net_all_usd": 948.91,
-   "net_pump_usd": 948.91,
-   "buy_all_usd": 10301.32,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-16 09:14:18.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0xeffa40dc3907f12e05f4ac8634d2288871fd849b",
-   "n_early_pumps": 2,
-   "net_all_usd": 935.98,
-   "net_pump_usd": 935.98,
-   "buy_all_usd": 1465.59,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-15 20:09:47.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0xfe75f77167b82bf9a58d8b8e75f19985d56237be",
-   "n_early_pumps": 2,
-   "net_all_usd": 905.46,
-   "net_pump_usd": 905.46,
-   "buy_all_usd": 2712.3,
-   "first20_buys": 1,
-   "labels": [],
-   "last_active": "2026-11-14 22:10:59.000000",
+   "last_active": "2026-11-20 15:54:07.000000",
    "clean": true
   },
   {
@@ -1151,17 +1093,6 @@
    "clean": true
   },
   {
-   "wallet": "0x999557b4702cabc012526728a5d56f1b70199999",
-   "n_early_pumps": 4,
-   "net_all_usd": 697.37,
-   "net_pump_usd": 327.95,
-   "buy_all_usd": 5097.12,
-   "first20_buys": 0,
-   "labels": [],
-   "last_active": "2026-11-16 20:23:38.000000",
-   "clean": true
-  },
-  {
    "wallet": "0xa4bd4806a7e7e49baaa1343e303eeaeab52988ee",
    "n_early_pumps": 5,
    "net_all_usd": 674.31,
@@ -1208,6 +1139,17 @@
    "clean": true
   },
   {
+   "wallet": "0xed25168f1e411890ff709df328fb4c80667380c7",
+   "n_early_pumps": 2,
+   "net_all_usd": 650.8,
+   "net_pump_usd": 146.16,
+   "buy_all_usd": 3174.19,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-25 08:51:24.000000",
+   "clean": true
+  },
+  {
    "wallet": "0xb90b1ec8daa2b9c0c55e8a3744aaeaf695af6708",
    "n_early_pumps": 2,
    "net_all_usd": 647.01,
@@ -1216,17 +1158,6 @@
    "first20_buys": 1,
    "labels": [],
    "last_active": "2026-11-05 11:37:42.000000",
-   "clean": true
-  },
-  {
-   "wallet": "0x4c7299c719bc32881d62a5c24d95e0f9336033fb",
-   "n_early_pumps": 2,
-   "net_all_usd": 601.18,
-   "net_pump_usd": 466.41,
-   "buy_all_usd": 1809.51,
-   "first20_buys": 1,
-   "labels": [],
-   "last_active": "2026-11-15 21:34:08.000000",
    "clean": true
   },
   {
@@ -1249,6 +1180,83 @@
    "first20_buys": 1,
    "labels": [],
    "last_active": "2026-11-05 08:28:03.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xa1337256d52dfdabc971b43145fe7743a828e338",
+   "n_early_pumps": 2,
+   "net_all_usd": 556.29,
+   "net_pump_usd": 556.29,
+   "buy_all_usd": 1783.03,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-05 11:36:18.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0x2a15a216249e64652fbcaaa7e45748e83ccf0bb1",
+   "n_early_pumps": 2,
+   "net_all_usd": 553.44,
+   "net_pump_usd": 553.44,
+   "buy_all_usd": 1354.52,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-05 11:40:56.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0x24f2482117067dfa6bfa3c6dc8c5aebe914e3430",
+   "n_early_pumps": 2,
+   "net_all_usd": 530.72,
+   "net_pump_usd": 530.72,
+   "buy_all_usd": 1972.31,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-05 11:24:04.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xe6bd7c93d8622c11c3fa118098c3d7b6e506dc83",
+   "n_early_pumps": 2,
+   "net_all_usd": 519.21,
+   "net_pump_usd": 519.21,
+   "buy_all_usd": 1281.57,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-05 11:36:32.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0x52876bab8031bc7911f27e8e6525a08048946f24",
+   "n_early_pumps": 2,
+   "net_all_usd": 496.01,
+   "net_pump_usd": 496.01,
+   "buy_all_usd": 382.05,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-05 11:40:26.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0xe47b635ca54efc3992906587d803d66373c1c584",
+   "n_early_pumps": 2,
+   "net_all_usd": 484.65,
+   "net_pump_usd": 484.65,
+   "buy_all_usd": 1942.5,
+   "first20_buys": 1,
+   "labels": [],
+   "last_active": "2026-11-05 11:27:06.000000",
+   "clean": true
+  },
+  {
+   "wallet": "0x7e95df59470184dedfd8ae6ab019afa67cfd72b4",
+   "n_early_pumps": 2,
+   "net_all_usd": 448.25,
+   "net_pump_usd": 420.51,
+   "buy_all_usd": 2283.18,
+   "first20_buys": 0,
+   "labels": [],
+   "last_active": "2026-11-14 20:04:40.000000",
    "clean": true
   }
  ],
@@ -1885,7 +1893,7 @@
   },
   {
    "token": "0x6511c233790ec10f7d673c64dc82c3f941d57828",
-   "smart_wallets": 53,
+   "smart_wallets": 52,
    "wallets": [
     "0xf4b34eed91ae143affc1ca4e613d95be063b253c",
     "0x48e07a38665e926c46b4ea2024be5b152460cc36",
@@ -1894,9 +1902,7 @@
     "0x52313fecdae517a2bbc2009c6925454d9caddcaa",
     "0xbd84512dcce43c9b2b353cffe4a7c4cbf78605fe",
     "0xcc74fc1c055dc8996e1c33e47e3a7741691b9375",
-    "0xe4849339d8c4cc1fb7a8dfed830d2473ce764a9b",
     "0x2ffb702bedb41ca96c4e94dffb1f36df76d6c38c",
-    "0x4c7299c719bc32881d62a5c24d95e0f9336033fb",
     "0x6a36f3cb48b401303a3d8c7171a20116279bc96e",
     "0xb5b2489af98327ed5e15a90962264c9b1d93cf16",
     "0x087a61e31e2020a7c3a8c0305420bae9fd41a546",
@@ -1910,11 +1916,11 @@
     "0xc2cce10d7e47e5d0681f82070fe6d72d0f7ae5c0",
     "0xe200007fb83b7916a300dfa97c00000073e2edd2",
     "0xee92a5cce917da8d1552900def6d381bc0392ae7",
+    "0x597a0ba16f1a961ce8dd177866361e56019e2eb5",
     "0x40c62e5c0203277dd67e79c1908a161933ad237f",
     "0x5bda3fbc938817bc3fd85314129b07166a953335",
     "0x8ffa22e32a6f6820ee8eb0662c26fb7db9d2ba6a",
     "0xdee8100533a49df32c61ab67c1af492de6260c27",
-    "0x597a0ba16f1a961ce8dd177866361e56019e2eb5",
     "0x62edc3a2d496a69f15674d8803b07937c3f5c42d",
     "0x0e5c4ab6fd71e1e1280733faa1d9394bb8313f83",
     "0x8337683b01fad0f733a191819547b2202d3ab2d6",
@@ -1927,18 +1933,19 @@
     "0x73f88658e30ac1c67ac0d786cedb99bc509b4e90",
     "0xc0b110808ad28bc6d4dac1f0cfb3b50f28723b85",
     "0xc8abb207364b22a4bf3f3088258ba07e471a0a6c",
-    "0xd9ce0d7807ea6fcd1a5ab721fa6bdd8e23bc2c89",
     "0xf57be2ae095071227131e761cfe87ed64b9d6e79",
     "0xf4be2cb04a79b08aa5c8a25a3e367ee947fbdbd1",
-    "0x081046e4a4bea047268deb19b85c000cde43e18d",
-    "0x8e0f9376deb006f5a4ecde35fd2586bc1601476c",
+    "0x6c2684b75dd759e45f3f199148e62dbaae7811a3",
     "0x264cccc1466ebe65a44df3d157bc9b3abae047b0",
     "0x0464eeb719c16e7c300c9581bd527bf8554355de",
     "0xeeb8bb3b3dd9c92faf912be38f241003130718d2",
+    "0x0c8b7b14925176b44d1333ab5b23d43b7655c26c",
+    "0xed25168f1e411890ff709df328fb4c80667380c7",
     "0x59770ac4ad7861ffb7332b076861ba3fd244a6bb",
     "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
     "0x9785aef755fc438f8316c446e3120b0b2b4dc858",
     "0xdf3ccf4d3d2afc2a8f35226ea23ef2799c05650e",
+    "0xf49ec68104754ba77e24b015a022282f85375386",
     "0xfa8eece355cfcf4f75640fa92ae88a1688391b46"
    ],
    "clean_wallets": [
@@ -1946,9 +1953,7 @@
     "0x4bb028320ea82031f2ac8719a3ed4e48576fcc86",
     "0xbd84512dcce43c9b2b353cffe4a7c4cbf78605fe",
     "0xcc74fc1c055dc8996e1c33e47e3a7741691b9375",
-    "0xe4849339d8c4cc1fb7a8dfed830d2473ce764a9b",
     "0x2ffb702bedb41ca96c4e94dffb1f36df76d6c38c",
-    "0x4c7299c719bc32881d62a5c24d95e0f9336033fb",
     "0xb5b2489af98327ed5e15a90962264c9b1d93cf16",
     "0x2d06f60c22f3199b06d6f3028d56fd37720c2c77",
     "0x4670375739c7721692bec4ed0d73608fe010ff05",
@@ -1957,18 +1962,17 @@
     "0x8f5c7349dfe950691080b42d4cc4d4e384d236a0",
     "0xaf87f8780e1cc4bc7bfc40ad8226971bada6f580",
     "0xe200007fb83b7916a300dfa97c00000073e2edd2",
-    "0xee92a5cce917da8d1552900def6d381bc0392ae7",
     "0x597a0ba16f1a961ce8dd177866361e56019e2eb5",
     "0x62edc3a2d496a69f15674d8803b07937c3f5c42d",
-    "0x0e5c4ab6fd71e1e1280733faa1d9394bb8313f83",
     "0x8337683b01fad0f733a191819547b2202d3ab2d6",
     "0xe6e93de3f536a46b857b520036cd2c8e8ceee70b",
     "0x2c11254a138ae56cdb21cf0ee3067c32442aca35",
     "0xc0b110808ad28bc6d4dac1f0cfb3b50f28723b85",
     "0xf4be2cb04a79b08aa5c8a25a3e367ee947fbdbd1",
-    "0x8e0f9376deb006f5a4ecde35fd2586bc1601476c",
+    "0x6c2684b75dd759e45f3f199148e62dbaae7811a3",
     "0x264cccc1466ebe65a44df3d157bc9b3abae047b0",
     "0x0464eeb719c16e7c300c9581bd527bf8554355de",
+    "0xed25168f1e411890ff709df328fb4c80667380c7",
     "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
     "0x9785aef755fc438f8316c446e3120b0b2b4dc858"
    ],
@@ -1977,7 +1981,7 @@
   },
   {
    "token": "0x7bae7a90c7328969614b3efbee8c4a9026befea8",
-   "smart_wallets": 48,
+   "smart_wallets": 47,
    "wallets": [
     "0x6d3f31e56e5d1d25f39c1d2d3dfbce849c29da7d",
     "0x8c50b739c78922e1c25a92f0dd5ef5ca4c176364",
@@ -1987,10 +1991,8 @@
     "0x1bd64e2a8abd9cc83dfe440daa9c83bd801e6911",
     "0x48e07a38665e926c46b4ea2024be5b152460cc36",
     "0x4909b38553a154a723431ca886131358c1454539",
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0x52313fecdae517a2bbc2009c6925454d9caddcaa",
     "0x55300572ae01be3e0ee9992c7a4e54807430d2b1",
-    "0x56bff5f9b43e2d92e2a41e68ffc0eebb92b21b29",
     "0x5eecccd9545c6956e260c7a4d01fb4bb2c0992eb",
     "0x64d20433d51433b175ccf1096b64156dd260584a",
     "0xbd84512dcce43c9b2b353cffe4a7c4cbf78605fe",
@@ -2002,7 +2004,6 @@
     "0x642cc673cc516d102ec56257edbb4c62ab99e595",
     "0x087a61e31e2020a7c3a8c0305420bae9fd41a546",
     "0x999557b4702cabc012526728a5d56f1b70199999",
-    "0x139d5cb2867441511bd163ed5c522cc76702d5ca",
     "0x288cf4266e3bb01abe5701c24b9fa8c4d332019c",
     "0x28be1891b3d4cb358c691087bfa00db77afb31b4",
     "0x2d06f60c22f3199b06d6f3028d56fd37720c2c77",
@@ -2021,20 +2022,20 @@
     "0x2e27296db73efa090c33823b0b637f031d1a1f97",
     "0xa1247f9063ca97ffa7eea68b14c25b111f7d8ce5",
     "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
+    "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
+    "0xbb47795e52d502e25b398eda4f0b5eb40b217da5",
     "0x987b2a3297e9e3e8dfa07854453e951e4637cd8d",
+    "0x6c2684b75dd759e45f3f199148e62dbaae7811a3",
     "0x0464eeb719c16e7c300c9581bd527bf8554355de",
     "0x4aa6b563716ab9f1f279bd2313f135a32c4d6ee4",
-    "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
-    "0xa9788b84c5ffa8d4be88e05cfa54cfeda711727d",
-    "0xafcb5c8c2d0e1818b21b663323b440dcd4800451"
+    "0xafcb5c8c2d0e1818b21b663323b440dcd4800451",
+    "0x2385763463e1ea3e1038cf8d1d04d5ab6c2a3239"
    ],
    "clean_wallets": [
     "0x10effb8ad8a3ff08b3249fa82a747372a35443f0",
     "0x1bd64e2a8abd9cc83dfe440daa9c83bd801e6911",
     "0x4909b38553a154a723431ca886131358c1454539",
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0x55300572ae01be3e0ee9992c7a4e54807430d2b1",
-    "0x56bff5f9b43e2d92e2a41e68ffc0eebb92b21b29",
     "0x5eecccd9545c6956e260c7a4d01fb4bb2c0992eb",
     "0xbd84512dcce43c9b2b353cffe4a7c4cbf78605fe",
     "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
@@ -2042,7 +2043,6 @@
     "0xf644a943d2b457ea09ce438eb400f015d07f8847",
     "0x642cc673cc516d102ec56257edbb4c62ab99e595",
     "0x999557b4702cabc012526728a5d56f1b70199999",
-    "0x139d5cb2867441511bd163ed5c522cc76702d5ca",
     "0x288cf4266e3bb01abe5701c24b9fa8c4d332019c",
     "0x28be1891b3d4cb358c691087bfa00db77afb31b4",
     "0x2d06f60c22f3199b06d6f3028d56fd37720c2c77",
@@ -2050,21 +2050,21 @@
     "0x5a43fdd4ffb21336c20c12b419d3ff86eabd66ef",
     "0xaf87f8780e1cc4bc7bfc40ad8226971bada6f580",
     "0xcfbd50e6b24f196cf759d8697dac0c8fc35c02c4",
-    "0xee92a5cce917da8d1552900def6d381bc0392ae7",
     "0xf315aa3ef2981bf33f64fbe8a5bf74dfe961ba55",
     "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
+    "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
+    "0x6c2684b75dd759e45f3f199148e62dbaae7811a3",
     "0x0464eeb719c16e7c300c9581bd527bf8554355de",
     "0x4aa6b563716ab9f1f279bd2313f135a32c4d6ee4",
-    "0xa854a4b84e9554d8c9a35d4af57805398eebc315"
+    "0x2385763463e1ea3e1038cf8d1d04d5ab6c2a3239"
    ],
    "pump_x": 208.1,
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
    "token": "0x000de658153f47f23e92973c8eb1e89762703676",
-   "smart_wallets": 41,
+   "smart_wallets": 38,
    "wallets": [
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0x64d20433d51433b175ccf1096b64156dd260584a",
     "0x6b003240cdaf1caa8cb7e33bdec5465808356258",
     "0x976df626dcfad0243c600d0d4e72b70206e241bc",
@@ -2075,18 +2075,16 @@
     "0xc7170e21bc2ae8d11df525d9ec9612291a566d94",
     "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
     "0x087a61e31e2020a7c3a8c0305420bae9fd41a546",
-    "0x139d5cb2867441511bd163ed5c522cc76702d5ca",
-    "0x1761fb3e55ed60674a62c9f0bfa44c8b392f9e47",
     "0x288cf4266e3bb01abe5701c24b9fa8c4d332019c",
     "0x28be1891b3d4cb358c691087bfa00db77afb31b4",
     "0x2d06f60c22f3199b06d6f3028d56fd37720c2c77",
     "0x32a83fecc8359d4389961a571371cea7535e195d",
+    "0x36c13b4051aaa5b02528ac33b3f9a0404e5941fe",
     "0x3db390d1babed215ef380dd3308b13aeff811bda",
     "0x4670375739c7721692bec4ed0d73608fe010ff05",
     "0x4a432882b9468421e18d006a4bbf17bb940d3a90",
     "0x55a961e9899c9f4c9f13ec1dfc7dc8a343fcdebf",
     "0x5a43fdd4ffb21336c20c12b419d3ff86eabd66ef",
-    "0x661152d8a4941787d7723dda0bc5e17a4bf4b250",
     "0x7a808c23faec19ec57d9aad51453ca5c18fde0a3",
     "0x8a19a1faff23737d5aae98033dc58b194f603dfc",
     "0x8f5c7349dfe950691080b42d4cc4d4e384d236a0",
@@ -2107,31 +2105,26 @@
     "0xf47c4e37ac1917d9f1b99a5e022fa72cee6cd0be"
    ],
    "clean_wallets": [
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0xa6e5bf433649638159f552637dcce9e41387442f",
     "0xa927107e7870a772b497dfa65d220e81cb8b41bf",
     "0xb7add57322056bf2c71a22be6e305958c53913b6",
     "0xbd84512dcce43c9b2b353cffe4a7c4cbf78605fe",
     "0xc7170e21bc2ae8d11df525d9ec9612291a566d94",
     "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
-    "0x139d5cb2867441511bd163ed5c522cc76702d5ca",
-    "0x1761fb3e55ed60674a62c9f0bfa44c8b392f9e47",
     "0x288cf4266e3bb01abe5701c24b9fa8c4d332019c",
     "0x28be1891b3d4cb358c691087bfa00db77afb31b4",
     "0x2d06f60c22f3199b06d6f3028d56fd37720c2c77",
+    "0x36c13b4051aaa5b02528ac33b3f9a0404e5941fe",
     "0x3db390d1babed215ef380dd3308b13aeff811bda",
     "0x4670375739c7721692bec4ed0d73608fe010ff05",
     "0x5a43fdd4ffb21336c20c12b419d3ff86eabd66ef",
-    "0x661152d8a4941787d7723dda0bc5e17a4bf4b250",
     "0x7a808c23faec19ec57d9aad51453ca5c18fde0a3",
     "0x8a19a1faff23737d5aae98033dc58b194f603dfc",
     "0x8f5c7349dfe950691080b42d4cc4d4e384d236a0",
-    "0x913c0ac539def014f7d0f0daafbd3fe4e70a00fd",
     "0xaf87f8780e1cc4bc7bfc40ad8226971bada6f580",
     "0xbef9fc7326d7437cc8d8b412ce5a98cc4017e7d6",
     "0xcfbd50e6b24f196cf759d8697dac0c8fc35c02c4",
     "0xe200007fb83b7916a300dfa97c00000073e2edd2",
-    "0xee92a5cce917da8d1552900def6d381bc0392ae7",
     "0xf315aa3ef2981bf33f64fbe8a5bf74dfe961ba55",
     "0xf47c4e37ac1917d9f1b99a5e022fa72cee6cd0be"
    ],
@@ -2140,7 +2133,7 @@
   },
   {
    "token": "0x2fc6de9c65a620f918ca7d1191d3afa495ca2898",
-   "smart_wallets": 36,
+   "smart_wallets": 33,
    "wallets": [
     "0x8c50b739c78922e1c25a92f0dd5ef5ca4c176364",
     "0x056becc99a8b8c7fea68f3d71d28e1b1ec0eebb4",
@@ -2152,12 +2145,10 @@
     "0x413169a87300c92b27229e6be6608e1c5dc76ebe",
     "0x48e07a38665e926c46b4ea2024be5b152460cc36",
     "0x4909b38553a154a723431ca886131358c1454539",
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0x4bb028320ea82031f2ac8719a3ed4e48576fcc86",
     "0x4f21e1e86e9524cc615571c2e9b78e27a6433333",
     "0x52313fecdae517a2bbc2009c6925454d9caddcaa",
     "0x55300572ae01be3e0ee9992c7a4e54807430d2b1",
-    "0x56bff5f9b43e2d92e2a41e68ffc0eebb92b21b29",
     "0x5813ec7dd3d19a0e644c236afb4b6d5ebe763f34",
     "0x5eecccd9545c6956e260c7a4d01fb4bb2c0992eb",
     "0x64d20433d51433b175ccf1096b64156dd260584a",
@@ -2171,7 +2162,6 @@
     "0xcc74fc1c055dc8996e1c33e47e3a7741691b9375",
     "0xd783faf4b37b5217b7ed9382916a09af09ff069d",
     "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
-    "0xe4849339d8c4cc1fb7a8dfed830d2473ce764a9b",
     "0xee4afd94b2fcdd38a67ff9b207871687df0f20e7",
     "0xeffa40dc3907f12e05f4ac8634d2288871fd849b",
     "0xf2cd2fc4504579d6d7362e472da114c60bbb5a79",
@@ -2184,11 +2174,9 @@
     "0x10effb8ad8a3ff08b3249fa82a747372a35443f0",
     "0x1bd64e2a8abd9cc83dfe440daa9c83bd801e6911",
     "0x4909b38553a154a723431ca886131358c1454539",
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0x4bb028320ea82031f2ac8719a3ed4e48576fcc86",
     "0x4f21e1e86e9524cc615571c2e9b78e27a6433333",
     "0x55300572ae01be3e0ee9992c7a4e54807430d2b1",
-    "0x56bff5f9b43e2d92e2a41e68ffc0eebb92b21b29",
     "0x5813ec7dd3d19a0e644c236afb4b6d5ebe763f34",
     "0x5eecccd9545c6956e260c7a4d01fb4bb2c0992eb",
     "0xa6e5bf433649638159f552637dcce9e41387442f",
@@ -2198,7 +2186,6 @@
     "0xc7170e21bc2ae8d11df525d9ec9612291a566d94",
     "0xcc74fc1c055dc8996e1c33e47e3a7741691b9375",
     "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
-    "0xe4849339d8c4cc1fb7a8dfed830d2473ce764a9b",
     "0xee4afd94b2fcdd38a67ff9b207871687df0f20e7",
     "0xeffa40dc3907f12e05f4ac8634d2288871fd849b",
     "0xf644a943d2b457ea09ce438eb400f015d07f8847",
@@ -2210,15 +2197,15 @@
   },
   {
    "token": "0x866409f3bd47bbd710bccec625bd4f1a3398830c",
-   "smart_wallets": 22,
+   "smart_wallets": 21,
    "wallets": [
     "0x8c50b739c78922e1c25a92f0dd5ef5ca4c176364",
     "0x1725b0f877246c869da8480013054897d91116e4",
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0x64d20433d51433b175ccf1096b64156dd260584a",
     "0xbd84512dcce43c9b2b353cffe4a7c4cbf78605fe",
     "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
     "0x642cc673cc516d102ec56257edbb4c62ab99e595",
+    "0x36c13b4051aaa5b02528ac33b3f9a0404e5941fe",
     "0x4670375739c7721692bec4ed0d73608fe010ff05",
     "0x913c0ac539def014f7d0f0daafbd3fe4e70a00fd",
     "0xa4362e50156e58c96f38239b40527cce1b3a2eaf",
@@ -2227,69 +2214,28 @@
     "0xe96487cb27d593a31c814ab644cd314cceb68a53",
     "0xf47c4e37ac1917d9f1b99a5e022fa72cee6cd0be",
     "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
+    "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
     "0x987b2a3297e9e3e8dfa07854453e951e4637cd8d",
     "0x0464eeb719c16e7c300c9581bd527bf8554355de",
     "0x4aa6b563716ab9f1f279bd2313f135a32c4d6ee4",
-    "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
-    "0xa9788b84c5ffa8d4be88e05cfa54cfeda711727d",
     "0xafcb5c8c2d0e1818b21b663323b440dcd4800451",
     "0xeeb8bb3b3dd9c92faf912be38f241003130718d2"
    ],
    "clean_wallets": [
-    "0x4b86f6809e631094d11dbf9133c7d7f879f988b0",
     "0xbd84512dcce43c9b2b353cffe4a7c4cbf78605fe",
     "0xdffc608090264c78e6bd1a43c7ea46f8e4f029d0",
     "0x642cc673cc516d102ec56257edbb4c62ab99e595",
+    "0x36c13b4051aaa5b02528ac33b3f9a0404e5941fe",
     "0x4670375739c7721692bec4ed0d73608fe010ff05",
-    "0x913c0ac539def014f7d0f0daafbd3fe4e70a00fd",
     "0xaf87f8780e1cc4bc7bfc40ad8226971bada6f580",
     "0xbef9fc7326d7437cc8d8b412ce5a98cc4017e7d6",
     "0xf47c4e37ac1917d9f1b99a5e022fa72cee6cd0be",
     "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
+    "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
     "0x0464eeb719c16e7c300c9581bd527bf8554355de",
-    "0x4aa6b563716ab9f1f279bd2313f135a32c4d6ee4",
-    "0xa854a4b84e9554d8c9a35d4af57805398eebc315"
+    "0x4aa6b563716ab9f1f279bd2313f135a32c4d6ee4"
    ],
    "pump_x": 43.0,
-   "note": "same low cap bought early by >=3 smart wallets"
-  },
-  {
-   "token": "0xd086f891229cd123aadfcae7c4b40150a80fd9d7",
-   "smart_wallets": 16,
-   "wallets": [
-    "0x7e95df59470184dedfd8ae6ab019afa67cfd72b4",
-    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
-    "0x7a624508609f4bda8c296d9a736af0f7b9904841",
-    "0x3db390d1babed215ef380dd3308b13aeff811bda",
-    "0x23a714b3f98d53c3e09b7c8c27af8e0c966ec3ad",
-    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
-    "0x5972da602eecf3ea0c3218c570801dfea2b05ae3",
-    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
-    "0x2c11254a138ae56cdb21cf0ee3067c32442aca35",
-    "0x0076c81fe5f80045eef7fb011e066bcd8fd37baa",
-    "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
-    "0x89872c5cf211ab91c2532d898b650f3f286bb88a",
-    "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
-    "0xfa8eece355cfcf4f75640fa92ae88a1688391b46",
-    "0x9631335762e3603d2a7507d84838aa3236d52745",
-    "0xce02243777cc24e11b022ded91f2ceb4766be522"
-   ],
-   "clean_wallets": [
-    "0x7e95df59470184dedfd8ae6ab019afa67cfd72b4",
-    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
-    "0x3db390d1babed215ef380dd3308b13aeff811bda",
-    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
-    "0x5972da602eecf3ea0c3218c570801dfea2b05ae3",
-    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
-    "0x2c11254a138ae56cdb21cf0ee3067c32442aca35",
-    "0x0076c81fe5f80045eef7fb011e066bcd8fd37baa",
-    "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
-    "0x89872c5cf211ab91c2532d898b650f3f286bb88a",
-    "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
-    "0x9631335762e3603d2a7507d84838aa3236d52745",
-    "0xce02243777cc24e11b022ded91f2ceb4766be522"
-   ],
-   "pump_x": 465.5,
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
@@ -2297,12 +2243,12 @@
    "smart_wallets": 19,
    "wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
     "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
     "0x5cfe426dde350e72893faa1cef33239837f186ed",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0x844f3451786edb619cbf990759a0651c8d126da7",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
@@ -2318,9 +2264,9 @@
    ],
    "clean_wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
+    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
     "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0x22e82b400d25c8933aa33d92a45b4700a483efe6",
@@ -2334,46 +2280,8 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
-   "token": "0xacc8de336f5d2366fa7334383d8fab73499f582a",
-   "smart_wallets": 16,
-   "wallets": [
-    "0x4909b38553a154a723431ca886131358c1454539",
-    "0x4f21e1e86e9524cc615571c2e9b78e27a6433333",
-    "0xc7a8f4f75f5e165a1d281d9d96236a3f78b364ed",
-    "0x7a624508609f4bda8c296d9a736af0f7b9904841",
-    "0xff178fb539cce305ffaab028594541868add6fae",
-    "0x3db390d1babed215ef380dd3308b13aeff811bda",
-    "0x91dc0fbd6d30783abea7291b512bfe59d2294a3c",
-    "0xe200007fb83b7916a300dfa97c00000073e2edd2",
-    "0x4b36ca44383f9df00b2798b396ce7dcc72653e40",
-    "0x2e27296db73efa090c33823b0b637f031d1a1f97",
-    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
-    "0x5972da602eecf3ea0c3218c570801dfea2b05ae3",
-    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
-    "0x65ff911a8eb3a07cfeb7c8009af9b0f6158e7640",
-    "0x8337683b01fad0f733a191819547b2202d3ab2d6",
-    "0xb6e76a44fa0cb2c599d2f0f35847963d8afcc089"
-   ],
-   "clean_wallets": [
-    "0x4909b38553a154a723431ca886131358c1454539",
-    "0x4f21e1e86e9524cc615571c2e9b78e27a6433333",
-    "0xff178fb539cce305ffaab028594541868add6fae",
-    "0x3db390d1babed215ef380dd3308b13aeff811bda",
-    "0xe200007fb83b7916a300dfa97c00000073e2edd2",
-    "0x4b36ca44383f9df00b2798b396ce7dcc72653e40",
-    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
-    "0x5972da602eecf3ea0c3218c570801dfea2b05ae3",
-    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
-    "0x65ff911a8eb3a07cfeb7c8009af9b0f6158e7640",
-    "0x8337683b01fad0f733a191819547b2202d3ab2d6",
-    "0xb6e76a44fa0cb2c599d2f0f35847963d8afcc089"
-   ],
-   "pump_x": 20.8,
-   "note": "same low cap bought early by >=3 smart wallets"
-  },
-  {
    "token": "0x384b028739f8b2c5d187bca0bbe20bd04d72f00d",
-   "smart_wallets": 24,
+   "smart_wallets": 22,
    "wallets": [
     "0x8c50b739c78922e1c25a92f0dd5ef5ca4c176364",
     "0x4909b38553a154a723431ca886131358c1454539",
@@ -2386,7 +2294,6 @@
     "0xc2cce10d7e47e5d0681f82070fe6d72d0f7ae5c0",
     "0x65ff911a8eb3a07cfeb7c8009af9b0f6158e7640",
     "0xb6e76a44fa0cb2c599d2f0f35847963d8afcc089",
-    "0x0ac2407468e253114f96b8b78e17c73a07a90cb8",
     "0x2f4084fb43072c263caaea0901ff4e8647ef4887",
     "0xa4bd4806a7e7e49baaa1343e303eeaeab52988ee",
     "0x155b20eab9791c8766b63d218617f781eafe2040",
@@ -2397,7 +2304,6 @@
     "0x8e3094af331673f4f7e9cb74b539ad07f862ef4c",
     "0xc0b110808ad28bc6d4dac1f0cfb3b50f28723b85",
     "0xc8abb207364b22a4bf3f3088258ba07e471a0a6c",
-    "0xd9ce0d7807ea6fcd1a5ab721fa6bdd8e23bc2c89",
     "0xf57be2ae095071227131e761cfe87ed64b9d6e79"
    ],
    "clean_wallets": [
@@ -2416,37 +2322,37 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
-   "token": "0xff8e65cf4defc0583bc736f30a8de9aac341e2a7",
+   "token": "0xacc8de336f5d2366fa7334383d8fab73499f582a",
    "smart_wallets": 14,
    "wallets": [
-    "0xd102a65084d024a28f0d2f2421a0ea5bff4b23ab",
-    "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
-    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
-    "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0xc27c3d36736bf136a4e26c786bd4da779d4e7da6",
-    "0x364b9311316b3836db2c0c94482e0fe3ef377421",
-    "0x8a8abceb998f7be7e4e444897f8173ec957d9318",
-    "0x359be6059ae110644bf4e73395d02e800f7f8f7f",
-    "0x11801ad0fafa5c39b0e27271c49a0a5f4c81dade",
-    "0x475afd0a049edcba25da818e90672644a358ccb9",
-    "0x5d41e34084231cb7642ef758a17bdcf2d33fbf2a"
+    "0x4909b38553a154a723431ca886131358c1454539",
+    "0x4f21e1e86e9524cc615571c2e9b78e27a6433333",
+    "0xc7a8f4f75f5e165a1d281d9d96236a3f78b364ed",
+    "0x7a624508609f4bda8c296d9a736af0f7b9904841",
+    "0xff178fb539cce305ffaab028594541868add6fae",
+    "0x3db390d1babed215ef380dd3308b13aeff811bda",
+    "0x91dc0fbd6d30783abea7291b512bfe59d2294a3c",
+    "0xe200007fb83b7916a300dfa97c00000073e2edd2",
+    "0x2e27296db73efa090c33823b0b637f031d1a1f97",
+    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
+    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
+    "0x65ff911a8eb3a07cfeb7c8009af9b0f6158e7640",
+    "0x8337683b01fad0f733a191819547b2202d3ab2d6",
+    "0xb6e76a44fa0cb2c599d2f0f35847963d8afcc089"
    ],
    "clean_wallets": [
-    "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0xc27c3d36736bf136a4e26c786bd4da779d4e7da6",
-    "0x8a8abceb998f7be7e4e444897f8173ec957d9318",
-    "0x359be6059ae110644bf4e73395d02e800f7f8f7f",
-    "0x11801ad0fafa5c39b0e27271c49a0a5f4c81dade",
-    "0x475afd0a049edcba25da818e90672644a358ccb9",
-    "0x5d41e34084231cb7642ef758a17bdcf2d33fbf2a"
+    "0x4909b38553a154a723431ca886131358c1454539",
+    "0x4f21e1e86e9524cc615571c2e9b78e27a6433333",
+    "0xff178fb539cce305ffaab028594541868add6fae",
+    "0x3db390d1babed215ef380dd3308b13aeff811bda",
+    "0xe200007fb83b7916a300dfa97c00000073e2edd2",
+    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
+    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
+    "0x65ff911a8eb3a07cfeb7c8009af9b0f6158e7640",
+    "0x8337683b01fad0f733a191819547b2202d3ab2d6",
+    "0xb6e76a44fa0cb2c599d2f0f35847963d8afcc089"
    ],
-   "pump_x": 23.5,
+   "pump_x": 20.8,
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
@@ -2454,9 +2360,9 @@
    "smart_wallets": 11,
    "wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x07dc83b4d36d9bda30a552d8094cb6a29c937eeb",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0x26d1e4932bc4f81bd7a14004be9b22c3d2f45b9d",
     "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
@@ -2467,9 +2373,9 @@
    ],
    "clean_wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x07dc83b4d36d9bda30a552d8094cb6a29c937eeb",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0x26d1e4932bc4f81bd7a14004be9b22c3d2f45b9d",
     "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
@@ -2481,35 +2387,66 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
-   "token": "0x25726779442711ebc88657d41b17c8a58447f9c0",
+   "token": "0xff8e65cf4defc0583bc736f30a8de9aac341e2a7",
    "smart_wallets": 13,
    "wallets": [
-    "0x52313fecdae517a2bbc2009c6925454d9caddcaa",
-    "0x56bff5f9b43e2d92e2a41e68ffc0eebb92b21b29",
-    "0xf2cd2fc4504579d6d7362e472da114c60bbb5a79",
-    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
-    "0xfe75f77167b82bf9a58d8b8e75f19985d56237be",
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0xd102a65084d024a28f0d2f2421a0ea5bff4b23ab",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x999557b4702cabc012526728a5d56f1b70199999",
-    "0xff178fb539cce305ffaab028594541868add6fae",
-    "0x2e27296db73efa090c33823b0b637f031d1a1f97",
-    "0x502b165b5bcdb78cffe32d1ba0caae732dfceda0",
-    "0xfe84886de77a19ab0f5097d97cd1e195fe660c0c",
-    "0x62edc3a2d496a69f15674d8803b07937c3f5c42d",
-    "0xa1247f9063ca97ffa7eea68b14c25b111f7d8ce5"
+    "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
+    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
+    "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
+    "0xc27c3d36736bf136a4e26c786bd4da779d4e7da6",
+    "0x364b9311316b3836db2c0c94482e0fe3ef377421",
+    "0x8a8abceb998f7be7e4e444897f8173ec957d9318",
+    "0x359be6059ae110644bf4e73395d02e800f7f8f7f",
+    "0x475afd0a049edcba25da818e90672644a358ccb9",
+    "0x5d41e34084231cb7642ef758a17bdcf2d33fbf2a"
    ],
    "clean_wallets": [
-    "0x56bff5f9b43e2d92e2a41e68ffc0eebb92b21b29",
-    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
-    "0xfe75f77167b82bf9a58d8b8e75f19985d56237be",
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x999557b4702cabc012526728a5d56f1b70199999",
-    "0xff178fb539cce305ffaab028594541868add6fae",
-    "0x502b165b5bcdb78cffe32d1ba0caae732dfceda0",
-    "0xfe84886de77a19ab0f5097d97cd1e195fe660c0c",
-    "0x62edc3a2d496a69f15674d8803b07937c3f5c42d"
+    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
+    "0xc27c3d36736bf136a4e26c786bd4da779d4e7da6",
+    "0x8a8abceb998f7be7e4e444897f8173ec957d9318",
+    "0x359be6059ae110644bf4e73395d02e800f7f8f7f",
+    "0x475afd0a049edcba25da818e90672644a358ccb9",
+    "0x5d41e34084231cb7642ef758a17bdcf2d33fbf2a"
    ],
-   "pump_x": 105.4,
+   "pump_x": 23.5,
+   "note": "same low cap bought early by >=3 smart wallets"
+  },
+  {
+   "token": "0xd086f891229cd123aadfcae7c4b40150a80fd9d7",
+   "smart_wallets": 12,
+   "wallets": [
+    "0x7e95df59470184dedfd8ae6ab019afa67cfd72b4",
+    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
+    "0x7a624508609f4bda8c296d9a736af0f7b9904841",
+    "0x3db390d1babed215ef380dd3308b13aeff811bda",
+    "0x23a714b3f98d53c3e09b7c8c27af8e0c966ec3ad",
+    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
+    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
+    "0x2c11254a138ae56cdb21cf0ee3067c32442aca35",
+    "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
+    "0x89872c5cf211ab91c2532d898b650f3f286bb88a",
+    "0x03ad9259a227e44886c6b1c1833c2e79379b976a",
+    "0xfa8eece355cfcf4f75640fa92ae88a1688391b46"
+   ],
+   "clean_wallets": [
+    "0x7e95df59470184dedfd8ae6ab019afa67cfd72b4",
+    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
+    "0x3db390d1babed215ef380dd3308b13aeff811bda",
+    "0x0bd5a39977184acfb6a119937425641e7b1ec75f",
+    "0x6379ce429dfb804fec6396ae67e8f7d3842749bd",
+    "0x2c11254a138ae56cdb21cf0ee3067c32442aca35",
+    "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
+    "0x89872c5cf211ab91c2532d898b650f3f286bb88a",
+    "0x03ad9259a227e44886c6b1c1833c2e79379b976a"
+   ],
+   "pump_x": 465.5,
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
@@ -2517,16 +2454,16 @@
    "smart_wallets": 19,
    "wallets": [
     "0xf4b34eed91ae143affc1ca4e613d95be063b253c",
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
     "0x776e5a2a72f9711ed818e2a0535d3d01cf8ed3d6",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
     "0xd102a65084d024a28f0d2f2421a0ea5bff4b23ab",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x5cfe426dde350e72893faa1cef33239837f186ed",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
     "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x844f3451786edb619cbf990759a0651c8d126da7",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0xadf7b7e6a62c1712f8d337aa33c6c8f7027b36f8",
@@ -2538,9 +2475,9 @@
    ],
    "clean_wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
+    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0x22e82b400d25c8933aa33d92a45b4700a483efe6",
     "0xb8ca5241e8aeb1d30d6ace35d012842f0bec344a",
@@ -2553,15 +2490,15 @@
    "token": "0xda201daeb934aab6d87c6c9f38368fb498a25a19",
    "smart_wallets": 15,
    "wallets": [
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
     "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x5cfe426dde350e72893faa1cef33239837f186ed",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
     "0x844f3451786edb619cbf990759a0651c8d126da7",
     "0x34c39fb0ab6b37a410907376bdafbcfab14a885e",
     "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
@@ -2570,11 +2507,11 @@
     "0xad8a940ff05b65b1e5d7550be71af802c6660f78"
    ],
    "clean_wallets": [
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x34c39fb0ab6b37a410907376bdafbcfab14a885e",
     "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
     "0xad8a940ff05b65b1e5d7550be71af802c6660f78"
@@ -2583,45 +2520,15 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
-   "token": "0x1b5725c54a60c7cb1d590abb49c1a13b0ea00438",
-   "smart_wallets": 13,
-   "wallets": [
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
-    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
-    "0x9357fa33c561fc7883facbefcb2e985b1800d435",
-    "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
-    "0x49c91c97e1d13a9f1b8e748505bbcfcd949a9515",
-    "0x668f9004af7058297f1e282d92e98755ff415e26",
-    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951"
-   ],
-   "clean_wallets": [
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
-    "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
-    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951"
-   ],
-   "pump_x": 30.2,
-   "note": "same low cap bought early by >=3 smart wallets"
-  },
-  {
    "token": "0xd0f3d35c82f0e773c74e002cc12b45da5b402d7f",
-   "smart_wallets": 13,
+   "smart_wallets": 14,
    "wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0xd783faf4b37b5217b7ed9382916a09af09ff069d",
     "0x5cfe426dde350e72893faa1cef33239837f186ed",
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x97eebd2f8638f0d4c3762db1a35ddfeefaa0c8be",
     "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0x34c39fb0ab6b37a410907376bdafbcfab14a885e",
     "0x579d41f9be27cd2d0b9c2decc82877ae87c56b4c",
@@ -2645,16 +2552,77 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
+   "token": "0x1b5725c54a60c7cb1d590abb49c1a13b0ea00438",
+   "smart_wallets": 13,
+   "wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
+    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
+    "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
+    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
+    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
+    "0x9357fa33c561fc7883facbefcb2e985b1800d435",
+    "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
+    "0x49c91c97e1d13a9f1b8e748505bbcfcd949a9515",
+    "0x668f9004af7058297f1e282d92e98755ff415e26",
+    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951"
+   ],
+   "clean_wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
+    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
+    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
+    "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
+    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951"
+   ],
+   "pump_x": 30.2,
+   "note": "same low cap bought early by >=3 smart wallets"
+  },
+  {
+   "token": "0x25726779442711ebc88657d41b17c8a58447f9c0",
+   "smart_wallets": 12,
+   "wallets": [
+    "0x52313fecdae517a2bbc2009c6925454d9caddcaa",
+    "0xf2cd2fc4504579d6d7362e472da114c60bbb5a79",
+    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
+    "0xfe75f77167b82bf9a58d8b8e75f19985d56237be",
+    "0xd5734918bebfae89630df8c6605074dece68cb69",
+    "0x999557b4702cabc012526728a5d56f1b70199999",
+    "0xff178fb539cce305ffaab028594541868add6fae",
+    "0x2e27296db73efa090c33823b0b637f031d1a1f97",
+    "0x502b165b5bcdb78cffe32d1ba0caae732dfceda0",
+    "0xfe84886de77a19ab0f5097d97cd1e195fe660c0c",
+    "0x62edc3a2d496a69f15674d8803b07937c3f5c42d",
+    "0xa1247f9063ca97ffa7eea68b14c25b111f7d8ce5"
+   ],
+   "clean_wallets": [
+    "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
+    "0xfe75f77167b82bf9a58d8b8e75f19985d56237be",
+    "0xd5734918bebfae89630df8c6605074dece68cb69",
+    "0x999557b4702cabc012526728a5d56f1b70199999",
+    "0xff178fb539cce305ffaab028594541868add6fae",
+    "0x502b165b5bcdb78cffe32d1ba0caae732dfceda0",
+    "0xfe84886de77a19ab0f5097d97cd1e195fe660c0c",
+    "0x62edc3a2d496a69f15674d8803b07937c3f5c42d"
+   ],
+   "pump_x": 105.4,
+   "note": "same low cap bought early by >=3 smart wallets"
+  },
+  {
    "token": "0x0876adfa839d623c10dd1d59310829796f7ce181",
    "smart_wallets": 15,
    "wallets": [
     "0x776e5a2a72f9711ed818e2a0535d3d01cf8ed3d6",
     "0xd102a65084d024a28f0d2f2421a0ea5bff4b23ab",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0xd5734918bebfae89630df8c6605074dece68cb69",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
     "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0x844f3451786edb619cbf990759a0651c8d126da7",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
@@ -2665,9 +2633,9 @@
     "0x475afd0a049edcba25da818e90672644a358ccb9"
    ],
    "clean_wallets": [
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0xd5734918bebfae89630df8c6605074dece68cb69",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0x359be6059ae110644bf4e73395d02e800f7f8f7f",
@@ -2681,6 +2649,8 @@
    "smart_wallets": 14,
    "wallets": [
     "0xd102a65084d024a28f0d2f2421a0ea5bff4b23ab",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
@@ -2688,18 +2658,16 @@
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
     "0x07dc83b4d36d9bda30a552d8094cb6a29c937eeb",
     "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0xede754a521d7e7d2c3d3d8e941c7fcca86b9b267",
-    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
     "0xb3620ac45d8708130837fd69a90cc5b63ca75f6c",
     "0xe200007fb83b7916a300dfa97c00000073e2edd2",
     "0xe02fb854f43273eef1b2f32063f02049667327da"
    ],
    "clean_wallets": [
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x07dc83b4d36d9bda30a552d8094cb6a29c937eeb",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0xb3620ac45d8708130837fd69a90cc5b63ca75f6c",
     "0xe200007fb83b7916a300dfa97c00000073e2edd2",
     "0xe02fb854f43273eef1b2f32063f02049667327da"
@@ -2711,6 +2679,7 @@
    "token": "0x7526125d3714920b52dbad4493ae98418164cac5",
    "smart_wallets": 13,
    "wallets": [
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x413169a87300c92b27229e6be6608e1c5dc76ebe",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
@@ -2719,18 +2688,17 @@
     "0xc8cf2ee2fa8ba15cb2f0c41191a29f0b2a404394",
     "0x07dc83b4d36d9bda30a552d8094cb6a29c937eeb",
     "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x11f722035073824a0fc87c53d7f36f2253c806c4",
     "0x6c7f3c2f2006eb0f4361817ddc2b94fe711cadde",
     "0xede754a521d7e7d2c3d3d8e941c7fcca86b9b267",
     "0xf93acfa08f437b6b89730529ab47273414bc150a"
    ],
    "clean_wallets": [
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
     "0xc8cf2ee2fa8ba15cb2f0c41191a29f0b2a404394",
     "0x07dc83b4d36d9bda30a552d8094cb6a29c937eeb",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x11f722035073824a0fc87c53d7f36f2253c806c4",
     "0x6c7f3c2f2006eb0f4361817ddc2b94fe711cadde"
    ],
@@ -2738,15 +2706,100 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
+   "token": "0xc92bbb3ac37de351861598080a90796f465e0117",
+   "smart_wallets": 12,
+   "wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0x776e5a2a72f9711ed818e2a0535d3d01cf8ed3d6",
+    "0x9236dc17215c70a884d96192e441b65a60e62240",
+    "0xd5cdd8b9ea483e2a0d79a0622b585e6a73698579",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x97eebd2f8638f0d4c3762db1a35ddfeefaa0c8be",
+    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
+    "0xf732409680baa207617c0d82243f47687fcc91e9",
+    "0x36ff72dd837566629a27534fabd1e25d348bb50b",
+    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
+    "0x9357fa33c561fc7883facbefcb2e985b1800d435",
+    "0xa821be56c7a0afb02192054d96c6e0ab088d6317"
+   ],
+   "clean_wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0xd5cdd8b9ea483e2a0d79a0622b585e6a73698579",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
+    "0xf732409680baa207617c0d82243f47687fcc91e9",
+    "0x36ff72dd837566629a27534fabd1e25d348bb50b",
+    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c"
+   ],
+   "pump_x": 79.0,
+   "note": "same low cap bought early by >=3 smart wallets"
+  },
+  {
+   "token": "0x4bd73c6116d52e883c96147096b0bcf9e326c631",
+   "smart_wallets": 11,
+   "wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0x776e5a2a72f9711ed818e2a0535d3d01cf8ed3d6",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0xd5734918bebfae89630df8c6605074dece68cb69",
+    "0x97eebd2f8638f0d4c3762db1a35ddfeefaa0c8be",
+    "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
+    "0x9357fa33c561fc7883facbefcb2e985b1800d435",
+    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
+    "0x01db4dcc3fef7617f42d3c15ea08e8c7f57e719c",
+    "0x8a8abceb998f7be7e4e444897f8173ec957d9318"
+   ],
+   "clean_wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0xd5734918bebfae89630df8c6605074dece68cb69",
+    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
+    "0x01db4dcc3fef7617f42d3c15ea08e8c7f57e719c",
+    "0x8a8abceb998f7be7e4e444897f8173ec957d9318"
+   ],
+   "pump_x": 39.6,
+   "note": "same low cap bought early by >=3 smart wallets"
+  },
+  {
+   "token": "0x4834f9d376543cdc6bc788c5a047724289f1fc5d",
+   "smart_wallets": 11,
+   "wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0x9236dc17215c70a884d96192e441b65a60e62240",
+    "0xd5cdd8b9ea483e2a0d79a0622b585e6a73698579",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
+    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
+    "0xf732409680baa207617c0d82243f47687fcc91e9",
+    "0xfa8b93f0e74cdb5a306f29c6e356b887e672829a",
+    "0xf93acfa08f437b6b89730529ab47273414bc150a",
+    "0xa821be56c7a0afb02192054d96c6e0ab088d6317"
+   ],
+   "clean_wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
+    "0xd5cdd8b9ea483e2a0d79a0622b585e6a73698579",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
+    "0xf732409680baa207617c0d82243f47687fcc91e9",
+    "0xfa8b93f0e74cdb5a306f29c6e356b887e672829a"
+   ],
+   "pump_x": 56.1,
+   "note": "same low cap bought early by >=3 smart wallets"
+  },
+  {
    "token": "0x0093b7f3ddb50425d2aa7bd48e57a880236f0368",
    "smart_wallets": 11,
    "wallets": [
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
     "0x776e5a2a72f9711ed818e2a0535d3d01cf8ed3d6",
+    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
     "0x5cfe426dde350e72893faa1cef33239837f186ed",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0x844f3451786edb619cbf990759a0651c8d126da7",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
@@ -2755,8 +2808,8 @@
    ],
    "clean_wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
@@ -2770,12 +2823,12 @@
    "smart_wallets": 11,
    "wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x11f722035073824a0fc87c53d7f36f2253c806c4",
     "0xede754a521d7e7d2c3d3d8e941c7fcca86b9b267",
-    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
     "0x844f3451786edb619cbf990759a0651c8d126da7",
     "0x22e82b400d25c8933aa33d92a45b4700a483efe6",
     "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
@@ -2783,8 +2836,8 @@
    ],
    "clean_wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x11f722035073824a0fc87c53d7f36f2253c806c4",
     "0x22e82b400d25c8933aa33d92a45b4700a483efe6",
     "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
@@ -2794,70 +2847,15 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
-   "token": "0x7664c2b8e61425c7644a92d93e0c9eeb557af201",
-   "smart_wallets": 11,
-   "wallets": [
-    "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
-    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
-    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x5cfe426dde350e72893faa1cef33239837f186ed",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
-    "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
-    "0x85bc19197f90a684cca095a08e4082d8a31e6f87",
-    "0x8fa7a8e8313e3add3eb653b45ea675462bf430b3",
-    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
-    "0xc8cf2ee2fa8ba15cb2f0c41191a29f0b2a404394",
-    "0xf732409680baa207617c0d82243f47687fcc91e9"
-   ],
-   "clean_wallets": [
-    "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
-    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
-    "0x85bc19197f90a684cca095a08e4082d8a31e6f87",
-    "0xab89769f00a6a152c09fc65dbe74a989ecf3163c",
-    "0xc8cf2ee2fa8ba15cb2f0c41191a29f0b2a404394",
-    "0xf732409680baa207617c0d82243f47687fcc91e9"
-   ],
-   "pump_x": 144.7,
-   "note": "same low cap bought early by >=3 smart wallets"
-  },
-  {
-   "token": "0x4bd73c6116d52e883c96147096b0bcf9e326c631",
-   "smart_wallets": 10,
-   "wallets": [
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x776e5a2a72f9711ed818e2a0535d3d01cf8ed3d6",
-    "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0x9357fa33c561fc7883facbefcb2e985b1800d435",
-    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
-    "0x01db4dcc3fef7617f42d3c15ea08e8c7f57e719c",
-    "0x8a8abceb998f7be7e4e444897f8173ec957d9318"
-   ],
-   "clean_wallets": [
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0xbd302cc300400f2a43e1e9e7fd779ef467d4f951",
-    "0x01db4dcc3fef7617f42d3c15ea08e8c7f57e719c",
-    "0x8a8abceb998f7be7e4e444897f8173ec957d9318"
-   ],
-   "pump_x": 39.6,
-   "note": "same low cap bought early by >=3 smart wallets"
-  },
-  {
    "token": "0x5a48fd68445fce6f8e0c0e4ceab7d60215cf2325",
    "smart_wallets": 10,
    "wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0xd5734918bebfae89630df8c6605074dece68cb69",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x579d41f9be27cd2d0b9c2decc82877ae87c56b4c",
     "0x642cc673cc516d102ec56257edbb4c62ab99e595",
     "0x103cb2e6940cbe8db19533a7dabd7cd4c5f8c323",
@@ -2865,9 +2863,9 @@
    ],
    "clean_wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
+    "0xd5734918bebfae89630df8c6605074dece68cb69",
     "0x642cc673cc516d102ec56257edbb4c62ab99e595",
     "0x103cb2e6940cbe8db19533a7dabd7cd4c5f8c323",
     "0x26170e8cd7ed71c58c5d5214783d1518ab929192"
@@ -2876,52 +2874,51 @@
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
-   "token": "0x9b366c41c810761a6c8689546bfaab5d2f85b9c3",
-   "smart_wallets": 10,
+   "token": "0x7b2f02ed41dec24399b0f2c02c81c3107cddb8f9",
+   "smart_wallets": 9,
    "wallets": [
-    "0x776e5a2a72f9711ed818e2a0535d3d01cf8ed3d6",
-    "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
-    "0xf732409680baa207617c0d82243f47687fcc91e9",
-    "0xfa8b93f0e74cdb5a306f29c6e356b887e672829a",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x1f12c72d4a0659922ef0e64c656c00f1b33dbfdf",
     "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
+    "0x9236dc17215c70a884d96192e441b65a60e62240",
     "0xd5cdd8b9ea483e2a0d79a0622b585e6a73698579",
-    "0x9236dc17215c70a884d96192e441b65a60e62240"
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x97eebd2f8638f0d4c3762db1a35ddfeefaa0c8be",
+    "0x36ff72dd837566629a27534fabd1e25d348bb50b",
+    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
+    "0xb3620ac45d8708130837fd69a90cc5b63ca75f6c",
+    "0x597a0ba16f1a961ce8dd177866361e56019e2eb5"
    ],
    "clean_wallets": [
-    "0xf732409680baa207617c0d82243f47687fcc91e9",
-    "0xfa8b93f0e74cdb5a306f29c6e356b887e672829a",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x51d502710b206c8e0e64c6925d134aee217dd972",
-    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
     "0xd5cdd8b9ea483e2a0d79a0622b585e6a73698579",
-    "0x9236dc17215c70a884d96192e441b65a60e62240"
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x36ff72dd837566629a27534fabd1e25d348bb50b",
+    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
+    "0xb3620ac45d8708130837fd69a90cc5b63ca75f6c",
+    "0x597a0ba16f1a961ce8dd177866361e56019e2eb5"
    ],
-   "pump_x": 36.6,
+   "pump_x": 117.7,
    "note": "same low cap bought early by >=3 smart wallets"
   },
   {
    "token": "0x431425c1e0249640c443cd46f3dabd011ea2ec2c",
    "smart_wallets": 9,
    "wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0xd5734918bebfae89630df8c6605074dece68cb69",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
     "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
     "0xc27c3d36736bf136a4e26c786bd4da779d4e7da6",
     "0x364b9311316b3836db2c0c94482e0fe3ef377421",
     "0xc6defd570d52954d28cfcaf1c7dc0c76e062ae35"
    ],
    "clean_wallets": [
+    "0x51d502710b206c8e0e64c6925d134aee217dd972",
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
     "0x4909b38553a154a723431ca886131358c1454539",
     "0xd5734918bebfae89630df8c6605074dece68cb69",
     "0x4c74f40b655dc658abd4fe25d73c46a1bc0b77c6",
-    "0x51d502710b206c8e0e64c6925d134aee217dd972",
     "0xc27c3d36736bf136a4e26c786bd4da779d4e7da6",
     "0xc6defd570d52954d28cfcaf1c7dc0c76e062ae35"
    ],
@@ -2933,12 +2930,12 @@
    "smart_wallets": 13,
    "wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
+    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
     "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x85ad8bf6ae792896f729537456f5dd7ad94afe65",
     "0x0a6a8a734f4bb8af4cfdc007e2b518ef20918066",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
     "0x844f3451786edb619cbf990759a0651c8d126da7",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0x34c39fb0ab6b37a410907376bdafbcfab14a885e",
@@ -2948,40 +2945,13 @@
    ],
    "clean_wallets": [
     "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
-    "0x69a40b315955103590e05bb99cde13b3a1a91956",
     "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
+    "0x69a40b315955103590e05bb99cde13b3a1a91956",
+    "0x4d80cad9281e7c7b8cd774054fcba1c63c557657",
     "0x29eaeadfdcf7d0eeb18ae7a65e602c6831d05e36",
     "0x34c39fb0ab6b37a410907376bdafbcfab14a885e"
    ],
    "pump_x": 45.7,
-   "note": "same low cap bought early by >=3 smart wallets"
-  },
-  {
-   "token": "0xfba3a62d6a0f4c2a339dcc53091147d6c74ea77d",
-   "smart_wallets": 11,
-   "wallets": [
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0xd102a65084d024a28f0d2f2421a0ea5bff4b23ab",
-    "0xd783faf4b37b5217b7ed9382916a09af09ff069d",
-    "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x02037003fe874cedbc69f8c6a693af78ef7d0129",
-    "0x5cfe426dde350e72893faa1cef33239837f186ed",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
-    "0x359be6059ae110644bf4e73395d02e800f7f8f7f",
-    "0xbbdeaa0751128ea9bfc150d2a69a36ba2c47fba2",
-    "0xe0607011caca35cb9e941394ce2dc89a29f007d8"
-   ],
-   "clean_wallets": [
-    "0x7155814014ec19b563a2811f3f26abeb4251bc7d",
-    "0xd5734918bebfae89630df8c6605074dece68cb69",
-    "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0",
-    "0x6e740f24022a5da6a0055dbde3f41ace4ab1185c",
-    "0x359be6059ae110644bf4e73395d02e800f7f8f7f",
-    "0xe0607011caca35cb9e941394ce2dc89a29f007d8"
-   ],
-   "pump_x": 33.3,
    "note": "same low cap bought early by >=3 smart wallets"
   }
  ]

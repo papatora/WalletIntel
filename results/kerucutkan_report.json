@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-11-20T18:05:45.712311+00:00",
+ "generated_at": "2026-12-01T04:30:03.417944+00:00",
  "applied": true,
- "size_before": 4689383424,
+ "size_before": 5130817536,
  "plan": {
-  "db_max_ts": "2026-11-17 07:27:52.000000",
-  "idle_cutoff": "2026-09-18 07:27:52",
-  "wallets_total": 368218,
+  "db_max_ts": "2026-12-01 00:52:48.000000",
+  "idle_cutoff": "2026-10-02 00:52:48",
+  "wallets_total": 390768,
   "wallet_prune": {
-   "count": 181897,
-   "pct": 49.4,
-   "swap_rows": 19636
+   "count": 211862,
+   "pct": 54.2,
+   "swap_rows": 40986
   },
   "price_points": {
-   "total": 10191418,
-   "dead_pool_rows": 1531613,
-   "downsample_pools": 400,
-   "downsample_rows": 753040
+   "total": 10604187,
+   "dead_pool_rows": 1606564,
+   "downsample_pools": 404,
+   "downsample_rows": 756166
   },
   "indexes_present": {
    "ix_swap_events_ts": true,
@@ -25,13 +25,13 @@
  },
  "applied_detail": {
   "wallet_prune": {
-   "wallets": 181897,
-   "swap_events": 19636,
-   "wallet_labels": 24960,
-   "wallet_social": 83
+   "wallets": 211862,
+   "swap_events": 40986,
+   "wallet_labels": 36510,
+   "wallet_social": 5
   },
-  "price_points_dead_pool": 1531995,
-  "price_points_downsample": 721711,
+  "price_points_dead_pool": 1606946,
+  "price_points_downsample": 724599,
   "indexes_dropped": [
    "ix_swap_events_ts",
    "ix_swap_events_wallet_address",
@@ -39,7 +39,7 @@
   ],
   "vacuum_s": 0
  },
- "vacuum_s": 62.3,
- "size_after": 3318095872,
- "freed_bytes": 1371287552
+ "vacuum_s": 78.1,
+ "size_after": 3610640384,
+ "freed_bytes": 1520177152
 }

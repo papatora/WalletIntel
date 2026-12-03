@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T04:31:57.712816+00:00",
+ "updated_at": "2026-12-03T08:22:13.819049+00:00",
  "labels": [
   {
    "address": "0x023ab8e20a4682d315daef4c91db96bd77934d66",
@@ -74972,12 +74972,6 @@
    "evidence": "{\"rule\": \">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain\"}"
   },
   {
-   "address": "0x5d6c7829374e74bc42eeec27ab688cee79925389",
-   "label": "ACTIVE_MIN",
-   "confidence": 0.9,
-   "evidence": "{\"rule\": \">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain\"}"
-  },
-  {
    "address": "0x5d6c82ab1c58e3dab940896a025dbaa02684c962",
    "label": "ACTIVE_MIN",
    "confidence": 0.9,
@@ -99171,12 +99165,6 @@
   },
   {
    "address": "0x7c398c6a50099b65ee62e671edbdd88f23041693",
-   "label": "ACTIVE_MIN",
-   "confidence": 0.9,
-   "evidence": "{\"rule\": \">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain\"}"
-  },
-  {
-   "address": "0x7c3a6c65e78eef599af1677f3b89e022e0238519",
    "label": "ACTIVE_MIN",
    "confidence": 0.9,
    "evidence": "{\"rule\": \">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain\"}"
@@ -204900,6 +204888,72 @@
    "label": "NOISE",
    "confidence": 0.9,
    "evidence": "{\"last_onchain_block\": 94670564, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0x00785528dbb14284bbd4ad2da3964565b4701f20",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x136ab6eefdca298514243a3212d669bad81e93ad",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x208d42c717df352290dbd56d48064e3f87645a45",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x38293bbbc11765f14bf943317d28dfd67d429d67",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 24394}"
+  },
+  {
+   "address": "0x6322dff803798d3cd998df24f7df5c0ceb78e214",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 45}"
+  },
+  {
+   "address": "0x670ca7ce2c14833d2d123451a5147c8ac3dd3d42",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x737e921a941c60237d074aeba56f35fdc9f2be26",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x7b4c1fc09f92b03ee189a1c68ba53591044cf8aa",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 21609}"
+  },
+  {
+   "address": "0x8c2f15f6127557044efd23b3e94fb02a449ac496",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 114}"
+  },
+  {
+   "address": "0xaffd7b62c51da32b60da178d6646ae982d83d891",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xb03871e4b39a7293d02f4edc6702690582be30cc",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 14160}"
   }
  ]
 }

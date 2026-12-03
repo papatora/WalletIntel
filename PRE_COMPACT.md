@@ -2260,3 +2260,32 @@ lain — JANGAN disentuh).
   perlu pipeline --stages analyze manual terpisah saat idle).
 - ZAI masih habis (watchdog LLM diam) — recharge user.
 - SHUTDOWN_ABORT.flag lama dihapus dari repo (dipakai watcher shutdown).
+
+## SNAPSHOT S-65 — 2026-12-03: DELTA RUTIN (dump terbesar) + AKAR scores=1 DIPAHAMI
+
+### A. Delta 3 hari (1→3 Des) — rutin mulus
+- Dump **14,3 jt baris (terbesar)** · 85 part · SFTP lancar (rantai penuh
+  otomatis; relay tidak diperlukan — bandwidth VPS normal).
+- **HASIL: swaps 3.949.590 (+112K) · max_ts 3 Des 06:07 · wallets 398.392
+  raw → kerucutkan otomatis −1.550 MB (DB 5.225 → 3.675 MB — raw terbesar).**
+- Reapply: +24.641 label baru (INSIDER 18.244 · AIRDROP 16.085 · POOL 704).
+- Explorer rebuilt: dataset **55.202 wallet berlabel · 3.278 token ·
+  8,38 jt price_points**.
+- Playbook recount: **SMART 404 (bersih 289) · confluence 146 · tier ≥100K: 4**.
+
+### B. AKAR scores=1 DIPAHAMI (bukan bug — perilaku desain + backlog)
+- Analyze TIDAK gagal: dia tuntas tiap cycle, tapi hanya men-skor wallet
+  yang di-enrich DI CYCLE ITU (kohor refresh ~400/cycle) → dari ~400 itu
+  cuma ~2 lolos bar skor + verifikasi ketat → _persist_scores(replace)
+  menulis 1-2 baris → tabel scores "1" terus.
+- Full pass = skor SEMUA 390K wallet ≈ 6-18 jam + BUTCH jendela khusus:
+  supervisor HARUS dijeda dulu (kill_orphan_pipelines membunuh pipeline
+  manual di awal cycle), baru jalankan `pipeline --stages analyze`
+  restricted, lalu restart supervisor. BUTUH KEPUTUSAN/OK user utk jendela
+  jeda ingest ~6-18 jam (atau proposal: jalankan saat user tidur).
+- Pelajaran: watch-item "scores" bukan kegagalan — ini limitasi desain
+  incremental scoring vs full-pass scoring.
+
+### C. Status
+- VPS uptime 33 hari; ingest mengalir (+112K swap/2 hari); PAT valid;
+  rotasi 7 key/2 akun + public RPC; ZAI masih menunggu recharge.

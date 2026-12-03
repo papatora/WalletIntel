@@ -34,6 +34,7 @@ def main() -> int:
                case when coalesce(x_conflict,'0') in ('1','true','True') then 1 else 0 end
         from wallet_social
         where coalesce(x_primary,'') != ''
+          and exists (select 1 from wallets w where w.address = wallet_social.address)
         group by address
     """).fetchall()
     now = datetime.now(timezone.utc).isoformat()

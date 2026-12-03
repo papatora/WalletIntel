@@ -46,6 +46,7 @@ from __future__ import annotations
 import bisect
 import json
 import sqlite3
+import statistics
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -118,17 +119,30 @@ def build() -> dict:
         # tanpa filter ini SATU titik akhir 0.0 menghapus seluruh series+spark pool
         if not rows:
             continue
-        # Some pools (notably USDG-quoted) store price_points on the wrong scale (~1e-12x).
-        # When the latest point is >30x away from the token's snapshot price, rescale the
-        # whole series onto the snapshot price and record it as calibrated.
-        scale, snap_px, last = 1.0, tokens[i][3], rows[-1][1]
-        if snap_px and not (1 / 30 <= last / snap_px <= 30):
-            scale = snap_px / last
+        # S-66 (rekomputer adversarial): rescale per-series SALAH SASARAN —
+        # 8/12 series yang di-rescale >=1000x ternyata 70-98% titiknya SANE;
+        # hanya titik garbage (skala rusak / harga 1e-36) yang menular.
+        # Sekarang: buang titik garbage PER-TITIK (median-based), rescale
+        # klasik hanya bila mayoritas titik memang skala salah (USDG 1e-12).
+        med_px = statistics.median(px for _b, px, _t in rows)
+        if med_px > 0:
+            kept = [r for r in rows if med_px / 1e4 <= r[1] <= med_px * 1e4]
+        else:
+            kept = rows
+        snap_px = tokens[i][3]
+        if len(kept) >= max(3, len(rows) // 3):
+            rows = kept  # mayoritas titik sane — garbage buang saja
+        elif snap_px and med_px > 0:
+            # mayoritas off-scale vs snapshot (bug skala asli USDG) — rescale
+            scale = snap_px / med_px
+            rows = [(b, px * scale, t) for b, px, t in rows]
             calibrated.append([i, round(scale, 6) if scale >= 1e-6 else scale])
-        series[tok] = ([r[0] for r in rows], [r[1] * scale for r in rows])
+        if not rows:
+            continue
+        series[tok] = ([r[0] for r in rows], [r[1] for r in rows])
         step = max(1, len(rows) // SPARK_POINTS)
         pick = rows[::step] + ([rows[-1]] if (len(rows) - 1) % step else [])
-        pts = [[te, r[1] * scale] for r in pick if (te := _epoch_ok(r[2])) is not None]
+        pts = [[te, r[1]] for r in pick if (te := _epoch_ok(r[2])) is not None]
         if pts:
             spark[i] = pts
 

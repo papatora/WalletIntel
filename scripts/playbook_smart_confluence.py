@@ -122,6 +122,13 @@ def main() -> int:
     conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     conn.execute("pragma busy_timeout=60000")
 
+    # snapshot harga token (S-66: guard skala pump detection butuh ini di
+    # main — sebelumnya snap hanya hidup di dalam build_pricing)
+    snap: dict[str, float] = {}
+    for addr, px in conn.execute(
+            "select lower(address), price_usd from tokens where price_usd is not null"):
+        snap[addr] = float(px)
+
     # ---- 1. temukan token "went crazy" dari price_points -----------------
     print("mencari token pump >=20x dari price_points...", flush=True)
     pumps: dict[str, dict] = {}
@@ -149,6 +156,11 @@ def main() -> int:
         if not tokrow:
             continue
         tok = tokrow[0].lower()
+        # S-66: guard skala — "pump" 1e32-1e36x dari harga bottom 1e-36 itu
+        # artefak titik garbage, bukan pump (rekomputer adversarial 12/03).
+        snap_px = snap.get(tok)
+        if snap_px and not (1 / 100 <= lo_p / snap_px <= 100):
+            continue  # bottom price di luar 100x snapshot = series skala rusak
         prev = pumps.get(tok)
         if prev is None or x > prev["x"]:
             pumps[tok] = {"token": tok, "pool": pool, "x": x,
@@ -274,6 +286,12 @@ def main() -> int:
              "SNIPER_BOT", "WHALE_SUS", "CLUSTER_MEMBER"}
     for w, v in smart_pos.items():
         v["clean"] = not any(l in DIRTY for l in v["labels"])
+        # S-66: wallet distribusi — menjual token yang didapat via transfer
+        # non-swap (beli dust $0,10 → jual $314K; kasus wallet #1 playbook)
+        # bukan trader copytrade-able: buys harus menutup sebagian net.
+        if v["clean"] and v["buy_all_usd"] < max(100.0, 0.02 * v["net_all_usd"]):
+            v["clean"] = False
+            v["dist_address"] = True
 
     # ---- 6. tier P5: $100K vs $1K beda permainan --------------------------
     def tier(v: float) -> str:

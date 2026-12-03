@@ -2289,3 +2289,50 @@ lain — JANGAN disentuh).
 ### C. Status
 - VPS uptime 33 hari; ingest mengalir (+112K swap/2 hari); PAT valid;
   rotasi 7 key/2 akun + public RPC; ZAI masih menunggu recharge.
+
+## SNAPSHOT S-66 — 2026-12-03: AUDIT ADVERSARIAL DB + FIX 3 LAYER + PLAYBOOK JUJUR
+
+### A. AUDIT ADVERSARIAL 3 AGENT (mandat user anti-halu)
+- **HUNTER** (integritas): inti transaksional BERSIH — 0 orphan swap/token/pool,
+  8,38 jt price_points semua valid, 0 duplikat, 0 swap kotor. Temuan: (1) dist
+  dokumentasi STALE utk GENERALIST (382 aktual vs 57K klaim — kerucutkan
+  memprune wallet GENERALIST kecil by-design), DORMANT 0 (by-definition noise
+  → terprune), POOL_CONTRACT 715≠704; (2) 366 wallet_social orphan + 251
+  label CT yatim (wallet tidak ada di DB — social harvest menulis utk wallet
+  di luar universe VPS); (3) wallet_scores 1 baris stale.
+- **SKEPTIC** (prune 2 arah): kandidat noise tersisa = 0 (kerucutkan bersih);
+  **251 wallet berlabel KHUSUS (CT) terprune padahal 185 kelas identik
+  selamat → prune tidak konsisten** (akar: wallet itu tidak ada di DB VPS
+  dump — social harvest menulis label utk wallet luar universe); ACTIVE_MIN
+  **99,7% melanggar semantik** (32.631/32.769 NOL swap 30 hari — cutoff 30
+  hari di classify_local tak dieksekusi dgn referensi max_ts DB); 73 NOISE
+  dilindungi label khusus overlap (precedence ambigu, kecil).
+- **REKOMPUTER** (anti-halu angka): net-flow playbook cocok PERSIS sampai
+  sen (engine jujur); TAPI (1) **wallet #1 "bersih" $314K = address
+  distribusi** (beli $0,10 dust, jual $314K dari transfer non-swap); (2)
+  puncak pumps.json = artefak skala (bottom 1e-36, pump 1e32-1e36x); (3)
+  **rescale per-series salah sasaran**: 8/12 series ≥1000x 70-98% titiknya
+  SANE → explorer menyajikan USD 1000-3000x berlebih di 149 series
+  ($0,03→$34,45 dst); served dataset konsisten DB sampai digit; 4 jenis
+  label phantom di meta (BOT/WHALE/SNIPER_BOT/WHALE_SUS = derived by-design).
+
+### B. FIX 3 LAYER (semua teruji)
+1. **dataset.py: per-point garbage filter (median-based)** — buang titik
+   >10.000x dari median series; rescale klasik hanya bila MAYORITAS titik
+   off-scale (USDG 1e-12). Hasil rebuild: **calibrated 149 → 0, priced
+   98,7% → 99,86%** — series korup 149 bersih semua.
+2. **playbook: (a) guard skala pump** (bottom price di luar 100x snapshot =
+   reject — buang pump 1e32x palsu); (b) **filter distribusi** (buy_all <
+   max($100, 2%×net) → bukan trader copytrade-able — buang wallet #1 $314K).
+   Hasil recount: **SMART 359 (bersih 231) · confluence 139** — turun dari
+   404/285 karena wallet distribusi + pump palsu dibuang. LEBIH JUJUR.
+3. **Cleanup orphan**: 251 label CT yatim + 1 scores stale dihapus (sisa
+   orphan 0); **apply_ct_attributed +guard** (hanya wallet yang ada di
+   wallets yang dilabeli).
+
+### C. STATUS
+- DB lokal: 177.854 wallet · 3,9 jt swap · 8,38 jt pp · explorer dataset
+  55.202 wallet berlabel · 8,38 jt pp · priced 99,86% · calibrated 0.
+- scores masih 1 (per-cycle scoring — full pass butuh jendela supervisor
+  jeda, menunggu OK user; bukan bug — S-65).
+- ZAI menunggu recharge; classify scan incremental tetap di antrean.

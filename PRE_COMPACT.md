@@ -2336,3 +2336,28 @@ lain — JANGAN disentuh).
 - scores masih 1 (per-cycle scoring — full pass butuh jendela supervisor
   jeda, menunggu OK user; bukan bug — S-65).
 - ZAI menunggu recharge; classify scan incremental tetap di antrean.
+
+## SNAPSHOT S-67 — 2026-12-03/04: FULL-PASS ANALYZE "GAS" DARI USER — BERJALAN
+
+### A. User OK "gas" → jendela full-pass dibuka
+- **supervisor DI-STOP** (systemctl stop — orphan-killer tidak akan membunuh
+  pipeline analisis), pipeline yatim dibunuh, lalu:
+  `setsid nohup bash -c 'pipeline --stages analyze > logs/analyze_fullpass.log
+  2>&1; systemctl start topwallet-supervisor' &` — CHAINED RESTART:
+  supervisor otomatis nyala begitu analisis selesai (self-healing, tidak
+  bergantung sesi).
+- VERIFIKASI live: python pipeline **88,1% CPU 5 menit** — scoring loop
+  390K+ wallet berjalan. Log analisis jarang menulis (deep computation —
+  wajar; jangan panik lihat log diam).
+- ETA 6-18 jam. Saat selesai: wallet_scores terisi penuh (kolom
+  realized/unrealized explorer hidup), auto-push results, supervisor nyala
+  otomatis.
+
+### B. SESI BERIKUTNYA — PERTAMA KALI:
+1. Cek: `systemctl is-active topwallet-supervisor` — harus ACTIVE (chained
+   restart). Kalau inactive >1 jam setelah est, cek
+   logs/analyze_fullpass.log traceback.
+2. Cek scores: `python3 -c "import sqlite3; ..."` — harus RIBUAN bukan 1.
+3. Jalankan delta rutin — dump akan membawa scores penuh ke lokal.
+4. Rebuild explorer — kolom realized/unrealized hidup.
+5. ZAI recharge masih menunggu user.

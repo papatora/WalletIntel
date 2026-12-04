@@ -2361,3 +2361,36 @@ lain — JANGAN disentuh).
 3. Jalankan delta rutin — dump akan membawa scores penuh ke lokal.
 4. Rebuild explorer — kolom realized/unrealized hidup.
 5. ZAI recharge masih menunggu user.
+
+## SNAPSHOT S-68 — 2026-12-04: FULL-PASS ANALYZE TUNTAS (50 mnt!) + scores MASIH 1 — AKAR STRUKTURAL
+
+### A. Full-pass analyze (S-67 "gas") — SELESAI & chained restart BEKERJA
+- Analyze berjalan 10:39-11:29 UTC (**50 menit saja** — jauh lebih cepat dari
+  estimasi 6-18 jam), "PnL verification done" + strict filter jalan.
+- **Chained restart TERBUKTI**: supervisor nyala otomatis pasca-analyze
+  (cycle 1-2 berjalan per jam, PID baru 3361163). Data ingest mengalir.
+
+### B. TAPI scores MASIH 1 — dan ini AKAR STRUKTURAL, bukan bug transient
+- Full-pass men-skor SELURUH 390K+ wallet dan hasilnya cuma **1-2 lolos
+  bar skor** (min_realized_pnl_usd=1.0 + verifikasi ketat). Kontras dgn
+  playbook: 411 SMART net>0 di data yang sama (derived pricing engine).
+- DUA kemungkinan akar (perlu investigasi khusus sesi berikutnya):
+  (a) **enrich coverage**: hanya 21K wallet berstatus 'enriched' (156K
+  'skipped' — tak pernah di-enrich penuh) — apakah analyze hanya men-skor
+  subset 'enriched'? (b) **position calc/scoring bar berbeda** dari playbook
+  (pipeline mungkin memakai price service pools terbatas / usd path beda).
+- OPSI FIX: (1) bulk-enrich 156K 'skipped' (naikkan ENRICH_REFRESH_LIMIT /
+  enrich catch-up khusus — berhari-hari cycle); (2) analisis code-path
+  analyze_wallets: dari mana `ranked` berasal, kenapa cuma 2; (3) scoring
+  playbook-style utk wallet tak-ter enrich. BUTUH SESI KHUSUS.
+
+### C. Delta harian (4 Des) — rutin mulus
+- Dump **14,3+ jt baris** · SFTP lancar · rantai otomatis penuh.
+- **HASIL: swaps 3.987.679 (+51K) · max_ts 4 Des 12:03 · wallets 402.176
+  raw · kerucutkan otomatis −1.560 MB (5.258 → 3.699 MB).**
+- Reapply +24.748 label (INSIDER 18.291 · AIRDROP 16.127 · POOL 715).
+- Explorer rebuilt: dataset **55.263 wallet berlabel · 3.288 token ·
+  8,41 jt price_points · calibrated 0 (fix per-point bertahan) · priced
+  99,85%**.
+- Playbook recount: **SMART 411 (bersih 280) · confluence 142 · tier
+  ≥100K: 4** — naik dari 359/231 (pump Des 3-4 baru masuk).

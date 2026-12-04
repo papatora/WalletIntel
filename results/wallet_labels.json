@@ -1,24 +1,24 @@
 {
- "generated_at": "2026-12-03T08:22:15.891518+00:00",
+ "generated_at": "2026-12-04T16:07:36.594546+00:00",
  "taxonomy": "docs/WALLET_TAXONOMY.md (14 types; primary = priority 1→14)",
  "source": "regenerated locally from data/topwallet.db (refresh_results_local.py)",
  "summary": {
-  "wallets_classified": 55202,
-  "label_rows": 73721,
+  "wallets_classified": 55263,
+  "label_rows": 73828,
   "primary_types": {
    "ACTIVE_MIN": 32769,
    "BUNDLER_SUSPECT": 1275,
    "CLUSTER_MEMBER:cluster_be41": 5,
    "CLUSTER_MEMBER:cluster_f70d": 1,
-   "CT_ATTRIBUTED": 526,
-   "DEV": 181,
-   "DEV_SERIAL_RUGGER": 133,
+   "CT_ATTRIBUTED": 525,
+   "DEV": 182,
+   "DEV_SERIAL_RUGGER": 135,
    "GENERALIST": 382,
-   "INSIDER": 18185,
-   "MEV_BOT": 1166,
+   "INSIDER": 18232,
+   "MEV_BOT": 1167,
    "POOL_CONTRACT": 4,
    "SMART_TRACKER": 2,
-   "SNIPER": 573
+   "SNIPER": 584
   }
  },
  "wallets": {
@@ -749148,9 +749148,10 @@
    }
   },
   "0xb2d1af0746c410e146272e804b1741f07f83b851": {
-   "primary_type": "CT_ATTRIBUTED",
+   "primary_type": "INSIDER",
    "labels": [
-    "CT_ATTRIBUTED"
+    "CT_ATTRIBUTED",
+    "INSIDER"
    ],
    "evidence": {
     "CT_ATTRIBUTED": {
@@ -749158,10 +749159,23 @@
      "x_arkham": "",
      "x": "ZephyrTrading",
      "x_conflict": false
+    },
+    "INSIDER": {
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127873115,
+       "tx_hash": "0x41c0e8aee1a98809d64b8b14c14cb37337a0a45d4299a4a9cc341495d1a51de7"
+      }
+     ]
     }
    },
    "confidence": {
-    "CT_ATTRIBUTED": 0.75
+    "CT_ATTRIBUTED": 0.75,
+    "INSIDER": 0.6
    }
   },
   "0xb486b86c3316f0a17806af46e9c1b04a5e26db78": {
@@ -763531,14 +763545,37 @@
    }
   },
   "0x5c171a3fb7382b7cf9efba02d818469b76dec519": {
-   "primary_type": "SNIPER",
+   "primary_type": "DEV_SERIAL_RUGGER",
    "labels": [
+    "DEV_SERIAL_RUGGER",
     "POOL_CONTRACT",
     "SNIPER"
    ],
    "evidence": {
     "POOL_CONTRACT": {
      "code_len_bytes": 9686
+    },
+    "DEV_SERIAL_RUGGER": {
+     "first_buyer_tokens_le_50_blocks": 0,
+     "early_entries": 5,
+     "fast_flips": 12,
+     "sample": [
+      {
+       "token": "0x20b25da8785990cc89330af56310024bb199cd36"
+      },
+      {
+       "token": "0x4ad0d62059ee0f4a5d7483e81b82ff40c4a7091c"
+      },
+      {
+       "token": "0x4ddb087ec53decf24f9dcee77dd9adae793e6f87"
+      },
+      {
+       "token": "0x6444e8d6e4ce9b28f1c68c090e4a494cbf0dc832"
+      },
+      {
+       "token": "0x68ff81dfff6eccefb74706fe1e0a86320cb2eb96"
+      }
+     ]
     },
     "SNIPER": {
      "snipe_count": 1,
@@ -763555,6 +763592,7 @@
    },
    "confidence": {
     "POOL_CONTRACT": 0.98,
+    "DEV_SERIAL_RUGGER": 0.9,
     "SNIPER": 0.85
    }
   },
@@ -764549,8 +764587,8 @@
      "code_len_bytes": 7470
     },
     "MEV_BOT": {
-     "round_trips": 150,
-     "median_hold_minutes": 8.27
+     "round_trips": 163,
+     "median_hold_minutes": 8.03
     }
    },
    "confidence": {
@@ -771747,6 +771785,302 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x00785528dbb14284bbd4ad2da3964565b4701f20": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 22142
+    },
+    "MEV_BOT": {
+     "round_trips": 2099,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "MEV_BOT": 0.85
+   }
+  },
+  "0x136ab6eefdca298514243a3212d669bad81e93ad": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 22142
+    },
+    "MEV_BOT": {
+     "round_trips": 4864,
+     "median_hold_minutes": 2.87
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "MEV_BOT": 0.85
+   }
+  },
+  "0x208d42c717df352290dbd56d48064e3f87645a45": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 22142
+    },
+    "MEV_BOT": {
+     "round_trips": 3597,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "MEV_BOT": 0.85
+   }
+  },
+  "0x38293bbbc11765f14bf943317d28dfd67d429d67": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 24394
+    },
+    "INSIDER": {
+     "tokens": [
+      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127745091,
+       "tx_hash": "0x6ffc981c962ad5abb65c7ccd1a28e2fc73e1d9d5c4144b5f6a8ce870aea2ee9f"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x6322dff803798d3cd998df24f7df5c0ceb78e214": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 45
+    },
+    "INSIDER": {
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127296185,
+       "tx_hash": "0xfd4fa8864a025e42b3fd1554b0982a50d84937db6669c3a88ba35b6c2bf262f6"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x670ca7ce2c14833d2d123451a5147c8ac3dd3d42": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 22142
+    },
+    "MEV_BOT": {
+     "round_trips": 5626,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "MEV_BOT": 0.85
+   }
+  },
+  "0x737e921a941c60237d074aeba56f35fdc9f2be26": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 22142
+    },
+    "MEV_BOT": {
+     "round_trips": 1156,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "MEV_BOT": 0.85
+   }
+  },
+  "0x7b4c1fc09f92b03ee189a1c68ba53591044cf8aa": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 21609
+    },
+    "INSIDER": {
+     "tokens": [
+      "0x5e81213613b6b86eab4c6c50d718d34359459786"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 110994765,
+       "tx_hash": "0x4e1dde62b8a9a5450df1028daa2fa5aa885d300fa71216530170e504d7622372"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x5e81213613b6b86eab4c6c50d718d34359459786"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x8c2f15f6127557044efd23b3e94fb02a449ac496": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "INSIDER",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 114
+    },
+    "INSIDER": {
+     "tokens": [
+      "0x86810c4e2dabc24a45fb0c41402f14330c029f1c"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127701584,
+       "tx_hash": "0x7230e8213c2b4dfb1eabba4863e821367b2440a29d7e70f5a1533bfb494c62dc"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "INSIDER": 0.6
+   }
+  },
+  "0xaffd7b62c51da32b60da178d6646ae982d83d891": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 22142
+    },
+    "MEV_BOT": {
+     "round_trips": 420,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "MEV_BOT": 0.85
+   }
+  },
+  "0xb03871e4b39a7293d02f4edc6702690582be30cc": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER",
+    "POOL_CONTRACT"
+   ],
+   "evidence": {
+    "POOL_CONTRACT": {
+     "code_len_bytes": 14160
+    },
+    "INSIDER": {
+     "tokens": [
+      "0x7d42f00d20920e5cedf3e39d1e575684f08b8da5"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127249497,
+       "tx_hash": "0x191928b61a426d3bd9140dda45ce485d95dc0b45a341f6d39c527b2f7c5376fe"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x7d42f00d20920e5cedf3e39d1e575684f08b8da5"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "POOL_CONTRACT": 0.98,
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x00000001b734e2b1591211ef3102c0e56bbddead": {
    "primary_type": "INSIDER",
    "labels": [
@@ -772439,7 +772773,7 @@
      "tokens": [
       "0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9"
      ],
-     "sell_count": 2,
+     "sell_count": 3,
      "sample_sells": [
       {
        "block": 126860160,
@@ -772570,6 +772904,42 @@
      "swaps": 8,
      "tokens": [
       "0xd5d7bff761e411da69b61915bd91145bdb722924"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x005d185b1e102701d4c3df75d6c38bbe16cf4ce4": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
+     ],
+     "sell_count": 3,
+     "sample_sells": [
+      {
+       "block": 128452436,
+       "tx_hash": "0xa478613dcb4d2a481c75cf56d88a9a314bdf61e48997ea00f8d263561ba151d4"
+      },
+      {
+       "block": 128489982,
+       "tx_hash": "0x44075ffbd35f464d8ea4300c34aa81a6d883798a7e5cc5ff3490aaf3f52c8537"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 3,
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -772736,26 +773106,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0x00785528dbb14284bbd4ad2da3964565b4701f20": {
-   "primary_type": "MEV_BOT",
-   "labels": [
-    "MEV_BOT",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "MEV_BOT": {
-     "round_trips": 2099,
-     "median_hold_minutes": 0.0
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 22142
-    }
-   },
-   "confidence": {
-    "MEV_BOT": 0.85,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0x0082c83452b5f7366878a22862349b4b310fed40": {
@@ -773654,8 +774004,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 103,
-     "median_hold_minutes": 4.03
+     "round_trips": 111,
+     "median_hold_minutes": 5.22
     }
    },
    "confidence": {
@@ -776700,10 +777050,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 6,
+     "sell_count": 25,
      "sample_sells": [
+      {
+       "block": 128445634,
+       "tx_hash": "0x0c3c6e680e38e937045ef52ff6d80a73a65bd810c4df3b11e5667a7d6f231840"
+      },
+      {
+       "block": 128445661,
+       "tx_hash": "0x990b4db05ad945d9d996954b6ffe45808d80202fc91596abf6aed258cb818959"
+      },
       {
        "block": 127143970,
        "tx_hash": "0xf53a1b73927412ea1bd7e102a79c7e91a190cd6c8bfcc04c6f0b76e9c56c7380"
@@ -776711,13 +777072,32 @@
       {
        "block": 127147084,
        "tx_hash": "0x8b8714d0258b32e14f785e8ea92c41b86723bcae08b347609ead8985213fed38"
+      },
+      {
+       "block": 128812639,
+       "tx_hash": "0x99e6eeac30b4fd47c0e8ebd75003b0b21cc381cfbe3d243238f8ad49794aaf33"
+      },
+      {
+       "block": 128812649,
+       "tx_hash": "0x4f12431adc9f20d83d450df623ce1edc36b32371814d15c200b44c20b5d1c1d4"
+      },
+      {
+       "block": 129360664,
+       "tx_hash": "0x8ecd72754f33030bf48de771c49c8e945f961fce48f624dd49ea56689ebf6898"
+      },
+      {
+       "block": 129360678,
+       "tx_hash": "0x36e1b47883e8357726a25e6514a68bb067dc16bc12f7a4d1ab5e87a5a33664f0"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 6,
+     "swaps": 25,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -780712,6 +781092,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x0511eda02086b689eeba09d05ae73d79f415bfdf": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x6b4336cc26f9fb77b827db84228404a444daaae4"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129410675,
+       "tx_hash": "0x839c33153492d2d10b6e5302fe1ab7a9bff09ab96078f742a1fe81b8b303490e"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x6b4336cc26f9fb77b827db84228404a444daaae4"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x051afeb44c8caa25f9c9a99b28f2090d89cf4440": {
    "primary_type": "INSIDER",
    "labels": [
@@ -780912,12 +781324,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
+      "0x26a270d6609aa21fc36bc85196b919074a4caeb4",
       "0x379b610536201135975f3f2f6817db2e1470677b",
       "0x54be001f7d8d5d350d4c5b9dcb85bae5d83079bf",
       "0xcddd2782b1a87f29edebaad3f46c9ff327cf132f"
      ],
-     "sell_count": 41,
+     "sell_count": 45,
      "sample_sells": [
+      {
+       "block": 128246903,
+       "tx_hash": "0xb428e757d8d26dac985dec9512c28ce35172f1d1bfd65dee72c690b236fa0a7b"
+      },
+      {
+       "block": 128246918,
+       "tx_hash": "0x5a27dfb6a7a91cc6b5554a672a4b0120899f80c0c569270ea6ffbfd1cb9a80c9"
+      },
       {
        "block": 124361104,
        "tx_hash": "0x81870aa1d9d44eef3379cba51932e6724128558d43603a841ffb96820665459b"
@@ -780945,8 +781366,9 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 41,
+     "swaps": 45,
      "tokens": [
+      "0x26a270d6609aa21fc36bc85196b919074a4caeb4",
       "0x379b610536201135975f3f2f6817db2e1470677b",
       "0x54be001f7d8d5d350d4c5b9dcb85bae5d83079bf",
       "0xcddd2782b1a87f29edebaad3f46c9ff327cf132f"
@@ -781304,6 +781726,42 @@
      "swaps": 1,
      "tokens": [
       "0xc9675fe679c7d4e1b94416f66d61c96127eb964a"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x057d2cc907b30145180868b56739f00f1027d451": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
+     ],
+     "sell_count": 12,
+     "sample_sells": [
+      {
+       "block": 128840069,
+       "tx_hash": "0xad709555ca2cd591e2d969b36273aca14917460944f56365cf95994c31c428c2"
+      },
+      {
+       "block": 128840110,
+       "tx_hash": "0xe155116666cb245c5a05fce2b4a7b881c231d93533e4d2f697e9dfdc8b69f678"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 12,
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -783353,6 +783811,42 @@
      "swaps": 2,
      "tokens": [
       "0x163015276f3244bc2ccb78b4d69cc8a4069effac"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x06caa6008f037cbda5ce4ccf4dd8bf94f4fd609c": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "sell_count": 14,
+     "sample_sells": [
+      {
+       "block": 129416682,
+       "tx_hash": "0x76e573071b72b18b6191b2c6e0fa4ebe7fa7c1e06c109cb0a1af78cb90360bb7"
+      },
+      {
+       "block": 129416690,
+       "tx_hash": "0x0ff4ff684052101543f63e9400f12a8e8189e6e91042b46e3d8922268998de33"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 14,
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -785458,6 +785952,38 @@
      "swaps": 2,
      "tokens": [
       "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x0804a35902ffce3f300d3f6835e54794eb227849": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x5be29ba60b02e87e50c50b7a75b28cba204ab986"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129226908,
+       "tx_hash": "0x4c494c78bfccc540f30117f8fd8fb08a1ab2c442a91df588ea9519192b29c739"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x5be29ba60b02e87e50c50b7a75b28cba204ab986"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -790396,6 +790922,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x0abbae45296c21acae48a1e3dbaa691368a0c6a9": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x47b537f7c2c2183967fe5ba883291b8ada490db6"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127428331,
+       "tx_hash": "0x7c9dcc2ae7183856712819c7ba2ea3f79981b22cc4c68b83808ac2b68c9b6e46"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x47b537f7c2c2183967fe5ba883291b8ada490db6"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x0abebaf52b259f4b4a25e64706d4e7dbce60dcb6": {
    "primary_type": "INSIDER",
    "labels": [
@@ -791736,6 +792294,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x0b7bedb5c264a522c894184fedde1767fc90fa3a": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127927671,
+       "tx_hash": "0xf64400d0d9c9a02fcc4630dff54af681e1da078d666dfed32e31b5f9e8285865"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x0b7cc5bf1e268a99db8c2e42b53f28a703691477": {
    "primary_type": "INSIDER",
    "labels": [
@@ -792248,6 +792838,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x0c0a4775b8f4b8726b265c0e49c25bdbdf800a34": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "sell_count": 8,
+     "sample_sells": [
+      {
+       "block": 129416979,
+       "tx_hash": "0x88b0f3b6aef0b82fcb4501428cdc78f62a6ffb45901c79cf88add678c4ad66fc"
+      },
+      {
+       "block": 129416988,
+       "tx_hash": "0x5d7191e8c665abae60517d58e93b91cfcf8e1fc0d36cfa6a02fd37075cade579"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 8,
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x0c0ac46d3eb533b89951582257970b4c92495148": {
    "primary_type": "INSIDER",
    "labels": [
@@ -792354,6 +792980,38 @@
      "swaps": 1,
      "tokens": [
       "0x020bfc650a365f8bb26819deaabf3e21291018b4"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x0c1abc014116638ee0e213e3bc308db3397b1c05": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 127951771,
+       "tx_hash": "0x1af2494cf3d1a689ff88a32e69946a92115b57179f56341729bec2b417aacb02"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -797304,8 +797962,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 96,
-     "median_hold_minutes": 9.15
+     "round_trips": 103,
+     "median_hold_minutes": 9.42
     }
    },
    "confidence": {
@@ -798054,9 +798712,11 @@
      "tokens": [
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
-     "sell_count": 17,
+     "sell_count": 63,
      "sample_sells": [
       {
        "block": 128411840,
@@ -798075,6 +798735,22 @@
        "tx_hash": "0x5d9f8d528e9f6aa50f234683c2b9ae6984bcf516f3602657706f38fa6d17c3f6"
       },
       {
+       "block": 128804444,
+       "tx_hash": "0xf71b25945e1756d4da2eb80d4eda1cbecf28f9d7a800774e8471ec2293dcea19"
+      },
+      {
+       "block": 128804463,
+       "tx_hash": "0xe6e73f68a1160d1320418bc842cfa7762b8c463b1cbdd7268bb241b151a1ab99"
+      },
+      {
+       "block": 129358108,
+       "tx_hash": "0x2a6339001138f392c127b4999b6096df508319e4968152530b953e7f7e5ea93e"
+      },
+      {
+       "block": 129358125,
+       "tx_hash": "0xe085343d7d19d893729d598b12c79b0876ab0aaa2142325a2104e8170d4cb831"
+      },
+      {
        "block": 126982611,
        "tx_hash": "0x4895b676cf834b24740035bcd7a7e45b3088e0e364be25745a8f8bbdf3590365"
       },
@@ -798085,10 +798761,12 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 17,
+     "swaps": 63,
      "tokens": [
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
@@ -798476,6 +799154,30 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x0fb8c6674f316aa8cc35a315c9de37d67384c2a0": {
+   "primary_type": "DEV_SERIAL_RUGGER",
+   "labels": [
+    "DEV_SERIAL_RUGGER"
+   ],
+   "evidence": {
+    "DEV_SERIAL_RUGGER": {
+     "first_buyer_tokens_le_50_blocks": 1,
+     "early_entries": 5,
+     "fast_flips": 81,
+     "sample": [
+      {
+       "token": "0xdac4193fcd1b4006adf17ab429faef57e5a4e71d",
+       "buy_block": 128680343,
+       "pool_first_block": 128688945,
+       "delta_blocks": -8602
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "DEV_SERIAL_RUGGER": 0.9
    }
   },
   "0x0fbb027e56c8ddee27a7ee0cbd8a7de6e9409d66": {
@@ -800923,9 +801625,11 @@
      "tokens": [
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
-     "sell_count": 19,
+     "sell_count": 59,
      "sample_sells": [
       {
        "block": 128411271,
@@ -800944,6 +801648,22 @@
        "tx_hash": "0xf4b61d3b3168ce7a186e8d7b7d2971943fa0bf4660a25e1b09a0108b0bf84a23"
       },
       {
+       "block": 128804148,
+       "tx_hash": "0xc1fa39ab8e5f1bda81c7522a886b4a1671521bea9d25daa2d60c2c10c5668131"
+      },
+      {
+       "block": 128804165,
+       "tx_hash": "0x8f9817088e38c5464afbed4c607faf99aa7e1d953ed66579d584892c73b4b46b"
+      },
+      {
+       "block": 129357421,
+       "tx_hash": "0x5efc330cfbe82d7345b3ce93f1d2631ccab73214e297678f0489c1b973049b11"
+      },
+      {
+       "block": 129357493,
+       "tx_hash": "0x969e72444672aad19d89b4fc0f32c60ce24e3dd153454279cdc34cd99b4331c6"
+      },
+      {
        "block": 126982532,
        "tx_hash": "0x5a44c0e62b27bb99dcc3a627035e85d45dc1939cdc4d6f892b2934ac2d386600"
       },
@@ -800954,10 +801674,12 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 19,
+     "swaps": 59,
      "tokens": [
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
@@ -804041,8 +804763,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 98,
-     "median_hold_minutes": 8.62
+     "round_trips": 105,
+     "median_hold_minutes": 9.93
     }
    },
    "confidence": {
@@ -804814,26 +805536,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0x136ab6eefdca298514243a3212d669bad81e93ad": {
-   "primary_type": "MEV_BOT",
-   "labels": [
-    "MEV_BOT",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "MEV_BOT": {
-     "round_trips": 1491,
-     "median_hold_minutes": 0.0
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 22142
-    }
-   },
-   "confidence": {
-    "MEV_BOT": 0.85,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0x136d76627f9bffc692444e5daf5718213b38df39": {
@@ -807883,8 +808585,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 82,
-     "median_hold_minutes": 7.3
+     "round_trips": 88,
+     "median_hold_minutes": 7.5
     }
    },
    "confidence": {
@@ -808470,7 +809172,7 @@
     "DEV_SERIAL_RUGGER": {
      "first_buyer_tokens_le_50_blocks": 0,
      "early_entries": 6,
-     "fast_flips": 15,
+     "fast_flips": 16,
      "sample": [
       {
        "token": "0x0cfa417ee7748a13de76389d861abd1307ae1fa2"
@@ -808529,8 +809231,8 @@
      ]
     },
     "MEV_BOT": {
-     "round_trips": 33,
-     "median_hold_minutes": 4.98
+     "round_trips": 35,
+     "median_hold_minutes": 5.03
     }
    },
    "confidence": {
@@ -808548,7 +809250,7 @@
     "DEV_SERIAL_RUGGER": {
      "first_buyer_tokens_le_50_blocks": 0,
      "early_entries": 37,
-     "fast_flips": 49,
+     "fast_flips": 50,
      "sample": [
       {
        "token": "0x05ab5974839cbef493a0958751185f1a45fb2a3b"
@@ -812610,14 +813312,19 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
+      "0x26a270d6609aa21fc36bc85196b919074a4caeb4",
       "0x379b610536201135975f3f2f6817db2e1470677b",
       "0x54be001f7d8d5d350d4c5b9dcb85bae5d83079bf",
       "0x7e24f9c705e915a3dbf0c4fe65787b40cb9c779e",
       "0xcddd2782b1a87f29edebaad3f46c9ff327cf132f",
       "0xd2a804b36d2bc0515de640ade39531c3bbcdb68d"
      ],
-     "sell_count": 61,
+     "sell_count": 62,
      "sample_sells": [
+      {
+       "block": 128247048,
+       "tx_hash": "0x63428f43fe66b20488a2868f2e5e745fa6b763875f0e05a65811ccd1565f6bb9"
+      },
       {
        "block": 124362666,
        "tx_hash": "0xb21de836588f160adf0412c1ad9e9aae3d112d11f0ffe762d0aba4fed29cf380"
@@ -812649,8 +813356,9 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 61,
+     "swaps": 62,
      "tokens": [
+      "0x26a270d6609aa21fc36bc85196b919074a4caeb4",
       "0x379b610536201135975f3f2f6817db2e1470677b",
       "0x54be001f7d8d5d350d4c5b9dcb85bae5d83079bf",
       "0x7e24f9c705e915a3dbf0c4fe65787b40cb9c779e",
@@ -816993,8 +817701,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 181,
-     "median_hold_minutes": 2.17
+     "round_trips": 182,
+     "median_hold_minutes": 2.18
     }
    },
    "confidence": {
@@ -817111,6 +817819,38 @@
      "swaps": 1,
      "tokens": [
       "0xc9675fe679c7d4e1b94416f66d61c96127eb964a"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x1b024024ed2cea6cee3222bbc3c1d8a03953fd17": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128834409,
+       "tx_hash": "0x57324f87f677b6f968b652c37a4c6f4bee03e31a4a0df918f3cbcac40974cbcc"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -819200,6 +819940,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x1c36b3d73b84e38d3bd0d8226fd0713c925a859c": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128061814,
+       "tx_hash": "0x4ec307166486940c21e572aef60145233b3f23f6e073091d8d05e64cd09c9688"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x1c3f16bf03f83ff90977a69f850bc4caca1fbac1": {
    "primary_type": "INSIDER",
    "labels": [
@@ -819227,6 +819999,42 @@
      "swaps": 2,
      "tokens": [
       "0x437d083c57bb31573aa383f9602ec5a86519b9d4"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x1c426d093ecac51d60cf6176ffef2f267c67e792": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "sell_count": 4,
+     "sample_sells": [
+      {
+       "block": 40107768,
+       "tx_hash": "0xf5066518c80caaa8a7a90b520ce50c8ec469d46833288d290fdcbc888d6675cb"
+      },
+      {
+       "block": 40109187,
+       "tx_hash": "0xdb5a3659c28785f6894847dc66f6935cc72b733e64e6be9d68c44970db9df95b"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 4,
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -819798,21 +820606,6 @@
    "confidence": {
     "BUNDLER_SUSPECT": 0.9,
     "SNIPER": 0.85
-   }
-  },
-  "0x1cb19a44b7c0f0bd794e4d80e5bb8649a1674f11": {
-   "primary_type": "MEV_BOT",
-   "labels": [
-    "MEV_BOT"
-   ],
-   "evidence": {
-    "MEV_BOT": {
-     "round_trips": 107,
-     "median_hold_minutes": 9.35
-    }
-   },
-   "confidence": {
-    "MEV_BOT": 0.85
    }
   },
   "0x1cb277a393bf0b6c92fc364cb269418f7f7de44a": {
@@ -821377,6 +822170,38 @@
      "swaps": 1,
      "tokens": [
       "0x7bae7a90c7328969614b3efbee8c4a9026befea8"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x1da103c0a983db0d414e010eb89e589cbfb9f812": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128663416,
+       "tx_hash": "0x5b6153fe1079e00883e5d0136aa07e0e2138f987b11b48199bbe463204a8210f"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -825698,26 +826523,6 @@
     "MEV_BOT": 0.85
    }
   },
-  "0x208d42c717df352290dbd56d48064e3f87645a45": {
-   "primary_type": "MEV_BOT",
-   "labels": [
-    "MEV_BOT",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "MEV_BOT": {
-     "round_trips": 3597,
-     "median_hold_minutes": 0.0
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 22142
-    }
-   },
-   "confidence": {
-    "MEV_BOT": 0.85,
-    "POOL_CONTRACT": 0.98
-   }
-  },
   "0x20962da2c827cab95107e8095adbe7108424d105": {
    "primary_type": "INSIDER",
    "labels": [
@@ -827272,6 +828077,29 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x217e8fd384b3df9f1c7ae9997339bfe44825e09f": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2",
+       "buy_block": 129416667,
+       "pool_first_block": 129416667,
+       "delta_blocks": 0,
+       "tx_hash": "0x3fab84b7b85a4484de8269a22afdfdc89e4e8ba95d6d0d2d89eccb18365c51d8"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
+   }
+  },
   "0x2181027441d861226f894d66f60f4dcb7b2427ad": {
    "primary_type": "INSIDER",
    "labels": [
@@ -827434,6 +828262,29 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x21bf0f47d3e4145718d16e38238cfa07f6512fbf": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2",
+       "buy_block": 129416676,
+       "pool_first_block": 129416667,
+       "delta_blocks": 9,
+       "tx_hash": "0x9b1acc691ae13fe41182bf1328d2cee3696bc7250ebe2a8d3da3a1c6ab632fee"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
    }
   },
   "0x21c7f1dbde08c90cd215ea73416b59362de9c1b3": {
@@ -827960,8 +828811,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 98,
-     "median_hold_minutes": 8.98
+     "round_trips": 101,
+     "median_hold_minutes": 9.13
     }
    },
    "confidence": {
@@ -829017,6 +829868,38 @@
    },
    "confidence": {
     "INSIDER": 0.6
+   }
+  },
+  "0x22e646ad0a2e86d5d1d7df11ea73d19c70fecf08": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129229139,
+       "tx_hash": "0x9d483fce8f5401253efed8a75bd9a8b3b41e58ccfadb26d8a0eba0f60fd3915b"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
    }
   },
   "0x22e76d16bf0d22f789464900a9d1f1d96621a48c": {
@@ -831576,6 +832459,29 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x24a19cdd9fa8c3b0930e885a34e78de872032461": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x7a128566860403b24e1cddab39b1aca1999cd454",
+       "buy_block": 129424401,
+       "pool_first_block": 129424401,
+       "delta_blocks": 0,
+       "tx_hash": "0xfb3bb3bb9dafb590404422fd9a42cf75ff66ccadc3926a3ee9e4e0720fca18a7"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
+   }
+  },
   "0x24a4acb5c1550c8f983182e1844885704ead5bcd": {
    "primary_type": "INSIDER",
    "labels": [
@@ -832083,17 +832989,31 @@
    }
   },
   "0x24f23467f6ed79fa6cd8a3e107cf6aa405452598": {
-   "primary_type": "MEV_BOT",
+   "primary_type": "SNIPER",
    "labels": [
-    "MEV_BOT"
+    "MEV_BOT",
+    "SNIPER"
    ],
    "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0xbcc08d83defafd003ec20dbab1de2bf9e9e5e880",
+       "buy_block": 128769011,
+       "pool_first_block": 128769003,
+       "delta_blocks": 8,
+       "tx_hash": "0xe65fb79274787419e47663b9b256be13b8915a5d93e9703453d135f3ade540da"
+      }
+     ]
+    },
     "MEV_BOT": {
-     "round_trips": 34,
-     "median_hold_minutes": 5.6
+     "round_trips": 53,
+     "median_hold_minutes": 5.78
     }
    },
    "confidence": {
+    "SNIPER": 0.85,
     "MEV_BOT": 0.85
    }
   },
@@ -834344,8 +835264,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 98,
-     "median_hold_minutes": 6.73
+     "round_trips": 109,
+     "median_hold_minutes": 7.43
     }
    },
    "confidence": {
@@ -835072,11 +835992,15 @@
       "0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9",
       "0x86810c4e2dabc24a45fb0c41402f14330c029f1c"
      ],
-     "sell_count": 5,
+     "sell_count": 9,
      "sample_sells": [
       {
        "block": 127702264,
        "tx_hash": "0x84d505abf685dc0271f5d3ee7b24c8c6434cbf810fe1b7e66a5ca9216c59a017"
+      },
+      {
+       "block": 128585623,
+       "tx_hash": "0x16d384f853c9f8331820912e6535a4d31219b203cf6d5d6a6760e9ac8af1a31d"
       },
       {
        "block": 127720484,
@@ -835089,7 +836013,7 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 5,
+     "swaps": 9,
      "tokens": [
       "0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9",
       "0x86810c4e2dabc24a45fb0c41402f14330c029f1c"
@@ -837064,11 +837988,12 @@
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
      ],
-     "sell_count": 117,
+     "sell_count": 147,
      "sample_sells": [
       {
        "block": 127213116,
@@ -837103,22 +838028,23 @@
        "tx_hash": "0xcedc89e17a7c5493031b8b2b6aa9b75c2525bec0a56a4f854db2941066634d59"
       },
       {
-       "block": 126981321,
-       "tx_hash": "0x8527969090f4b8d55691f48645897eb515b5af145cafedcea5c59e8c8f798bb2"
+       "block": 128802039,
+       "tx_hash": "0x62977ae130868b6f63cbcdaf2baf96b01bbbfdf455853dbc680387e1f9cf5163"
       },
       {
-       "block": 126981339,
-       "tx_hash": "0x0679b22a7604836fd0624412b7ee34f1568ce634730921d27ffa2b9e78aa9c29"
+       "block": 128802056,
+       "tx_hash": "0xa36d09f60e09ee304cbf2dae713cd3df48bb9254c767f7b6a3df6987ec115819"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 117,
+     "swaps": 147,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
@@ -837607,10 +838533,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 5,
+     "sell_count": 46,
      "sample_sells": [
+      {
+       "block": 128412534,
+       "tx_hash": "0x9494acf3d939e2cb075e547ac090a8d2f0271cefd3af2cc568e39615a9687222"
+      },
+      {
+       "block": 128412543,
+       "tx_hash": "0xcbff6032b49ca1479dc5ae47fc14a28063cdf274f3479f5066f68e7a56724028"
+      },
       {
        "block": 127137414,
        "tx_hash": "0xc192c315ef2edff706b7a1592b1896c2ba83a2cddb8151c9c4703597de4f08f4"
@@ -837618,13 +838555,32 @@
       {
        "block": 127137521,
        "tx_hash": "0x297928aeec103c1319b00bfee2efffcf99f14ea70cde5e47b8dff51633d33bbb"
+      },
+      {
+       "block": 128809997,
+       "tx_hash": "0x7c2deca66ca3606b33661605cdeb7ceaae66ba1ce5fcfee8a47a1f028cb8d427"
+      },
+      {
+       "block": 128810014,
+       "tx_hash": "0x210a247cb4810ecaff8f1b8621c6fe1aea9bb1c3c973c297fa5f468500250556"
+      },
+      {
+       "block": 129359400,
+       "tx_hash": "0xcb2ce18e9e7b7efb2f35f4ade122b14ef52ec4a9d1c058d56cde502704888e82"
+      },
+      {
+       "block": 129359417,
+       "tx_hash": "0x6405c580346b22e4456d2eacbf053bf5b0430bc7802ee567a12b12ac203699ee"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 5,
+     "swaps": 46,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -843013,16 +843969,20 @@
      "tokens": [
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
-     "sell_count": 1,
+     "sell_count": 4,
      "sample_sells": [
       {
        "block": 127921630,
        "tx_hash": "0x50fbf2a1c06fc13b6a28e53a93b010fa0864d2e6a5f5133ddeb08313d5b21b01"
+      },
+      {
+       "block": 127937113,
+       "tx_hash": "0x9fb1cabde70997365cb0a768b1e4583cc2ae63240f162eb9c6cb30bdfd4412b7"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 1,
+     "swaps": 4,
      "tokens": [
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
@@ -843180,8 +844140,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 95,
-     "median_hold_minutes": 7.95
+     "round_trips": 100,
+     "median_hold_minutes": 8.33
     }
    },
    "confidence": {
@@ -843921,6 +844881,42 @@
      "swaps": 7,
      "tokens": [
       "0xfeb4e36fa4a2a494ff25ae4a63491e4c584a67ae"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x2be5cd4d6f5a66804f65d8702f1706e6dc1951e1": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
+     ],
+     "sell_count": 8,
+     "sample_sells": [
+      {
+       "block": 128839868,
+       "tx_hash": "0x524f2dbdca4b41549cf73c7d99e0dcbd2afac7f5ce66487a37ccf6d51b84f158"
+      },
+      {
+       "block": 128839879,
+       "tx_hash": "0x5c4f106eddac730278e4aa0380fc936b5955ca7ad4e169ac1a629069bb3c3637"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 8,
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -848504,8 +849500,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 107,
-     "median_hold_minutes": 8.92
+     "round_trips": 114,
+     "median_hold_minutes": 9.17
     }
    },
    "confidence": {
@@ -852413,6 +853409,21 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x3181a174d91db2ffe0fbff1ae08eaf83a0d85000": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT"
+   ],
+   "evidence": {
+    "MEV_BOT": {
+     "round_trips": 420,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "MEV_BOT": 0.85
+   }
+  },
   "0x318287a69ee806dcf6d9a5427c025e5b29264d73": {
    "primary_type": "INSIDER",
    "labels": [
@@ -853276,6 +854287,38 @@
    },
    "confidence": {
     "MEV_BOT": 0.85
+   }
+  },
+  "0x31f8ffc4485603ce742eadb256eb38ca619efea5": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128818793,
+       "tx_hash": "0xb30103cece64e4c55775e34268dc7e138f760e4d529d18637008d0b589751863"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
    }
   },
   "0x3201dd97ff85b7915df097ec753dc554caec07de": {
@@ -863569,9 +864612,11 @@
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
-     "sell_count": 41,
+     "sell_count": 94,
      "sample_sells": [
       {
        "block": 127216695,
@@ -863598,21 +864643,31 @@
        "tx_hash": "0xe8f3ed8a552b46a99eb545684e4efa0f6f890ee0b55469b1d46d2c501b684ce4"
       },
       {
-       "block": 126982384,
-       "tx_hash": "0xb8aa21e5b01edeaed39181b483bbc590d4ddfcc49c4823b168dee7a743d8f298"
+       "block": 128803763,
+       "tx_hash": "0xc938e5fa36b1483374112bfc9ca7e3cb010561732e0714c7405010fc34023c5e"
       },
       {
-       "block": 126982403,
-       "tx_hash": "0x77c3d6cdcd3afdb0942d092079d3387689fffe57d3793af77ff01ead4fce2e25"
+       "block": 128803780,
+       "tx_hash": "0xc34ad735206cb249146a4c91ad900e32c0c79c6aa254dd02b7d4a60c17f09bf8"
+      },
+      {
+       "block": 129356738,
+       "tx_hash": "0xeb291520ad19712e05373719b81a9102cafb241d8da35b59e2eca6a35a0d4944"
+      },
+      {
+       "block": 129356771,
+       "tx_hash": "0x861a60c49e2dd1340842374bb75fda16cd5e3f77aa89f10b6c8451f24135d8a4"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 41,
+     "swaps": 94,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
@@ -863621,43 +864676,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0x38293bbbc11765f14bf943317d28dfd67d429d67": {
-   "primary_type": "INSIDER",
-   "labels": [
-    "AIRDROP_FARMER",
-    "INSIDER",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "INSIDER": {
-     "tokens": [
-      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
-     ],
-     "sell_count": 1,
-     "sample_sells": [
-      {
-       "block": 127745091,
-       "tx_hash": "0x6ffc981c962ad5abb65c7ccd1a28e2fc73e1d9d5c4144b5f6a8ce870aea2ee9f"
-      }
-     ]
-    },
-    "AIRDROP_FARMER": {
-     "swaps": 1,
-     "tokens": [
-      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
-     ],
-     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 24394
-    }
-   },
-   "confidence": {
-    "INSIDER": 0.6,
-    "AIRDROP_FARMER": 0.95,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0x382cff484cb88b8fb1cff28a70ff420f87e0f456": {
@@ -864060,6 +865078,42 @@
    },
    "confidence": {
     "MEV_BOT": 0.85
+   }
+  },
+  "0x3877c52f864ecc83d26e145caa640beab7d435a4": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "sell_count": 2,
+     "sample_sells": [
+      {
+       "block": 115300608,
+       "tx_hash": "0x85a5fb9bd4bbdfef4cad361b8a83d77c5d3cc34989f6f9a8d5a46b27af46d211"
+      },
+      {
+       "block": 129320441,
+       "tx_hash": "0xa4a50ad311e3ebe16a5d92e34049645c086fd48fdfbeb0f1488e9794f0268ce8"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 2,
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
    }
   },
   "0x3884b5903dbdcf9d98ee887553dd6a40fc75a2af": {
@@ -868876,8 +869930,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 94,
-     "median_hold_minutes": 6.02
+     "round_trips": 102,
+     "median_hold_minutes": 6.3
     }
    },
    "confidence": {
@@ -872748,10 +873802,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 4,
+     "sell_count": 19,
      "sample_sells": [
+      {
+       "block": 128447864,
+       "tx_hash": "0x184c0771ed3531632ffdf854e4ea68c14f0f9d6305a10bfe32ad7b3b82f852c9"
+      },
+      {
+       "block": 128447873,
+       "tx_hash": "0xe7a7787f55fd60358cae503f148d21e6d8016b9f72ccdbfff1b9e4699bdefb5f"
+      },
       {
        "block": 127151596,
        "tx_hash": "0xdb33319ba32e36e3ee0ed224de6ec65f04624113e8b10840c45e51fdf3db4ff2"
@@ -872759,13 +873824,32 @@
       {
        "block": 127155415,
        "tx_hash": "0x31c8ed8cc59b76799021d7fa7d66489af1da50dcaadb797c53a166fd37962811"
+      },
+      {
+       "block": 128812681,
+       "tx_hash": "0x783a5c0adbe85c636a7ac318c7b5de001d171eb47b3bc72227eb2c4bb2a075f5"
+      },
+      {
+       "block": 128812694,
+       "tx_hash": "0x714c511875170e0693338ea78326d49ea789f128eadc03ce18dc45f7dff1d089"
+      },
+      {
+       "block": 129360699,
+       "tx_hash": "0x262e11d447dd8d8fc04eca842b2c57f2e8a18462055575b32a6b7d8b14ea465a"
+      },
+      {
+       "block": 129360715,
+       "tx_hash": "0x59bbffe85d72203dcfdad25b25bda05523f3944376a324c60b114ed2688fc787"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 4,
+     "swaps": 19,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -873463,8 +874547,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 104,
-     "median_hold_minutes": 5.72
+     "round_trips": 110,
+     "median_hold_minutes": 5.85
     }
    },
    "confidence": {
@@ -876953,7 +878037,7 @@
    "evidence": {
     "DEV": {
      "first_buyer_tokens_le_300_blocks": 1,
-     "fast_flips": 29,
+     "fast_flips": 28,
      "sample": [
       {
        "token": "0x69f045c79e398b78a8310e21ef5bc287ed3d47d0",
@@ -876964,7 +878048,7 @@
      ]
     },
     "MEV_BOT": {
-     "round_trips": 269,
+     "round_trips": 280,
      "median_hold_minutes": 5.17
     }
    },
@@ -883955,20 +885039,46 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 1,
+     "sell_count": 7,
      "sample_sells": [
+      {
+       "block": 128449753,
+       "tx_hash": "0x618c6905bd7f760f623db82595e233b39534baae556ad816cbcd86a5db02dc93"
+      },
       {
        "block": 127167122,
        "tx_hash": "0xd2bf206c5b78d0eb2729d76aa65de2c05cb4169085e22d2e3877f91f31357a35"
+      },
+      {
+       "block": 128812980,
+       "tx_hash": "0x09232433a2eb6f74ea1e14bcad0b3b981bb1a03b3bc830deb8c4e99a6a29f8a5"
+      },
+      {
+       "block": 128813067,
+       "tx_hash": "0xacbc1953cf807a8ffff9e1c0992329eebdfef9df1233af65b76444ee1174f06c"
+      },
+      {
+       "block": 129360747,
+       "tx_hash": "0xcb590bf3c07fa6ea000278c7b5b7531d22252485ed6db4099451433ceb5791cd"
+      },
+      {
+       "block": 129360760,
+       "tx_hash": "0x47ca7853a5b5df2e80a4b6a847985cde72333376691a4d998a395e166e7344ee"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 1,
+     "swaps": 7,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -889380,10 +890490,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 5,
+     "sell_count": 25,
      "sample_sells": [
+      {
+       "block": 128412999,
+       "tx_hash": "0xbb252869721c2cf0ac01f4814158ee920d52f2593a445c31fe8299c681afbaa1"
+      },
+      {
+       "block": 128413011,
+       "tx_hash": "0x52608bca0fa84d3da6570cd91151b4838f95bd11798e68cb72726c3ecde9edc6"
+      },
       {
        "block": 127138849,
        "tx_hash": "0x3e7e205e0ed3fb42c1e2ee39eb522fcd9ce7d4e6bb75bce69e541f7fb2ead31a"
@@ -889391,13 +890512,32 @@
       {
        "block": 127139481,
        "tx_hash": "0xd31b44cd4fe011c105deadb764e524a01f1efb4c4fd2756770e9dbaaa826bd76"
+      },
+      {
+       "block": 128812293,
+       "tx_hash": "0xe60febb1024586b0acb078bb81efdc523265c4d42602e6810b41fb40f21c00cb"
+      },
+      {
+       "block": 128812305,
+       "tx_hash": "0xa4ace29ab93ab85ab13400aaf850c91277701d440722e37886163a0f70bc764a"
+      },
+      {
+       "block": 129360585,
+       "tx_hash": "0x82c8260578958cc43f83cf2ca310e2deed0cce1ad734759e93ea22f5d3afbc23"
+      },
+      {
+       "block": 129360594,
+       "tx_hash": "0x65296486f9c21aa47507f1be7009fd3e3a5c0705c199ba9a75c5071fbf48fe00"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 5,
+     "swaps": 25,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -894368,6 +895508,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x4b6160105eba88fc91a86b7856038085af606a99": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128771362,
+       "tx_hash": "0x59b7c0a1788170ebd9980bc2002b9ceb39877748bf366d514b07969ad563cc81"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x4b617529d7633878ba87a771297fb635d03b5dce": {
    "primary_type": "INSIDER",
    "labels": [
@@ -897479,16 +898651,20 @@
      "tokens": [
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
-     "sell_count": 1,
+     "sell_count": 2,
      "sample_sells": [
       {
        "block": 127905639,
        "tx_hash": "0x02a01331a310f375724ea9621d6e7b66546e3ec8ebbd496df1c95829e663e612"
+      },
+      {
+       "block": 127941088,
+       "tx_hash": "0x2e9264480ed9de8f03f8e7fb6782935ad3973c61ca8168573a1f5365a93d8782"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 1,
+     "swaps": 2,
      "tokens": [
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
@@ -898465,10 +899641,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 5,
+     "sell_count": 51,
      "sample_sells": [
+      {
+       "block": 128412694,
+       "tx_hash": "0xcb3f45893661ff4b39c43e5a7eac042e0162c63f2f337799c65aae8bd144af9c"
+      },
+      {
+       "block": 128412706,
+       "tx_hash": "0x8cf1756bd8646ea9f0d3af0b78b657730625ab7ae18b3d1d2c2d03b200da366a"
+      },
       {
        "block": 127138633,
        "tx_hash": "0x2508806e9ee74162250745fe4559f6b6f64030e6cba05d008503cecdb1445230"
@@ -898476,13 +899663,32 @@
       {
        "block": 127138679,
        "tx_hash": "0x2ecb4eae77e289ddc532bfa9712dd1dd7ccda6886af1ab62fe5af36bfb56149d"
+      },
+      {
+       "block": 128811301,
+       "tx_hash": "0xcc4178486fe8c3e5650eff71af5e339b2b86922e53c9ac4242d8e7b71c4a8a13"
+      },
+      {
+       "block": 128811316,
+       "tx_hash": "0x664b1de6f0699058073a3a08ac34ab74815ee5b637a818778991cda716aea194"
+      },
+      {
+       "block": 129360139,
+       "tx_hash": "0x673e45a592b388dbd847a42b58a4a96914d3e264834b9d1f8621d3a8950c9dfe"
+      },
+      {
+       "block": 129360239,
+       "tx_hash": "0x3d28940cf6d82836f7a303c8897aadfa7660f29f50782c9dd60b7bf4d53d4a5e"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 5,
+     "swaps": 51,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -898537,8 +899743,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 43,
-     "median_hold_minutes": 2.42
+     "round_trips": 51,
+     "median_hold_minutes": 1.72
     }
    },
    "confidence": {
@@ -901419,6 +902625,38 @@
      "swaps": 2,
      "tokens": [
       "0xc9675fe679c7d4e1b94416f66d61c96127eb964a"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x4fe9698ed26f7fdc8600d71b833acec7daa5e639": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128469234,
+       "tx_hash": "0x41ec7838e681722566942b8bd21b2ca0ae902289df3316c12f3d1484ed270465"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -904804,7 +906042,7 @@
    "evidence": {
     "DEV": {
      "first_buyer_tokens_le_300_blocks": 1,
-     "fast_flips": 28,
+     "fast_flips": 29,
      "sample": [
       {
        "token": "0x50ede2d920a895fd5aca701dbc7862c730673324",
@@ -913894,7 +915132,7 @@
    "evidence": {
     "DEV": {
      "first_buyer_tokens_le_300_blocks": 1,
-     "fast_flips": 7,
+     "fast_flips": 8,
      "sample": [
       {
        "token": "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
@@ -923267,6 +924505,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x5d8ea06228162ec49338f1ef51a25ff26d388703": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "sell_count": 5,
+     "sample_sells": [
+      {
+       "block": 129417042,
+       "tx_hash": "0xdcd4490501cadb96aa1eb6a79959f2ea1d71fecef14a863ea7444670d87d56c6"
+      },
+      {
+       "block": 129417050,
+       "tx_hash": "0x516f74eced75378cb17d58c02869cf1491ffa40927133ef4dbe354c539bebec1"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 5,
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x5d8fd3eee89cec538fbeaca6cdcb73609401c6a6": {
    "primary_type": "INSIDER",
    "labels": [
@@ -924670,6 +925944,42 @@
      "swaps": 15,
      "tokens": [
       "0xa71015247b8f41eb537cf4510a564023c904b4fe"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x5e66edc388ad4cc5b36e254330b88aa41009370e": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
+     ],
+     "sell_count": 10,
+     "sample_sells": [
+      {
+       "block": 44741465,
+       "tx_hash": "0x189abd0e2b7473ae49de508ce304263dd4ab51f53bce18f077ea02f699663ea4"
+      },
+      {
+       "block": 58710106,
+       "tx_hash": "0x45f3f91b238b9e8dd58d52cb70d8b6ca5a1d42462c2e9d028bf7536cf9f50aea"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 10,
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -930798,7 +932108,7 @@
    "evidence": {
     "DEV": {
      "first_buyer_tokens_le_300_blocks": 1,
-     "fast_flips": 7,
+     "fast_flips": 8,
      "sample": [
       {
        "token": "0x0731353680ecc788275931f154f1bf6d52639dab",
@@ -931898,6 +933208,29 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x6249f74202c8bd750c6e98cf6db71cff40431315": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0xbcc08d83defafd003ec20dbab1de2bf9e9e5e880",
+       "buy_block": 128769009,
+       "pool_first_block": 128769003,
+       "delta_blocks": 6,
+       "tx_hash": "0x5d9caef35192329dbfa72d572d06f820e49135e0deef5e8d051357651629b57d"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
    }
   },
   "0x6251acd5f51cc001e982d92ae7e918d92d102802": {
@@ -933065,43 +934398,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0x6322dff803798d3cd998df24f7df5c0ceb78e214": {
-   "primary_type": "INSIDER",
-   "labels": [
-    "AIRDROP_FARMER",
-    "INSIDER",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "INSIDER": {
-     "tokens": [
-      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
-     ],
-     "sell_count": 1,
-     "sample_sells": [
-      {
-       "block": 127296185,
-       "tx_hash": "0xfd4fa8864a025e42b3fd1554b0982a50d84937db6669c3a88ba35b6c2bf262f6"
-      }
-     ]
-    },
-    "AIRDROP_FARMER": {
-     "swaps": 1,
-     "tokens": [
-      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
-     ],
-     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 45
-    }
-   },
-   "confidence": {
-    "INSIDER": 0.6,
-    "AIRDROP_FARMER": 0.95,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0x632e4f1cd0b7c0371007f2c45b94fcbbf66234e3": {
@@ -934767,8 +936063,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 105,
-     "median_hold_minutes": 8.05
+     "round_trips": 110,
+     "median_hold_minutes": 8.28
     }
    },
    "confidence": {
@@ -938388,7 +939684,7 @@
       "0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134",
       "0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9"
      ],
-     "sell_count": 27,
+     "sell_count": 32,
      "sample_sells": [
       {
        "block": 125190952,
@@ -938417,7 +939713,7 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 27,
+     "swaps": 32,
      "tokens": [
       "0x47b537f7c2c2183967fe5ba883291b8ada490db6",
       "0x524988ccc8d7a23566e2fffb24b1b07e5aa2f134",
@@ -939103,26 +940399,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0x670ca7ce2c14833d2d123451a5147c8ac3dd3d42": {
-   "primary_type": "MEV_BOT",
-   "labels": [
-    "MEV_BOT",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "MEV_BOT": {
-     "round_trips": 5626,
-     "median_hold_minutes": 0.0
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 22142
-    }
-   },
-   "confidence": {
-    "MEV_BOT": 0.85,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0x670d13c70f3b4ab8512687a385e606993f351dd7": {
@@ -942574,8 +943850,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 93,
-     "median_hold_minutes": 8.95
+     "round_trips": 98,
+     "median_hold_minutes": 9.75
     }
    },
    "confidence": {
@@ -946389,6 +947665,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x6bf5634aa24f1f76a530fd36b61352a11a65c355": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 126279386,
+       "tx_hash": "0x712968803120be4468601c2f58ac4a5ba1fa1ac602b12c43b52c6997a114cf3f"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x6bf72961d92549946f6c553567d1de6e219294ba": {
    "primary_type": "INSIDER",
    "labels": [
@@ -948506,6 +949814,42 @@
      "swaps": 1,
      "tokens": [
       "0xc9675fe679c7d4e1b94416f66d61c96127eb964a"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x6d1cf6c718a3540cdc7382bcec68b997a64bca5b": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "sell_count": 4,
+     "sample_sells": [
+      {
+       "block": 129416867,
+       "tx_hash": "0xcc299b169d93b2d69b2d5ab67145b5af334f1ffa576d1f0463fca3ffe4f4a9fa"
+      },
+      {
+       "block": 129416876,
+       "tx_hash": "0x25e275895be32862ce4b08b753b667919f03336083213a725fadc008adf953bd"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 4,
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -952972,17 +954316,41 @@
    }
   },
   "0x6fe91fe680af45c89c73eb5a0f3ff94da2c3daee": {
-   "primary_type": "MEV_BOT",
+   "primary_type": "DEV_SERIAL_RUGGER",
    "labels": [
+    "DEV_SERIAL_RUGGER",
     "MEV_BOT"
    ],
    "evidence": {
+    "DEV_SERIAL_RUGGER": {
+     "first_buyer_tokens_le_50_blocks": 0,
+     "early_entries": 5,
+     "fast_flips": 13,
+     "sample": [
+      {
+       "token": "0x41560d89c7dbf3acdcae24230b5248b0bc7b9789"
+      },
+      {
+       "token": "0x5be29ba60b02e87e50c50b7a75b28cba204ab986"
+      },
+      {
+       "token": "0x62946bd33e9967e772d410aef5cbe24c4c45ff8a"
+      },
+      {
+       "token": "0x63a209b0b41f0e5de845baebd8c8f7c438a96edc"
+      },
+      {
+       "token": "0x8231fdc77207ede2455259e2d391eb4f026581f4"
+      }
+     ]
+    },
     "MEV_BOT": {
-     "round_trips": 53,
+     "round_trips": 56,
      "median_hold_minutes": 0.5
     }
    },
    "confidence": {
+    "DEV_SERIAL_RUGGER": 0.9,
     "MEV_BOT": 0.85
    }
   },
@@ -953510,6 +954878,29 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x7038f31ac9ebe32f79524c0a1d339d1ecf6a8f32": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2",
+       "buy_block": 129416672,
+       "pool_first_block": 129416667,
+       "delta_blocks": 5,
+       "tx_hash": "0x90ba812eb69bbaa377cb16b9a6ff686ca2b885d88a9e52c8aaa2d65d70d78454"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
+   }
+  },
   "0x703ae50c78a688dbde93ad880dfee70aa1f2be6d": {
    "primary_type": "INSIDER",
    "labels": [
@@ -954029,6 +955420,42 @@
      "swaps": 1,
      "tokens": [
       "0xc9675fe679c7d4e1b94416f66d61c96127eb964a"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x709d9a1baa57123beb5b5c659b2fbffe9b98a387": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
+     ],
+     "sell_count": 25,
+     "sample_sells": [
+      {
+       "block": 128840422,
+       "tx_hash": "0xbfbe171dead0961a019c0e2711c3bd6fc4b68622dda1e115c9f17124e668a3c0"
+      },
+      {
+       "block": 128840434,
+       "tx_hash": "0x38d6102e77dbd72596172ad026419f4c0e25b17f8c0ef8c14a4c33bd72e762b0"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 25,
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -955242,6 +956669,38 @@
    "confidence": {
     "BUNDLER_SUSPECT": 0.9,
     "SNIPER": 0.85
+   }
+  },
+  "0x71a93d52cc638e43c90acae71b157ad37eadb584": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 75000022,
+       "tx_hash": "0x72e00fd6cc193fce1e2359eefda7b109c4edddf6a63e5748c8ec4ba5d5edd7c4"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
    }
   },
   "0x71b20a9e69459b5ce245cb0812791df83a20e1a3": {
@@ -957977,7 +959436,7 @@
    "evidence": {
     "DEV": {
      "first_buyer_tokens_le_300_blocks": 1,
-     "fast_flips": 1,
+     "fast_flips": 2,
      "sample": [
       {
        "token": "0x4d2ef0cf6e601d73500d7743b5717f183deb9b44",
@@ -958126,26 +959585,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0x737e921a941c60237d074aeba56f35fdc9f2be26": {
-   "primary_type": "MEV_BOT",
-   "labels": [
-    "MEV_BOT",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "MEV_BOT": {
-     "round_trips": 923,
-     "median_hold_minutes": 0.0
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 22142
-    }
-   },
-   "confidence": {
-    "MEV_BOT": 0.85,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0x737fcf326a3ebec348b16bc27b8eee4c1286f3b1": {
@@ -959805,8 +961244,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 100,
-     "median_hold_minutes": 9.43
+     "round_trips": 108,
+     "median_hold_minutes": 9.77
     }
    },
    "confidence": {
@@ -961181,6 +962620,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x758069dc12c7f462ebc800fd6e439356c9fff774": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x6330d8c3178a418788df01a47479c0ce7ccf450b"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128666559,
+       "tx_hash": "0xd86e496bffef1607a32ae0c1018b34cb1b7836d5fc43f5e262c134c01a1cf993"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x6330d8c3178a418788df01a47479c0ce7ccf450b"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x758809b95e8cf1d313c20d18311ebd843acd36c8": {
    "primary_type": "INSIDER",
    "labels": [
@@ -961729,7 +963200,7 @@
    "evidence": {
     "DEV": {
      "first_buyer_tokens_le_300_blocks": 1,
-     "fast_flips": 5,
+     "fast_flips": 6,
      "sample": [
       {
        "token": "0xcddd2782b1a87f29edebaad3f46c9ff327cf132f",
@@ -963970,14 +965441,23 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
+      "0x26a270d6609aa21fc36bc85196b919074a4caeb4",
       "0x379b610536201135975f3f2f6817db2e1470677b",
       "0x54be001f7d8d5d350d4c5b9dcb85bae5d83079bf",
       "0x7e24f9c705e915a3dbf0c4fe65787b40cb9c779e",
       "0xcddd2782b1a87f29edebaad3f46c9ff327cf132f",
       "0xd2a804b36d2bc0515de640ade39531c3bbcdb68d"
      ],
-     "sell_count": 217,
+     "sell_count": 246,
      "sample_sells": [
+      {
+       "block": 128245966,
+       "tx_hash": "0x5fdc36aa77f1afab3abad8dc5922e0245434a12b0472b69913b26096dacdb859"
+      },
+      {
+       "block": 128245995,
+       "tx_hash": "0x3c95d2ae02ad5b9ea3402b1430f06cb5d070a7ce6b6297048e530fce29743e1f"
+      },
       {
        "block": 124358370,
        "tx_hash": "0xb35d8fca1d0c71a932dbd05d83f63d78f350a85551c596b8fef4514cf08ff7f6"
@@ -964009,20 +965489,13 @@
       {
        "block": 124300759,
        "tx_hash": "0x83765318b72c0aa821a523e6c76e1935b92d39f06ac12ac7158248036a47a58c"
-      },
-      {
-       "block": 124340927,
-       "tx_hash": "0xf45995ca5f47f34ad98db4a49d1a8c791e95c577285a53170635058114172ea1"
-      },
-      {
-       "block": 124340948,
-       "tx_hash": "0x1bfe00a20bb207165895123d15596237d9b8ef5916324ab86c9aacce5f2439aa"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 217,
+     "swaps": 246,
      "tokens": [
+      "0x26a270d6609aa21fc36bc85196b919074a4caeb4",
       "0x379b610536201135975f3f2f6817db2e1470677b",
       "0x54be001f7d8d5d350d4c5b9dcb85bae5d83079bf",
       "0x7e24f9c705e915a3dbf0c4fe65787b40cb9c779e",
@@ -969824,43 +971297,6 @@
     "AIRDROP_FARMER": 0.95
    }
   },
-  "0x7b4c1fc09f92b03ee189a1c68ba53591044cf8aa": {
-   "primary_type": "INSIDER",
-   "labels": [
-    "AIRDROP_FARMER",
-    "INSIDER",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "INSIDER": {
-     "tokens": [
-      "0x5e81213613b6b86eab4c6c50d718d34359459786"
-     ],
-     "sell_count": 1,
-     "sample_sells": [
-      {
-       "block": 110994765,
-       "tx_hash": "0x4e1dde62b8a9a5450df1028daa2fa5aa885d300fa71216530170e504d7622372"
-      }
-     ]
-    },
-    "AIRDROP_FARMER": {
-     "swaps": 1,
-     "tokens": [
-      "0x5e81213613b6b86eab4c6c50d718d34359459786"
-     ],
-     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 21609
-    }
-   },
-   "confidence": {
-    "INSIDER": 0.6,
-    "AIRDROP_FARMER": 0.95,
-    "POOL_CONTRACT": 0.98
-   }
-  },
   "0x7b51175625aa45355cee04c764ec80a898b215ee": {
    "primary_type": "INSIDER",
    "labels": [
@@ -972747,20 +974183,50 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 1,
+     "sell_count": 7,
      "sample_sells": [
+      {
+       "block": 128449697,
+       "tx_hash": "0x0e66ad3c7730b967bf34978354e25454f5b227cfe7965a6bcf1ab0e21e4829e8"
+      },
+      {
+       "block": 128449715,
+       "tx_hash": "0x25ab2b5cca19e3e2a7d109812d3610e21cb2ee349f5faf620b0d9029722ab5d2"
+      },
       {
        "block": 127166852,
        "tx_hash": "0xc63cbd8c3fbd7e8218945d76aa21b8ed0dc0f2ba3a2b2f7cf99112bf3a6bac46"
+      },
+      {
+       "block": 128812730,
+       "tx_hash": "0xad661b20d18678fd7eacb230208ed47db223985c46cddacfe9c09840b39686ed"
+      },
+      {
+       "block": 128812743,
+       "tx_hash": "0xf33386c2a926bcd040841b765cbcf5114d03b6979462e37d48e070bbfe2997b8"
+      },
+      {
+       "block": 129360731,
+       "tx_hash": "0xd26cc27cdee2fa86b29345f59e0346bf6d8bb8230e63ada9ee76fce9b7a67302"
+      },
+      {
+       "block": 129360747,
+       "tx_hash": "0x76592c285c87138b68310879b3b29117ec2eb73e336d0309be6bf07cff4eca6c"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 1,
+     "swaps": 7,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -976009,6 +977475,35 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x7edc498263b7162c331700f535757f436f9e09d7": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "MEV_BOT",
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x6b4336cc26f9fb77b827db84228404a444daaae4",
+       "buy_block": 129410715,
+       "pool_first_block": 129410715,
+       "delta_blocks": 0,
+       "tx_hash": "0xfbfd5050afc4e19637db1bc2b8d7fa184c3cae8b94b771c1bd0217efd5561807"
+      }
+     ]
+    },
+    "MEV_BOT": {
+     "round_trips": 42,
+     "median_hold_minutes": 0.05
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85,
+    "MEV_BOT": 0.85
+   }
+  },
   "0x7ee62261f93a663ba35a1e53a8ceccb17331ee89": {
    "primary_type": "INSIDER",
    "labels": [
@@ -977001,6 +978496,38 @@
      "swaps": 2,
      "tokens": [
       "0xf84af14c5961950cf6bfcc860b5128d955042da0"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x7f7b584316ca0bc62dfe3e2165a45c2e40b04972": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 67642146,
+       "tx_hash": "0x3755b824b524a4e35ab0e2192cc8bbc848febeda68069cfc56c469e6768f4ccc"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -993624,6 +995151,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x89ac42c509664f47798c416a7db3fd1bbf741ffe": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
+     ],
+     "sell_count": 105,
+     "sample_sells": [
+      {
+       "block": 128841244,
+       "tx_hash": "0xbd5dee8157b16c8c23fbb8d1e00a5c0ffdf20c8ba8c29853bfa52d69ec69416d"
+      },
+      {
+       "block": 128841306,
+       "tx_hash": "0x267d69af85421ff3ad87c90e0381be3b995f0b6ec814c8e4fd024d4ca57b83a9"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 105,
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x89af140b8d87a16a5ee3cb12c72053dd8330ccf8": {
    "primary_type": "INSIDER",
    "labels": [
@@ -993801,11 +995364,12 @@
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
      ],
-     "sell_count": 114,
+     "sell_count": 141,
      "sample_sells": [
       {
        "block": 127214374,
@@ -993840,22 +995404,23 @@
        "tx_hash": "0x00e9fe378fdf3b7eeb8a8ceb8e32a288ac060a561b2fb2178c713aa15d76ffba"
       },
       {
-       "block": 126981830,
-       "tx_hash": "0x8fb230227d2a464e1ac6dc434cb4c88c7b096c934e7fd08efa8120382aff2486"
+       "block": 128802724,
+       "tx_hash": "0x890b282a406f5aba0c2c0f8d1d87fdc94117f760db0ea5d21556c15d83da85dd"
       },
       {
-       "block": 126981849,
-       "tx_hash": "0xf60cae8847eefa9d6c39031ba380713feaea92b6416069a34ee67b9e146e1704"
+       "block": 128802743,
+       "tx_hash": "0xf72b76631b3f965379073d85c54870390de78e81fc6f698521a22cf505818c99"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 114,
+     "swaps": 141,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
@@ -996200,7 +997765,7 @@
      "tokens": [
       "0x47b537f7c2c2183967fe5ba883291b8ada490db6"
      ],
-     "sell_count": 3,
+     "sell_count": 4,
      "sample_sells": [
       {
        "block": 126266198,
@@ -996213,7 +997778,7 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 3,
+     "swaps": 4,
      "tokens": [
       "0x47b537f7c2c2183967fe5ba883291b8ada490db6"
      ],
@@ -997182,43 +998747,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0x8c2f15f6127557044efd23b3e94fb02a449ac496": {
-   "primary_type": "INSIDER",
-   "labels": [
-    "AIRDROP_FARMER",
-    "INSIDER",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "INSIDER": {
-     "tokens": [
-      "0x86810c4e2dabc24a45fb0c41402f14330c029f1c"
-     ],
-     "sell_count": 1,
-     "sample_sells": [
-      {
-       "block": 127701584,
-       "tx_hash": "0x7230e8213c2b4dfb1eabba4863e821367b2440a29d7e70f5a1533bfb494c62dc"
-      }
-     ]
-    },
-    "AIRDROP_FARMER": {
-     "swaps": 1,
-     "tokens": [
-      "0x86810c4e2dabc24a45fb0c41402f14330c029f1c"
-     ],
-     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 114
-    }
-   },
-   "confidence": {
-    "INSIDER": 0.6,
-    "AIRDROP_FARMER": 0.95,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0x8c42adcdff57fded1dc534df59365c4e2bc560de": {
@@ -1000122,8 +1001650,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 101,
-     "median_hold_minutes": 4.7
+     "round_trips": 105,
+     "median_hold_minutes": 4.92
     }
    },
    "confidence": {
@@ -1003118,8 +1004646,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 97,
-     "median_hold_minutes": 7.0
+     "round_trips": 107,
+     "median_hold_minutes": 8.23
     }
    },
    "confidence": {
@@ -1004622,11 +1006150,12 @@
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
      ],
-     "sell_count": 141,
+     "sell_count": 169,
      "sample_sells": [
       {
        "block": 127212396,
@@ -1004661,22 +1006190,23 @@
        "tx_hash": "0xb28a73329540e217fba4b9e6f2d81d433f27c619602ca56172d3d15b720ceb7a"
       },
       {
-       "block": 126979801,
-       "tx_hash": "0x07f2ac8664d561f92c7ff2bb7ed3659bb6f49eb27254e970c9f3e090ffa1431f"
+       "block": 128801403,
+       "tx_hash": "0x22c101b7064e8da22e9fd032cebc0fd9cda4d2810c23b230b10db8c7f75ca016"
       },
       {
-       "block": 126979820,
-       "tx_hash": "0x1dba8ebc11963cea724f831cb5f3df23fbf541136653298fd5a7633799bf4151"
+       "block": 128801437,
+       "tx_hash": "0xe635ac63b956b74adda471a5280b624c7bd7c1ab1f26412d6e48c9fbb416c3da"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 141,
+     "swaps": 169,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
@@ -1005285,6 +1006815,38 @@
      "swaps": 1,
      "tokens": [
       "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x9101721ac877121bde9b879e3cab0d01599c34cd": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128158043,
+       "tx_hash": "0xa53452a163fe295e3ceebea9bc35789f63fafbd6b2575d07efc40ed242000cac"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1007024,11 +1008586,12 @@
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
      ],
-     "sell_count": 65,
+     "sell_count": 90,
      "sample_sells": [
       {
        "block": 127210866,
@@ -1007063,22 +1008626,23 @@
        "tx_hash": "0xdea972cc074db663927af3b6b72696c09ea3cc5e6c1cc9495a74f85960c37cb6"
       },
       {
-       "block": 126975715,
-       "tx_hash": "0x7e367df9ab4834bfca2f88557e5f9cf3c0dfd6861824ea03472eb1a0536329a0"
+       "block": 128800424,
+       "tx_hash": "0xd1981173bee6191d44285a7ab7cd4fd585b5ca2e71e90ff0f557b9d9a80b5389"
       },
       {
-       "block": 126975737,
-       "tx_hash": "0x344c8f6cb6b25fafb37317b28994afbafdf856003cf82acce36f71583666ba1e"
+       "block": 128800449,
+       "tx_hash": "0xd2366eb9e96bb62ca5384517f21470c39d85bfb3d2cef104e6fe58f11f70ce73"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 65,
+     "swaps": 90,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
@@ -1009347,6 +1010911,38 @@
      "swaps": 1,
      "tokens": [
       "0x8290a77be1546e8a4f219fc0cb3f309deabc691c"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x93c2e20c22ac4674356a457fc5cf5a5e66bb5f32": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129133609,
+       "tx_hash": "0xad3faa6803a4662373105624ab120bd3e08d84e128e0bec8f18b9237337ff233"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1018586,6 +1020182,38 @@
     "MEV_BOT": 0.85
    }
   },
+  "0x998e778f6a1854c557802177ce056c687a7cfdd7": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129124556,
+       "tx_hash": "0xb099c94af4c42a1de58a81e42cae1e94ceab481a91dca556610192b8971563b0"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x9991bac51a5b520d484cd530fadfd7b36ab03b4a": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1022344,11 +1023972,12 @@
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
      ],
-     "sell_count": 110,
+     "sell_count": 114,
      "sample_sells": [
       {
        "block": 127211635,
@@ -1022375,30 +1024004,31 @@
        "tx_hash": "0xcee6b238869db2d58f8d890fdc8e65ee8cb4e9730bd8b54401a7163575da082c"
       },
       {
+       "block": 128801171,
+       "tx_hash": "0x1f84149a4e0cf824995db237dd701b61aa57d7a33ee09cb8e1fdc346601d6451"
+      },
+      {
+       "block": 128801190,
+       "tx_hash": "0x57725bff63fe19609d6479af98342ec69c264b951d94ead7c1e1ddb6da388be6"
+      },
+      {
        "block": 126976116,
        "tx_hash": "0x269172b6281aa09eb0f9f6b2abd0edb4d5ebf9cfe1c64ca9bcdce523dfeee3e3"
       },
       {
        "block": 126976131,
        "tx_hash": "0x22162d7f6abc2ccff13463ef4e0c35043699ae6b9c762ae39b5e106a478a3779"
-      },
-      {
-       "block": 126996534,
-       "tx_hash": "0x0bcf83e84e0c8965e8d8ab3bfae1cdad13a516c2826a577320c2ead039d49bc9"
-      },
-      {
-       "block": 126996545,
-       "tx_hash": "0xd2f60edb5a7fae7fb6eb3ca8c578be36f960107527e1ab84c1619c3bbfad3e9f"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 110,
+     "swaps": 114,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
@@ -1026456,8 +1028086,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 105,
-     "median_hold_minutes": 6.97
+     "round_trips": 112,
+     "median_hold_minutes": 7.32
     }
    },
    "confidence": {
@@ -1027339,6 +1028969,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0x9f309d4d3480798eb47d1e1e6d0add8b92d49175": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
+     ],
+     "sell_count": 89,
+     "sample_sells": [
+      {
+       "block": 128847211,
+       "tx_hash": "0x317f43d7dcded9db1ecb40b0ae6a0e77dba46cdc7a86c543d2f30d8d5943a5b1"
+      },
+      {
+       "block": 128847230,
+       "tx_hash": "0xb44cc0fa7f3914046e0530d2b7127d83ad3e2624a7e772d435723405b084fe28"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 89,
+     "tokens": [
+      "0x0b1a71e67e4f795163752beaee2d63e542ea01fd"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0x9f3790e81b735e30fa8d84cad5a39a403d8e8bdc": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1028055,6 +1029721,38 @@
      "swaps": 5,
      "tokens": [
       "0x5b3c2cd87083ea5c4436525dca6213740405b69e"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0x9fd506fca040c053dcec5de06869a757185ed90c": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x5be29ba60b02e87e50c50b7a75b28cba204ab986"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129235504,
+       "tx_hash": "0xa72c1beba92ce0eefcd7cb4e234b8278889cabd76ecbdb7d56a5d974d3f3c0b1"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x5be29ba60b02e87e50c50b7a75b28cba204ab986"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1035422,6 +1037120,29 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xa3f41f1eaf9ec56e44e84eef5ce56f44f21c4eba": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x7a128566860403b24e1cddab39b1aca1999cd454",
+       "buy_block": 129424401,
+       "pool_first_block": 129424401,
+       "delta_blocks": 0,
+       "tx_hash": "0x44f9f02193bd655b815cb4576a444bd79ba0646447889945a3035f4fd8f86474"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
+   }
+  },
   "0xa3fd06d3ffe3c9cdf9426335a3490a0184475847": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1037280,6 +1039001,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xa528eee01fbf10d4a27e5b616f88b35c0d4c6180": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "sell_count": 11,
+     "sample_sells": [
+      {
+       "block": 129416899,
+       "tx_hash": "0x4da8ac333b3aced68158dd19f8f07796591234b841272cc9ba586555d867b283"
+      },
+      {
+       "block": 129416908,
+       "tx_hash": "0xc4fe61469dbd7e72afb77316d358f22b8c16004fe189b8d8b4db87ac8180b06f"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 11,
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xa52b2dc353104fa43dda384d81d8f747a9053a82": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1038906,7 +1040663,7 @@
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae",
       "0x7d42f00d20920e5cedf3e39d1e575684f08b8da5"
      ],
-     "sell_count": 8,
+     "sell_count": 9,
      "sample_sells": [
       {
        "block": 127933921,
@@ -1038923,7 +1040680,7 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 8,
+     "swaps": 9,
      "tokens": [
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae",
       "0x7d42f00d20920e5cedf3e39d1e575684f08b8da5"
@@ -1040839,20 +1042596,46 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 1,
+     "sell_count": 7,
      "sample_sells": [
+      {
+       "block": 128449753,
+       "tx_hash": "0x98742670b574b6f670f5e97153ffffe86c3ab48c902bea5ac32b9512ea269b1a"
+      },
+      {
+       "block": 128449788,
+       "tx_hash": "0x7634e7644452a8f4b80aa26cf7779fcbd222e70fc283e36bc773d976304df1dc"
+      },
       {
        "block": 127167122,
        "tx_hash": "0x253d8fa4b8e75f3c389e7b92649bb4d86ba35800473bfaf9dd22f3f5201420db"
+      },
+      {
+       "block": 128813088,
+       "tx_hash": "0x38fb26cdeefd394aff71d4e3b3fc8eab484e8dc976857cadc301c851946b5390"
+      },
+      {
+       "block": 128813108,
+       "tx_hash": "0x2e6a1734e29c622f794dd610b57c908b6570dbeafcdb7adc3b5b1678a8f99529"
+      },
+      {
+       "block": 129360759,
+       "tx_hash": "0xdb1e1f7313c421bb652f0037a50a5964d4fd47c33752b3921e371e7a58bf8518"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 1,
+     "swaps": 7,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1053148,6 +1054931,21 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xaef7ce5db04c673be9672e8a38abb62b4ba5c80f": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT"
+   ],
+   "evidence": {
+    "MEV_BOT": {
+     "round_trips": 1008,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "MEV_BOT": 0.85
+   }
+  },
   "0xaefe7bebbb63a44a85072f9a59c6f99916652f17": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1053260,38 +1055058,12 @@
    }
   },
   "0xaf09fa24795d4067a8c49064010636a22e72e371": {
-   "primary_type": "DEV_SERIAL_RUGGER",
+   "primary_type": "SNIPER",
    "labels": [
-    "DEV_SERIAL_RUGGER",
     "MEV_BOT",
     "SNIPER"
    ],
    "evidence": {
-    "DEV_SERIAL_RUGGER": {
-     "first_buyer_tokens_le_50_blocks": 3,
-     "early_entries": 8,
-     "fast_flips": 5,
-     "sample": [
-      {
-       "token": "0x95a82318c41274c122399d6b4006697bbf79cea8",
-       "buy_block": 88282736,
-       "pool_first_block": 88282691,
-       "delta_blocks": 45
-      },
-      {
-       "token": "0xe63bcb6f02889bb32a3ed2cd9a8a48bd2b5d2e56",
-       "buy_block": 89226375,
-       "pool_first_block": 89226334,
-       "delta_blocks": 41
-      },
-      {
-       "token": "0xe8eb19546c9559f2ca12cb49354ff65ecdb5dc2f",
-       "buy_block": 85893925,
-       "pool_first_block": 85893925,
-       "delta_blocks": 0
-      }
-     ]
-    },
     "SNIPER": {
      "snipe_count": 2,
      "snipes": [
@@ -1053312,12 +1055084,11 @@
      ]
     },
     "MEV_BOT": {
-     "round_trips": 90,
-     "median_hold_minutes": 0.95
+     "round_trips": 91,
+     "median_hold_minutes": 0.88
     }
    },
    "confidence": {
-    "DEV_SERIAL_RUGGER": 0.9,
     "SNIPER": 0.85,
     "MEV_BOT": 0.85
    }
@@ -1053388,6 +1055159,21 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0xaf0e033b12cbae968cf0941151951e581e2aa591": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT"
+   ],
+   "evidence": {
+    "MEV_BOT": {
+     "round_trips": 157,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "MEV_BOT": 0.85
    }
   },
   "0xaf15d538ece460a092bf447edad6e6decd533432": {
@@ -1054605,26 +1056391,6 @@
     "AIRDROP_FARMER": 0.95
    }
   },
-  "0xaffd7b62c51da32b60da178d6646ae982d83d891": {
-   "primary_type": "MEV_BOT",
-   "labels": [
-    "MEV_BOT",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "MEV_BOT": {
-     "round_trips": 330,
-     "median_hold_minutes": 0.0
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 22142
-    }
-   },
-   "confidence": {
-    "MEV_BOT": 0.85,
-    "POOL_CONTRACT": 0.98
-   }
-  },
   "0xb0032d8e3a85aeef5cda68d59dc607094c0f0dc7": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1054950,43 +1056716,6 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
-   }
-  },
-  "0xb03871e4b39a7293d02f4edc6702690582be30cc": {
-   "primary_type": "INSIDER",
-   "labels": [
-    "AIRDROP_FARMER",
-    "INSIDER",
-    "POOL_CONTRACT"
-   ],
-   "evidence": {
-    "INSIDER": {
-     "tokens": [
-      "0x7d42f00d20920e5cedf3e39d1e575684f08b8da5"
-     ],
-     "sell_count": 1,
-     "sample_sells": [
-      {
-       "block": 127249497,
-       "tx_hash": "0x191928b61a426d3bd9140dda45ce485d95dc0b45a341f6d39c527b2f7c5376fe"
-      }
-     ]
-    },
-    "AIRDROP_FARMER": {
-     "swaps": 1,
-     "tokens": [
-      "0x7d42f00d20920e5cedf3e39d1e575684f08b8da5"
-     ],
-     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
-    },
-    "POOL_CONTRACT": {
-     "code_len_bytes": 14160
-    }
-   },
-   "confidence": {
-    "INSIDER": 0.6,
-    "AIRDROP_FARMER": 0.95,
-    "POOL_CONTRACT": 0.98
    }
   },
   "0xb0398ca51935a440b2565ec0ec3638e0a7be6a5f": {
@@ -1057888,6 +1059617,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xb1df2af2112521cc6885f780cb371534f79df101": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x47b537f7c2c2183967fe5ba883291b8ada490db6"
+     ],
+     "sell_count": 4,
+     "sample_sells": [
+      {
+       "block": 123820055,
+       "tx_hash": "0xea4ae949237b1ee1b7a180588351cc51f0577b8c54ff4f0d221e1ff4f21c9e14"
+      },
+      {
+       "block": 125153685,
+       "tx_hash": "0x809868c456055becbbe966871e14f13b226a1e3254e7a446b96b418c4d9c1662"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 4,
+     "tokens": [
+      "0x47b537f7c2c2183967fe5ba883291b8ada490db6"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xb1e5767ad618ef86dfe4653816b7f137990fbac9": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1060390,20 +1062155,42 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 1,
+     "sell_count": 6,
      "sample_sells": [
+      {
+       "block": 128449788,
+       "tx_hash": "0xe7c71c92f68a53e7157e3fbb39bbd5982e053fb2543a49f606bd58503d2c511b"
+      },
       {
        "block": 127167122,
        "tx_hash": "0xff66274ae518c43cbb15b3a6b2a42e527df724f8a7db55f679514781ee5b2b48"
+      },
+      {
+       "block": 128813125,
+       "tx_hash": "0x7932d4077cf5e2a7ef68af5979665986e302ca0d1ebcc915db0001b304e2f686"
+      },
+      {
+       "block": 128813135,
+       "tx_hash": "0x89281d4d1a622fce2793befe31b480e7eae90d9debc3c85192401733c3ffb023"
+      },
+      {
+       "block": 129360760,
+       "tx_hash": "0x3beea871b561b27d2b3eb3f00401719b9e226c87c4bd523d0b329a601640aaf0"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 1,
+     "swaps": 6,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1061286,8 +1063073,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 167,
-     "median_hold_minutes": 0.58
+     "round_trips": 206,
+     "median_hold_minutes": 0.78
     }
    },
    "confidence": {
@@ -1066114,11 +1067901,12 @@
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
      ],
-     "sell_count": 156,
+     "sell_count": 163,
      "sample_sells": [
       {
        "block": 127211779,
@@ -1066153,22 +1067941,23 @@
        "tx_hash": "0xdedd33e38ef549ea9b167292973dc6448e5bef576223c89685c360ae9304fd63"
       },
       {
-       "block": 126977833,
-       "tx_hash": "0xe0a54c95aaf015e1ad30979c03bdc3321fcedd64533c89f9c227090b1cf2e027"
+       "block": 128801240,
+       "tx_hash": "0xd6efa85576bfa97765927e81977fa3d0b0dc489e50cd115dca8aa5e61f0cd80a"
       },
       {
-       "block": 126977864,
-       "tx_hash": "0x88cbc652610403f0488e3b6916d28d929eeabfd997f0bdc6b6aa08960e0edb77"
+       "block": 128801258,
+       "tx_hash": "0x49d382e85606a0d069c9dd6ce3938d2b5facd4fb07428a29469fe3c1004f62a5"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 156,
+     "swaps": 163,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4",
       "0x852f11fd2801b4b368685b7bde03070abae7d9d5",
       "0x90974198c9902a8dbf7d0ec0a55952befb9642d8"
@@ -1073324,6 +1075113,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xbb779f8383046d43fb42cb52aab6b6e7ed451dba": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x2c2b0de6889215a363a51ddf7bf200d72e7131bb"
+     ],
+     "sell_count": 4,
+     "sample_sells": [
+      {
+       "block": 129645823,
+       "tx_hash": "0x2b8647fae327a486f4fe2a30588a3f18c342cf943237e34a13533173d8acfd32"
+      },
+      {
+       "block": 129646596,
+       "tx_hash": "0x73f86c6e0c0accb9cf5ceed46762d28767facad046cfdc9c0684d4f67f316591"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 4,
+     "tokens": [
+      "0x2c2b0de6889215a363a51ddf7bf200d72e7131bb"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xbb78b0b2ebe8da53034c00e352c92e52478cd176": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1073746,7 +1075571,7 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 61,
+     "round_trips": 63,
      "median_hold_minutes": 0.22
     }
    },
@@ -1082141,6 +1083966,29 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xc0a7be380bee206d7e95e613300caa3879dccc54": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2",
+       "buy_block": 129416672,
+       "pool_first_block": 129416667,
+       "delta_blocks": 5,
+       "tx_hash": "0x064b70a8021b191fb76677e7e50dca2903493499637f5f13e0725d7578c29cef"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
+   }
+  },
   "0xc0af9fcd422edbc2f6d97a9a0d480e1cb42274cf": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1087643,7 +1089491,7 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 6585,
+     "round_trips": 6742,
      "median_hold_minutes": 0.55
     }
    },
@@ -1087732,9 +1089580,10 @@
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
-     "sell_count": 55,
+     "sell_count": 79,
      "sample_sells": [
       {
        "block": 127215693,
@@ -1087769,22 +1089618,23 @@
        "tx_hash": "0xfbb2729ffe47eb1b44383c044a578a613a9107bbdd7bbbfbaac91845627a12ee"
       },
       {
-       "block": 126982194,
-       "tx_hash": "0x450b00a1b3d6b30ce87375d0d03da4bfe6cc7c5661e4392fa2fb2c1ece537fd8"
+       "block": 128803338,
+       "tx_hash": "0x173cb8eec7763363ebb8ebb4eaa72cc3d11a3c464ceea517c398c5bc42bd1b66"
       },
       {
-       "block": 126982220,
-       "tx_hash": "0x835902093976557710ca0039fc58d9d0558c348a4ac53470c679b0c01dba1ff5"
+       "block": 128803354,
+       "tx_hash": "0x221d7132e6d1230e468c1314b3709b2850df57281132d6b045a90257c5665a0c"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 55,
+     "swaps": 79,
      "tokens": [
       "0x04e450523440193b7ced221d0bb98ee18c0c7953",
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3910225e64109186e85803e80a2d514afe20629c",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
@@ -1093029,7 +1094879,6 @@
   "0xc72880c905209df409074972614ce7176c63e22f": {
    "primary_type": "INSIDER",
    "labels": [
-    "AIRDROP_FARMER",
     "INSIDER"
    ],
    "evidence": {
@@ -1093037,25 +1094886,21 @@
      "tokens": [
       "0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9"
      ],
-     "sell_count": 1,
+     "sell_count": 2,
      "sample_sells": [
       {
        "block": 126933053,
        "tx_hash": "0xbd7a16cb2b25c82b422f8ba64c34dd36c51cada58fc37a7fd1b2f7c4695767c8"
+      },
+      {
+       "block": 128752287,
+       "tx_hash": "0x7bf0435e1c55e2f60bb9c24c39ce19e1a2291fd6406212b63e47c6de3f82fbd1"
       }
      ]
-    },
-    "AIRDROP_FARMER": {
-     "swaps": 1,
-     "tokens": [
-      "0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9"
-     ],
-     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
    },
    "confidence": {
-    "INSIDER": 0.6,
-    "AIRDROP_FARMER": 0.95
+    "INSIDER": 0.6
    }
   },
   "0xc7312260081368705ad1930f726b02e5dce177e6": {
@@ -1093294,10 +1095139,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 4,
+     "sell_count": 24,
      "sample_sells": [
+      {
+       "block": 128420645,
+       "tx_hash": "0x2df61f8e8fea2f2872d854e73c21b8279c56f4cf86286d0208af93e3ea20907f"
+      },
+      {
+       "block": 128442928,
+       "tx_hash": "0x5248636f20bd01e25f225dad02fa23a962a2e89caf59a8598ed08c185b9a5f41"
+      },
       {
        "block": 127139859,
        "tx_hash": "0x4ea0c114230385dae3e64218e40de85cfc4200a7a3a5675a3808883349ffc375"
@@ -1093305,13 +1095161,32 @@
       {
        "block": 127139873,
        "tx_hash": "0x8396ea61b253e13d438895011ca73fd0eedca43c3d2656ec4bffd960a4b5a51f"
+      },
+      {
+       "block": 128812549,
+       "tx_hash": "0xc273cf0c80225e0e4739a4c7ca858d3d2d91abf97803154711e2db7e9d7f017c"
+      },
+      {
+       "block": 128812572,
+       "tx_hash": "0x970b91c6c8bd58cc8dce2f73262314781194dab0922a3a35ebb6390c299ee35e"
+      },
+      {
+       "block": 129360633,
+       "tx_hash": "0x4e86cb1f05cc0ac49e8a9ffbd593b5331b34c10f4d146829a9b5415d417ca224"
+      },
+      {
+       "block": 129360642,
+       "tx_hash": "0xb0b7382a83c642695e4678e1862a21364e8c1960a47a603879ee2af9df5523aa"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 4,
+     "swaps": 24,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1093490,8 +1095365,8 @@
    "evidence": {
     "DEV_SERIAL_RUGGER": {
      "first_buyer_tokens_le_50_blocks": 1,
-     "early_entries": 11,
-     "fast_flips": 7,
+     "early_entries": 12,
+     "fast_flips": 8,
      "sample": [
       {
        "token": "0x41560d89c7dbf3acdcae24230b5248b0bc7b9789",
@@ -1096097,7 +1097972,7 @@
     "DEV_SERIAL_RUGGER": {
      "first_buyer_tokens_le_50_blocks": 0,
      "early_entries": 35,
-     "fast_flips": 46,
+     "fast_flips": 47,
      "sample": [
       {
        "token": "0x05ab5974839cbef493a0958751185f1a45fb2a3b"
@@ -1097617,7 +1099492,7 @@
      "tokens": [
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
-     "sell_count": 19,
+     "sell_count": 26,
      "sample_sells": [
       {
        "block": 127808111,
@@ -1097630,7 +1099505,7 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 19,
+     "swaps": 26,
      "tokens": [
       "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae"
      ],
@@ -1103566,6 +1105441,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xcd55257c7f6e2bc671b374d3056d51e1958f36d6": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x7a128566860403b24e1cddab39b1aca1999cd454"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129423923,
+       "tx_hash": "0x10d8c0929a33425055dd9d37a64d1034fd561876264d33ef1d4883dc4c127153"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x7a128566860403b24e1cddab39b1aca1999cd454"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xcd6540244d38ccf67037046abd13189ed4fb06c5": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1105709,7 +1107616,6 @@
   "0xcebeec4bd611be4966f641a61c4f018f34075722": {
    "primary_type": "INSIDER",
    "labels": [
-    "AIRDROP_FARMER",
     "INSIDER"
    ],
    "evidence": {
@@ -1105724,18 +1107630,10 @@
        "tx_hash": "0x0eafe9e811961d9ac2adf0c6212346453d08fa22f5d984baa524e88e38a8267b"
       }
      ]
-    },
-    "AIRDROP_FARMER": {
-     "swaps": 1,
-     "tokens": [
-      "0x91f1072a6c114753bab48432f064074e6f460000"
-     ],
-     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
    },
    "confidence": {
-    "INSIDER": 0.6,
-    "AIRDROP_FARMER": 0.95
+    "INSIDER": 0.6
    }
   },
   "0xcebfbc7a7a3b6b61ae09d2a550541038b56f8bbb": {
@@ -1108253,8 +1110151,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 102,
-     "median_hold_minutes": 8.58
+     "round_trips": 110,
+     "median_hold_minutes": 8.97
     }
    },
    "confidence": {
@@ -1108620,7 +1110518,7 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 38,
+     "round_trips": 39,
      "median_hold_minutes": 3.17
     }
    },
@@ -1110636,9 +1112534,11 @@
      "tokens": [
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
-     "sell_count": 15,
+     "sell_count": 50,
      "sample_sells": [
       {
        "block": 128412027,
@@ -1110657,6 +1112557,22 @@
        "tx_hash": "0x3f6efc861aaadc8258e2271768ff011400d11a75e260b1ec2c31bd255812440c"
       },
       {
+       "block": 128804675,
+       "tx_hash": "0x1b3f086808af9fd639fa653eff1d863a73fdd575edf5bbafc6008486f5541e55"
+      },
+      {
+       "block": 128804682,
+       "tx_hash": "0xe9d8c1dd79609fb7a1170d98a845c3f5b9c09f07c0d4c1e8bd3f1e1bd7ab525e"
+      },
+      {
+       "block": 129358705,
+       "tx_hash": "0x77e9008859aa0dc097b4a06b1d492dfc54e538f51b6a59680697572209e1f24f"
+      },
+      {
+       "block": 129358715,
+       "tx_hash": "0xeb04b373731b785c6fde5a56a8763c36313de57f8d536c528c3504d203c7ea8d"
+      },
+      {
        "block": 126982642,
        "tx_hash": "0x9ed589b5761761aded5810d4580a46a2c471d78cc64a20adb9c9fd20d7a44247"
       },
@@ -1110667,10 +1112583,12 @@
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 15,
+     "swaps": 50,
      "tokens": [
       "0x0731353680ecc788275931f154f1bf6d52639dab",
       "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8",
       "0x80c1304f86a162dbd29473ee47d00e91edf9f3c4"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
@@ -1123670,8 +1125588,8 @@
    ],
    "evidence": {
     "DEV_SERIAL_RUGGER": {
-     "first_buyer_tokens_le_50_blocks": 21,
-     "early_entries": 58,
+     "first_buyer_tokens_le_50_blocks": 22,
+     "early_entries": 59,
      "fast_flips": 0,
      "sample": [
       {
@@ -1123707,7 +1125625,7 @@
      ]
     },
     "SNIPER": {
-     "note": "{\"snipe_count\": 51, \"snipes\": [{\"token\": \"0xddccd4690cc99cf19d2e0bdbcb390d17e913958a\", \"buy_block\": 100213208, \"pool_first_block\": 100213204, \"delta_blocks\": 4, \"tx_hash\": \"0xe7dd0a0d2c120234d59eb51e2"
+     "note": "{\"snipe_count\": 52, \"snipes\": [{\"token\": \"0xddccd4690cc99cf19d2e0bdbcb390d17e913958a\", \"buy_block\": 100213208, \"pool_first_block\": 100213204, \"delta_blocks\": 4, \"tx_hash\": \"0xe7dd0a0d2c120234d59eb51e2"
     }
    },
    "confidence": {
@@ -1124859,20 +1126777,50 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 1,
+     "sell_count": 9,
      "sample_sells": [
+      {
+       "block": 128449586,
+       "tx_hash": "0x83e899da8a23be86eac9474d86a9d42cbc9bed6de154df053b42e85b01b65ade"
+      },
+      {
+       "block": 128449607,
+       "tx_hash": "0x4c330a1ef7493331199a36d39d1a57a970ff9517247ceff6c24e3d548a5c2f93"
+      },
       {
        "block": 127166852,
        "tx_hash": "0xc9bbb4200a7ed821178f0f3e93d6c0c7ecbc3793af5124049e195664c239158b"
+      },
+      {
+       "block": 128812703,
+       "tx_hash": "0x1b4bfbd450f98cb333e367d2636cf67df53a3795825de743762b39126710b5b7"
+      },
+      {
+       "block": 128812717,
+       "tx_hash": "0xd859f82ca56868b2fea20a004e17f9b57fb76da78092f75f4a7b9dc4160b35df"
+      },
+      {
+       "block": 129360715,
+       "tx_hash": "0x3bd8aa1b6b5f1851b620b4ddc4c929d15c263bf7ea8d28b64f3447dc73ea42b2"
+      },
+      {
+       "block": 129360731,
+       "tx_hash": "0xdd645f705e3619b0003d8b214e327810245f88d7ee66593399436384332b601a"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 1,
+     "swaps": 9,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1126751,6 +1128699,38 @@
      "swaps": 1,
      "tokens": [
       "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0xdbaf1731a4aef9dca38ca8276367732dbf7ea219": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128957753,
+       "tx_hash": "0xb67327615381f93e9000144194416799192e67b5e9d2d37cd7cf5a02562510b3"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1140291,6 +1142271,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xe41d5c6369d1b964ab75f41e8a13e3544fb9c4a7": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129102145,
+       "tx_hash": "0x3e276c840c8da29c0fa0d472456eddbd1b5df38f30aaecb6bebc8dd829f14237"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x020bfc650a365f8bb26819deaabf3e21291018b4"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xe41e9a512876765336f5d12cfb7d7b12143a7093": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1144449,6 +1146461,29 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xe6d003735988caea4fb14eca39ce9db8f6f9092f": {
+   "primary_type": "DEV",
+   "labels": [
+    "DEV"
+   ],
+   "evidence": {
+    "DEV": {
+     "first_buyer_tokens_le_300_blocks": 1,
+     "fast_flips": 2,
+     "sample": [
+      {
+       "token": "0x0b1a71e67e4f795163752beaee2d63e542ea01fd",
+       "buy_block": 128839853,
+       "pool_first_block": 128839612,
+       "delta_blocks": 241
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "DEV": 0.7
+   }
+  },
   "0xe6d9527beef18d293e2d2b4659b57a36f81a42e2": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1145532,10 +1147567,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 6,
+     "sell_count": 48,
      "sample_sells": [
+      {
+       "block": 128412197,
+       "tx_hash": "0x800379aba0e3750d508c54aebe0034201deb451440e9c69f6352e2cfecea2cfa"
+      },
+      {
+       "block": 128412208,
+       "tx_hash": "0xd5e8bd6fd481297bddb2ee110c3237b2bb6370a250e75bdf54af1fe5e9dcd777"
+      },
       {
        "block": 127137254,
        "tx_hash": "0x1f367b6df8075a7c7676e94ee624e580639ae189a2df4f3d4127d5df96cb5b86"
@@ -1145543,13 +1147589,32 @@
       {
        "block": 127137263,
        "tx_hash": "0x76a910e15c8301d6bd869c629e578774d9eb0c1fe2fb9aa9fb47d55bd21d3ef9"
+      },
+      {
+       "block": 128805056,
+       "tx_hash": "0x0ae31a17c7e9b79beadc2ab0091294ced43640f48a5058b9cb1683410fc50372"
+      },
+      {
+       "block": 128805414,
+       "tx_hash": "0x90f827f0034916da59228c51b3828b1720ad90a474cbba2c5c975e89878b4150"
+      },
+      {
+       "block": 129359207,
+       "tx_hash": "0xf4ceec1c77b1a52706cd1917e8fa71230271906f74ff04a2e05e4391ced29ee4"
+      },
+      {
+       "block": 129359225,
+       "tx_hash": "0xf89e563aa6a8dad4c656345dea7830d9c65348a750aa54992ba7035f30f8ed82"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 6,
+     "swaps": 48,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1147988,6 +1150053,29 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0xe9039f9db8ced11f0035e038706760ca3aff3b54": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xc13c87de2bbf3f4ef4c44e57446f76046bf536a5"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128670174,
+       "tx_hash": "0x54da0562ae1ad408edef01cf09604a3166dd380fa3047fe6d2b7593c28fba9db"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6
    }
   },
   "0xe90713a9b876f9fc6b4521974796e737ec6f3755": {
@@ -1156207,6 +1158295,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xedab56e7e057030550ca8c7b3a64c23f182d8c5e": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
+     ],
+     "sell_count": 2,
+     "sample_sells": [
+      {
+       "block": 128770166,
+       "tx_hash": "0x9381e717e295224b3ee75baf22c5d41c148d99dba1b3736993fe24ac2a8612c5"
+      },
+      {
+       "block": 129682104,
+       "tx_hash": "0x5d032d236ffc2b48a87c2ae89cd62bcd2494cdf73f430fad5ae8e2f617c5b877"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 2,
+     "tokens": [
+      "0xc9e9cb5b982fa6f268766f12af55343675c9dc70"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xedb0f85f9a8b099bdc12a591eca7f2e4d64e850d": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1156774,10 +1158898,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 4,
+     "sell_count": 28,
      "sample_sells": [
+      {
+       "block": 128412844,
+       "tx_hash": "0x975e3735bce5872f477bf9555c1edb90523003f843ff375cccfcae574500c79d"
+      },
+      {
+       "block": 128412853,
+       "tx_hash": "0x6c9b11ee5cf7f8e8b01aa10228f633b32ec5a115bf9bd9dbf8e0717fe2692817"
+      },
       {
        "block": 127138803,
        "tx_hash": "0xcb53bd083e44bbf6ea814a0fd07cf4863cf015d5725399095e68662a76ecf21f"
@@ -1156785,13 +1158920,32 @@
       {
        "block": 127138816,
        "tx_hash": "0x23d7d3c697ff60954d1be913d50e4f94e8ec1127c9a94a9804ed6c301bdef0dd"
+      },
+      {
+       "block": 128812062,
+       "tx_hash": "0xe948a98795d411afacf29819a96fef7a4a1ff8d4e06e12c6cc8f270cbaf9a4dd"
+      },
+      {
+       "block": 128812078,
+       "tx_hash": "0x1db83e3633aa89e3b01adf66708203865b453cbbc159f9975fb91e4cceff515c"
+      },
+      {
+       "block": 129360356,
+       "tx_hash": "0xa5651a5034669f3c3929fc00464c18e65e7b420e66c67498172d1a4c036d6764"
+      },
+      {
+       "block": 129360368,
+       "tx_hash": "0x80facecf3a4d60c8a28df28311d8f7b63ad98033572bd3fb0dac03ae661abb4f"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 4,
+     "swaps": 28,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1158050,6 +1160204,21 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xeeb2b93662d1197371679c9ecb069b6b2da39f40": {
+   "primary_type": "MEV_BOT",
+   "labels": [
+    "MEV_BOT"
+   ],
+   "evidence": {
+    "MEV_BOT": {
+     "round_trips": 867,
+     "median_hold_minutes": 0.0
+    }
+   },
+   "confidence": {
+    "MEV_BOT": 0.85
+   }
+  },
   "0xeeb3692036e3c59319b31a8d2669b30403f5b538": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1158077,6 +1160246,38 @@
      "swaps": 2,
      "tokens": [
       "0xa8fbb4ccfc12ac54c31d6be405ebd33416e1c270"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0xeeb6671c15d503584cc868c0456b4eb8e730646e": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x6330d8c3178a418788df01a47479c0ce7ccf450b"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 128377383,
+       "tx_hash": "0x4f5a3fa13db3ed6a1c3e59c85e1eb93bb6c4cf0e0ae746ab7b3f615dd50eb6d3"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0x6330d8c3178a418788df01a47479c0ce7ccf450b"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }
@@ -1159203,6 +1161404,42 @@
    "confidence": {
     "BUNDLER_SUSPECT": 0.9,
     "SNIPER": 0.85
+   }
+  },
+  "0xef7ecd43f242fe9e28f173d4ca1950e4502099f9": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
+     ],
+     "sell_count": 3,
+     "sample_sells": [
+      {
+       "block": 128342244,
+       "tx_hash": "0xf9dc29ad71bcf9dda0313984bc33e912f7cb45be09495b0ef046a509edcd251c"
+      },
+      {
+       "block": 128372236,
+       "tx_hash": "0x9b2aa35aced9add70a396e3ab982d56de52171017af39700f1a54fdc233824bf"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 3,
+     "tokens": [
+      "0x82b9519671c05e39f12b67197a6a4f14ead3116d"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
    }
   },
   "0xef84ba0eaae15552fdb7e3c375a7d402d2da0f1f": {
@@ -1160706,6 +1162943,38 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xf08811fc570868b1c0f2bca16920a0e04d2d2871": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "sell_count": 1,
+     "sample_sells": [
+      {
+       "block": 129113281,
+       "tx_hash": "0xbdfb1c5631c5a25bb9c4607b66ecb38496f08d12a929c38563378eab150e7ec7"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 1,
+     "tokens": [
+      "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xf08d840c502c0d314f8dd26d761c133dbc5edeb0": {
    "primary_type": "DEV_SERIAL_RUGGER",
    "labels": [
@@ -1160976,8 +1163245,8 @@
    "evidence": {
     "DEV_SERIAL_RUGGER": {
      "first_buyer_tokens_le_50_blocks": 0,
-     "early_entries": 5,
-     "fast_flips": 10,
+     "early_entries": 6,
+     "fast_flips": 11,
      "sample": [
       {
        "token": "0x04e450523440193b7ced221d0bb98ee18c0c7953"
@@ -1162439,7 +1164708,7 @@
    "evidence": {
     "DEV": {
      "first_buyer_tokens_le_300_blocks": 1,
-     "fast_flips": 4,
+     "fast_flips": 5,
      "sample": [
       {
        "token": "0x54be001f7d8d5d350d4c5b9dcb85bae5d83079bf",
@@ -1163991,6 +1166260,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xf2bb1e5870efba8704f2a8bd89c04c4ccae7e19f": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
+     ],
+     "sell_count": 4,
+     "sample_sells": [
+      {
+       "block": 129710322,
+       "tx_hash": "0x6452ead17026d123155daebb7e292762f9197ded2d09d8b0310a2b9805ad420f"
+      },
+      {
+       "block": 129726273,
+       "tx_hash": "0x381978654874dcfb4e597d28ff63a3f50176b5021321a9c855d2b1a56bd51373"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 4,
+     "tokens": [
+      "0xff080c8ce2e5feadaca0da81314ae59d232d4afd"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xf2bd11734e5c7ff3c5df3e36b82cc099f648509c": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1164826,8 +1167131,8 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 102,
-     "median_hold_minutes": 8.85
+     "round_trips": 107,
+     "median_hold_minutes": 9.15
     }
    },
    "confidence": {
@@ -1165767,6 +1168072,29 @@
    "confidence": {
     "INSIDER": 0.6,
     "AIRDROP_FARMER": 0.95
+   }
+  },
+  "0xf3cbd8334a42e4c202ec7790a7d8f29b2187ab35": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2",
+       "buy_block": 129416667,
+       "pool_first_block": 129416667,
+       "delta_blocks": 0,
+       "tx_hash": "0xb1d87d23be9bf453a869c8c5afbc4c484f30195f0c969988175c0fc807468822"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
    }
   },
   "0xf3d473c13f02b7d074c97c4f4efd6b722c4e436d": {
@@ -1167676,7 +1170004,7 @@
    ],
    "evidence": {
     "MEV_BOT": {
-     "round_trips": 832,
+     "round_trips": 4391,
      "median_hold_minutes": 0.0
     }
    },
@@ -1174070,6 +1176398,29 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xf8864101c0851f346fb916dafcf650cc580acce6": {
+   "primary_type": "SNIPER",
+   "labels": [
+    "SNIPER"
+   ],
+   "evidence": {
+    "SNIPER": {
+     "snipe_count": 1,
+     "snipes": [
+      {
+       "token": "0x7a128566860403b24e1cddab39b1aca1999cd454",
+       "buy_block": 129424402,
+       "pool_first_block": 129424401,
+       "delta_blocks": 1,
+       "tx_hash": "0xa9b09de122c223e53a652d08dc0a92424430d9a9a976c37627cc516f653c8999"
+      }
+     ]
+    }
+   },
+   "confidence": {
+    "SNIPER": 0.85
+   }
+  },
   "0xf8893fe039a9e80c1d3e559f81ba10699b0f60eb": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1179139,6 +1181490,42 @@
     "AIRDROP_FARMER": 0.95
    }
   },
+  "0xfb3fb513043b865d0648ee7e069d8241e49786a2": {
+   "primary_type": "INSIDER",
+   "labels": [
+    "AIRDROP_FARMER",
+    "INSIDER"
+   ],
+   "evidence": {
+    "INSIDER": {
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "sell_count": 4,
+     "sample_sells": [
+      {
+       "block": 129416832,
+       "tx_hash": "0x4caa3d0f4d93e375686fe61a112863bd8693f318a1c444aac5c2fb08bc7b2207"
+      },
+      {
+       "block": 129416840,
+       "tx_hash": "0xf1800776e234ce3a39ac2b2782fc250803d0885dcd92914eac5236de031f62dd"
+      }
+     ]
+    },
+    "AIRDROP_FARMER": {
+     "swaps": 4,
+     "tokens": [
+      "0x4b83d9005fddd39d46fa28a5bf6e9cdd4d6ddfb2"
+     ],
+     "note": "100% incoming / zero BUY swaps (anti_gaming port)"
+    }
+   },
+   "confidence": {
+    "INSIDER": 0.6,
+    "AIRDROP_FARMER": 0.95
+   }
+  },
   "0xfb433cf2f172743dabeddeced90efbd0334306bc": {
    "primary_type": "INSIDER",
    "labels": [
@@ -1180862,10 +1183249,21 @@
    "evidence": {
     "INSIDER": {
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
-     "sell_count": 2,
+     "sell_count": 8,
      "sample_sells": [
+      {
+       "block": 128449716,
+       "tx_hash": "0xde07c926ae35af3a6a49ffe62092f65c79d58554207cf64c061fca4fb06ed4c2"
+      },
+      {
+       "block": 128449753,
+       "tx_hash": "0x0998ad9c93f270b75975f8e72ea34741aa877240ec4122937c082ca05b0a86bf"
+      },
       {
        "block": 127166854,
        "tx_hash": "0x9979b937d158f38dc6cb0289d90dee3f1092e30cd07f7e8b1092c0c23e17495b"
@@ -1180873,13 +1183271,28 @@
       {
        "block": 127167124,
        "tx_hash": "0x01ae116afb4cb85bab84e4c7feae99835bedbc72cc3c0666152c3161e4e69c9d"
+      },
+      {
+       "block": 128812743,
+       "tx_hash": "0xd01cfeee3f2fafa5f3184d5aeb179e9816b7af3589861c3028c20de1338fc5bc"
+      },
+      {
+       "block": 128812813,
+       "tx_hash": "0x9650447a92375b0f155ef2371c06ff3f40283feb6fa95a8a62e14dd29025ebd4"
+      },
+      {
+       "block": 129360747,
+       "tx_hash": "0x474c8cf97b17bd64d0362316b8aa607b72bf05bc4acaef728318cdac3c65107c"
       }
      ]
     },
     "AIRDROP_FARMER": {
-     "swaps": 2,
+     "swaps": 8,
      "tokens": [
-      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6"
+      "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "0x3c70fbc3238a3c47930d96e986c850d6785a5fe6",
+      "0x7508fdc680e67911f3d0ad62eef25915545f67dd",
+      "0x7fa9a8fa625600944feccced9b45b729fa9855e8"
      ],
      "note": "100% incoming / zero BUY swaps (anti_gaming port)"
     }

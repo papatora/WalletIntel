@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T16:07:34.671442+00:00",
+ "updated_at": "2026-12-07T08:03:14.587035+00:00",
  "labels": [
   {
    "address": "0x023ab8e20a4682d315daef4c91db96bd77934d66",
@@ -199709,7 +199709,7 @@
    "address": "0x2006d123e3578e4b40c072c1fc18ae099db1d818",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 6394897, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 6394897, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xaed4f09dbb6365d23dccff71f5e76ceed1ce4d08",
@@ -201749,7 +201749,7 @@
    "address": "0x5b44a2c7777e78e1e36ae4c843e22d626b516195",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 61191770, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 61191770, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x8ee6b3339f9af0c7426c3e037e1f557b3647d801",
@@ -202097,25 +202097,25 @@
    "address": "0xe72688f7d25d7318b9a81f21edda640ca948c83b",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 39290060, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 39290060, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x60aff49e2f29eacd3ab82ebfa6a8e7527ae34f99",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 12617093, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 12617093, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xcc8a3c7fa6342ada0baa3aed73b0597017fc76d7",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 12617091, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 12617091, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xf5419f930ceb03678a6c7d069e2ed22078abba35",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 12617093, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 12617093, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xc65588c3c99d823c5d1486e24778ef002b3cb363",
@@ -202127,13 +202127,13 @@
    "address": "0xb80ba9d3145aa687acb6499ea6aa488081264057",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 53747712, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 53747712, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x2d3cad9bbcd7e933228910c6b54f4e62a3dc5030",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 68858811, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 68858811, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x3f227afdc6b99cac92e411c455afe812872fe6d7",
@@ -202145,7 +202145,7 @@
    "address": "0x131df370db175592863903eaf18bcc063c6e356a",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 37633645, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 37633645, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xd8b6cfcdf47dc39836b0304db71f78a6f7e08afe",
@@ -202157,19 +202157,19 @@
    "address": "0x29cbb8ac4f103e1cfe300ab2412ee6ce266c40da",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 58645665, \"cutoff_block\": 86784301, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 58645665, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xdaf4078e0ae270356a40cffc07ab2d2d63a91fa1",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 29607817, \"cutoff_block\": 75128622, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 105499629, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x5772449a24dec4d901ddad0cf416eadf3d3f6266",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 70590831, \"cutoff_block\": 86784301, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 70590831, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x6382890e0a13a86ae81d0da1764baf83dda4de6e",
@@ -202415,13 +202415,13 @@
    "address": "0x2a9191625b80600c6d0fb49b2128f03d3ef86c71",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 27673760, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 27673760, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x66abd8a8d9e06df91bf1967eabe33993611b13e9",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 73894627, \"cutoff_block\": 86784301, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 73894627, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x6182f11063028fe5d4e38ea6e281ffb7e5e2d13b",
@@ -203501,13 +203501,13 @@
    "address": "0xfd95d9eb2455066d786574446f735372fe5640f6",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 39986253, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 39986253, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xae78bf1cf42071fa2e3437641b50a7ecd6390fd7",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 45688231, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 45688231, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x1baa97ee1b296b2140f4c5f4b99ff1983e79191e",
@@ -203519,43 +203519,43 @@
    "address": "0xfa0e552ad598fbe3e233610a8fae9ce7468c56e8",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 69166369, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 69166369, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x3442e988e0a8960f8d071b54dfbed144ed29f434",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 76695967, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 76695967, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x7d30992579795035fc1dc7cea71b9207ff7c279c",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 52425278, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 52425278, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xa809ee96d920abbbb86cc059406a732036d7ea39",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 76245762, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 76245762, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xc87c6038a27b669d51dbf2fa1dae9cc29b96bff6",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 55453101, \"cutoff_block\": 86784301, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 55453101, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xe009dc13ef92cec55b8b9046b446615113c8ea24",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 65482055, \"cutoff_block\": 86784301, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 65482055, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x43a1b1da54eb5aa5586cf4fce8fcdfba3755ea72",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 75200940, \"cutoff_block\": 86784301, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 75200940, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x2bce144cfc3b261c97d42ee4c4d8af36b4d34b66",
@@ -204815,13 +204815,13 @@
    "address": "0xdb5af497a73620d881561edb508012a5f84e9ba2",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 96238637, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 96238637, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xd7cdc01eb85d9d7f0b39264929e99c13b7fcd915",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 87833744, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 87833744, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x4a5749a2073e8430428ebefd47223157d71d70b1",
@@ -204833,61 +204833,61 @@
    "address": "0xda38cb0d72a1000396e631cda7cbe2506bda07ce",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 87859301, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 87859301, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x08f45da54646e0fbf6b0601c78f852a3c4edc834",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 94339541, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 94339541, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x7fd5e15ebc2b5b12399d6a42ed52a4de79ff8a9f",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 76599904, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 76599904, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x7a1f6d24af59d439f4e1c32275b29159e03ec50b",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 60018333, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 60018333, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0xdd9c8ed4c1fd92f60d0d2c19e2ae7216f8f029d5",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 92717627, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 92717627, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x3310fd13c6c55f054cc128439e1e51cd0cb16fed",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 100136442, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 100136442, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x1ba43cf532144de841caa940f21650804f930987",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 52187701, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 52187701, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x606c941778fc456ad6bc57f0e60d959728adf573",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 94374125, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 94374125, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x18d52fb328e762c44195cb0f64eb4826d9dffad1",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 89481491, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 89481491, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x58b523e79d4e5bb9369fc7243212682eff5b1f6c",
    "label": "NOISE",
    "confidence": 0.9,
-   "evidence": "{\"last_onchain_block\": 94670564, \"cutoff_block\": 101150750, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+   "evidence": "{\"last_onchain_block\": 94670564, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   },
   {
    "address": "0x00785528dbb14284bbd4ad2da3964565b4701f20",
@@ -204954,6 +204954,246 @@
    "label": "POOL_CONTRACT",
    "confidence": 0.98,
    "evidence": "{\"code_len_bytes\": 14160}"
+  },
+  {
+   "address": "0x03bb26da71b22d64a379803898f9cd7a670668c2",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 171}"
+  },
+  {
+   "address": "0x126d9ea6d10076dcf726fe1787935e910ecb88eb",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 332}"
+  },
+  {
+   "address": "0x24d322ee186656b572c75bfa67d81950a10d005c",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x264e03d847a42497137d90f281ca92c73d84fe47",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 11051}"
+  },
+  {
+   "address": "0x3181a174d91db2ffe0fbff1ae08eaf83a0d85000",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x3c3d3b8cef4ceafae3c724a520fb9139988e6194",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x58b046d7ea5320cce7243bb0782906b3f110b29e",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x5f869e3c3c99af10e1c27b8053760a50e4d68897",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x6bf5634aa24f1f76a530fd36b61352a11a65c355",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 45}"
+  },
+  {
+   "address": "0x799bc80f26bb5ed715cae2e664c0477d850db2fd",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 10155}"
+  },
+  {
+   "address": "0x7c93c7280f4e0a937554c04eab14ab33c5c8d468",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x7cc10ddccfff5e63e72cc8e7cfc17be0873ff1cd",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 15999}"
+  },
+  {
+   "address": "0x81745c76e563bc88bd55ab64b06a6e863d0e3c39",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 20024}"
+  },
+  {
+   "address": "0x86865e04dcad642936599a2251ef1b8ed005d72f",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x8703e3aaf6fd7ad5dedb49b6ba3b9ec5a9d4a0de",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 8799}"
+  },
+  {
+   "address": "0x91da79340303136455c6ebf42daee9a0e7ab2572",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 45}"
+  },
+  {
+   "address": "0x9a239b47b64cbd52ed66049982b371aea49c5775",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0x9b143bdc49caf7936baef3bb582eb15e26f4c678",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xaef7ce5db04c673be9672e8a38abb62b4ba5c80f",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xaf0e033b12cbae968cf0941151951e581e2aa591",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xc62de3a2df16b50ae339dd0033fa16d929e26653",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 17897}"
+  },
+  {
+   "address": "0xe4677cff7a1765a1122415309ac15a21fbd0e84b",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 61}"
+  },
+  {
+   "address": "0xe5a71e0144a942dd3ff366130f9050076db2a99e",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xeeb2b93662d1197371679c9ecb069b6b2da39f40",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xefeb404f0baf9d5add610e1b0fc6e119eeae5aaf",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xf2bb1e5870efba8704f2a8bd89c04c4ccae7e19f",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 6907}"
+  },
+  {
+   "address": "0xf49e84c87fa6dc5f2e1d8f1e1900abfb50655f42",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 22142}"
+  },
+  {
+   "address": "0xf53269b7e3d292d8cddae97e3ada8de3eeb3c93b",
+   "label": "POOL_CONTRACT",
+   "confidence": 0.98,
+   "evidence": "{\"code_len_bytes\": 45}"
+  },
+  {
+   "address": "0xcc03884d9d597487545af62a5a21a34042e94ef4",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 105789265, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0x533d3fab0735ee03663faaafe48e648ccbe6899f",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 105135994, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0x628d70a847c4a44c1fc3371f1fdc743f72eaf246",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 104270152, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0x93d0443c4090431e0c013cc3ef9a686519913417",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 28380368, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0x9cedeef9f6095672c2c3bb06e464008160f0da33",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 57836343, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0xede73cd189e3d9d6518703507ff9652398a564c7",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 91862014, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0xb0af402aa70d75cb506a5ad9e74ff8876ca76524",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 105435756, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0x8469b7b08d30c63fea3a248a198de9d634b63d70",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 89738355, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0xe0400a8d6f7edf67b8b381ff74c274e4a9341566",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 96691897, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0xd7771ffc02f9233e9103cdd699b978172ed041ec",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 101207287, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0xd52d391ebdfe9708346fa5017076d5d190493f78",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 104301295, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
+  },
+  {
+   "address": "0xde52c75041371b5e08d8a50b82c63734850628c1",
+   "label": "NOISE",
+   "confidence": 0.9,
+   "evidence": "{\"last_onchain_block\": 90462479, \"cutoff_block\": 106178455, \"reason\": \"1 swap di DB, tidak ada tx on-chain terbaru\"}"
   }
  ]
 }

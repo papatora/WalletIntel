@@ -2394,3 +2394,44 @@ lain — JANGAN disentuh).
   99,85%**.
 - Playbook recount: **SMART 411 (bersih 280) · confluence 142 · tier
   ≥100K: 4** — naik dari 359/231 (pump Des 3-4 baru masuk).
+
+### D. Langkah berikutnya (untuk sesi berikutnya)
+1. Investigasi AKAR scores=1 (struktural — S-68 opsi fix, butuh sesi khusus).
+2. Delta rutin — max_ts 7 Des 04:58; VPS sehat (supervisor aktif, uptime 5+ minggu).
+3. classify_contracts_noise --mode all akhirnya TUNTAS dalam reapply (944s) —
+   bukan dibunuh; tapi tetap rencanakan mode inkremental agar tidak scan 11K
+   address tiap delta.
+4. ZAI recharge masih menunggu user.
+
+## SNAPSHOT S-69 — 2026-12-07: DELTA 3 HARI (dump TERBESAR 15,41 jt) + rantai mulus semua exit=0
+
+### A. Delta 7 Des — sehat, terbesar sejauh ini
+- Preflight VPS: **max_ts 7 Des 04:58 · 4.093.694 swap · supervisor aktif ·
+  uptime 5 minggu · disk 55%** — data mengalir tanpa henti sejak S-68.
+- Dump **15.407.630 baris (TERBESAR)**, 648s, spawn verified 120s (watcher
+  S-61). 90 part, download + MD5 satu koneksi — tanpa retry.
+- **HASIL: wallets 406.089 raw · swaps 4.093.694 · tokens 3.328 · pools
+  3.356 · max_ts 7 Des 04:58 (identik VPS) · scores 1 (standing).**
+- Kerucutkan: **5.339 → 3.750 MB (−1.589 MB)** — prune 228.357 wallet
+  (56,2%) + 57.225 swap row + 1,64 jt poin pool mati + downsample 764K poin
+  di 408 pool. Laporan results/kerucutkan_report.json.
+
+### B. Reapply — pertama kalinya classify_contracts_noise TUNTAS (bukan dibunuh)
+- Label lokal pulih: social 1.473 · lokal 34.159; detektor: INSIDER 18.467 ·
+  AIRDROP 16.308 · SNIPER 1.913 · MEV 1.349 · BUNDLER 1.275 · DEV 195 ·
+  DEV_SERIAL 138; label baru **25.154**; NOISE baru 185.
+- **NOISE 185 tuntas 400/400** — sebelumnya selalu di-kill (S-60/S-65);
+  reapply total 944s memuatnya. SMART_TRACKER: 2 muncul (label track-ca).
+- Dedupe GENERALIST: hapus 32.888 duplikat · DORMANT 23.974.
+- Final: **wallet_labels.json 55.486 wallet · 74.274 row**.
+
+### C. Explorer + playbook (7 Des)
+- Explorer rebuilt: dataset **55.486 wallet · 3.328 token · 2,80 jt swap ·
+  priced 99,85% · 8,46 jt price_points · calibrated 0 (per-point filter
+  bertahan)**.
+- Playbook recount: **SMART 372 (bersih 257) · confluence 144 · tier
+  ≥100K: 4** — SMART turun dari 411/280 (prune kerucutkan + geser data),
+  confluence naik dari 142; tier ≥100K stabil. Pump ≥20x: 530 token ·
+  early ≥2 pump 8.189.
+- Commit: `4a09335` (chore night otomatis) + `d9d0ee7` (S-69 results) — push
+  origin main OK. PRE_COMPACT sinkron ke Obsidian (Sniper Token/TopWallet).

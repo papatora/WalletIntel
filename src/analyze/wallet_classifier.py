@@ -44,17 +44,21 @@ those wallets BUNDLER_SUSPECT. Per the guide this is NOT always the dev
 """
 from __future__ import annotations
 
+import asyncio
+import gc
 import json
 import logging
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, insert, select
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.settings import settings
 from src.db.models import Pool, PricePoint, SwapEvent, Token, WalletLabel, WalletScore
+from src.utils.db_write_lock import db_write_lock
 
 log = logging.getLogger(__name__)
 
@@ -493,7 +497,8 @@ async def classify_all_wallets(
             self.tx_hash = txh
             self.id = eid
 
-    ev_rows = (await session.execute(
+    by_wallet: dict[str, list] = defaultdict(list)
+    stream = await session.stream(
         select(
             SwapEvent.wallet_address,
             SwapEvent.token_address,
@@ -504,11 +509,13 @@ async def classify_all_wallets(
             SwapEvent.tx_hash,
             SwapEvent.id,
         ).order_by(SwapEvent.block_num, SwapEvent.id)
-    )).all()
-    by_wallet: dict[str, list] = defaultdict(list)
-    for row in ev_rows:
-        by_wallet[row[0]].append(_SlimEv(*row))
-    del ev_rows
+    )
+    try:
+        async for part in stream.partitions(50_000):
+            for row in part:
+                by_wallet[row[0]].append(_SlimEv(*row))
+    finally:
+        await stream.close()
 
     token_pool = dict((await session.execute(
         select(Pool.token_address, Pool.address))).all())
@@ -574,9 +581,15 @@ async def classify_all_wallets(
     sig_mev = _mev_signal(by_wallet)
     sig_cluster = _cluster_signal(set(by_wallet), funding, clusters_file, score_cluster)
 
+    # Free 4.5M+ SwapEvent tuples before assembling classified dicts
+    all_wallets = sorted(by_wallet)
+    by_wallet.clear()
+    del by_wallet
+    gc.collect()
+
     # --- assemble labels per wallet ---
     classified: dict[str, dict] = {}
-    for wallet in sorted(by_wallet):
+    for wallet in all_wallets:
         labels: dict[str, tuple[float, dict]] = {}
 
         def add(label: str, evidence: dict) -> None:
@@ -619,36 +632,83 @@ async def classify_all_wallets(
             "confidence": {lbl: conf for lbl, (conf, _e) in sorted(labels.items())},
         }
 
-    # --- persist (full refresh keeps re-runs idempotent) ---
-    await session.execute(delete(WalletLabel))
-    for wallet, res in classified.items():
-        for lbl in res["labels"]:
-            session.add(WalletLabel(
-                wallet_address=wallet,
-                label=lbl,
-                confidence=round(res["confidence"][lbl], 4),
-                evidence=json.dumps(res["evidence"][lbl], default=str),
-                assigned_at=now,
-            ))
-    await session.commit()
+    # Free detector dictionaries & caches before bulk DB persistence
+    del (
+        all_wallets,
+        sig_bundle,
+        sig_sniper,
+        sig_insider,
+        sig_airdrop,
+        sig_serial,
+        sig_dev,
+        sig_mev,
+        sig_cluster,
+        funding,
+        clusters_file,
+        ct_map,
+        score_cluster,
+        token_pool,
+        token_first,
+        pool_first,
+        infra_addrs,
+        rpc_contracts,
+        phishing_hits,
+    )
+    gc.collect()
+
+    # --- persist (full refresh via chunked Core insert inside db_write_lock) ---
+    for attempt in range(5):
+        try:
+            async with db_write_lock():
+                await session.rollback()
+                await session.execute(delete(WalletLabel))
+                chunk: list[dict] = []
+                for wallet, res in classified.items():
+                    for lbl in res["labels"]:
+                        chunk.append({
+                            "wallet_address": wallet,
+                            "label": lbl,
+                            "confidence": round(res["confidence"][lbl], 4),
+                            "evidence": json.dumps(res["evidence"][lbl], default=str),
+                            "assigned_at": now,
+                        })
+                        if len(chunk) >= 2000:
+                            await session.execute(insert(WalletLabel), chunk)
+                            chunk.clear()
+                if chunk:
+                    await session.execute(insert(WalletLabel), chunk)
+                    chunk.clear()
+                await session.commit()
+            break
+        except OperationalError as e:
+            if "database is locked" not in str(e).lower() or attempt == 4:
+                raise
+            await session.rollback()
+            log.warning("classify_all_wallets db lock retry %d: %s", attempt + 1, str(e)[:120])
+            await asyncio.sleep(min(60.0, 10.0 * (attempt + 1)))
 
     # --- export ---
     summary: dict[str, int] = defaultdict(int)
     for res in classified.values():
         summary[res["primary_type"]] += 1
     n_labels = sum(len(res["labels"]) for res in classified.values())
+    n_wallets = len(classified)
     out = {
         "generated_at": now.isoformat(),
         "taxonomy": "docs/WALLET_TAXONOMY.md (14 types; primary = priority 1→14)",
-        "summary": {"wallets_classified": len(classified),
+        "summary": {"wallets_classified": n_wallets,
                     "labels_assigned": n_labels,
                     "primary_types": dict(sorted(summary.items()))},
         "wallets": classified,
     }
-    (results_dir / "wallet_labels.json").write_text(
-        json.dumps(out, indent=2, default=str), encoding="utf-8")
+    results_dir.mkdir(parents=True, exist_ok=True)
+    with open(results_dir / "wallet_labels.json", "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=2, default=str)
 
     counts = dict(out["summary"])
+    classified.clear()
+    out.clear()
+    gc.collect()
     log.info("wallet classification done: %d wallets, %d labels, %s",
-             len(classified), n_labels, counts["primary_types"])
+             n_wallets, n_labels, counts["primary_types"])
     return counts

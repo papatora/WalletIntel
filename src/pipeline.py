@@ -1028,6 +1028,7 @@ class Pipeline:
         scored_count = len(scored)
         series_by_pool.clear()
         service._series_cache.clear()
+        service._ts_cache.clear()
         first_block_by_token.clear()
         buys_at.clear()
         sells_at.clear()
@@ -1035,6 +1036,12 @@ class Pipeline:
         db_tags.clear()
         scored.clear()
         entrants_by_token.clear()
+        token_pool.clear()
+        pools.clear()
+        tokens.clear()
+        self._counterparties = {}
+        lookup = None
+        session.expunge_all()
         import gc as _gc
         _gc.collect()
 

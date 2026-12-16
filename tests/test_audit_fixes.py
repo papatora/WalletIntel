@@ -427,3 +427,41 @@ async def test_price_service_timestamps_no_flush_and_idempotent_persist():
             assert {r.block_num for r in rows} == {100, 150, 200}
     finally:
         await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_classify_all_wallets_streams_and_bulk_inserts(tmp_path):
+    from src.analyze.wallet_classifier import classify_all_wallets
+    from src.db.models import Pool, PricePoint, SwapEvent, Token
+
+    engine = create_async_engine("sqlite+aiosqlite://", poolclass=StaticPool)
+    async with engine.begin() as c:
+        await c.run_sync(Base.metadata.create_all)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    try:
+        async with factory() as s:
+            s.add(Token(address="0xt1", symbol="T1", name="Token 1", decimals=18))
+            s.add(Pool(
+                address="0xp1", token_address="0xt1", dex="v4", version="v4",
+                quote_token="0x0", quote_symbol="ETH",
+            ))
+            s.add(PricePoint(pool_address="0xp1", block_num=100, ts=T0, price_usd=1.0))
+            s.add(Wallet(address="0xsniper", status="enriched"))
+            s.add(SwapEvent(
+                wallet_address="0xsniper", token_address="0xt1", ts=T0,
+                block_num=102, side="BUY", token_amount=10.0, price_usd=1.0,
+                usd_value=10.0, tx_hash="0xtxa",
+            ))
+            await s.commit()
+
+            summary = await classify_all_wallets(s, ranked=[], results_dir=tmp_path)
+            assert summary["wallets_classified"] == 1
+            assert summary["labels_assigned"] >= 1
+            rows = (await s.execute(WalletLabel.__table__.select())).all()
+            assert len(rows) == summary["labels_assigned"]
+            assert any(r.wallet_address == "0xsniper" and r.label == "SNIPER" for r in rows)
+            out_doc = json.loads((tmp_path / "wallet_labels.json").read_text(encoding="utf-8"))
+            assert "0xsniper" in out_doc["wallets"]
+    finally:
+        await engine.dispose()

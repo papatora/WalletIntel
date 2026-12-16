@@ -512,34 +512,70 @@ class Pipeline:
         for wallet_addr, token_addr in interest_rows:
             interest_map.setdefault(wallet_addr, []).append(token_addr)
 
-        jlog(log, logging.INFO, "enrich starting", wallets=len(wallets))
+        wallet_specs = [
+            (w.address, "desc" if w.status == "enriched" else "asc")
+            for w in wallets
+        ]
+        jlog(log, logging.INFO, "enrich starting", wallets=len(wallet_specs))
         enriched = failed = 0
-        for i in range(0, len(wallets), settings.enrich_concurrency):
-            batch = wallets[i:i + settings.enrich_concurrency]
+        for i in range(0, len(wallet_specs), settings.enrich_concurrency):
+            batch_specs = wallet_specs[i:i + settings.enrich_concurrency]
+            batch_addrs = [addr for addr, _ in batch_specs]
             results = await asyncio.gather(
-                *[self._fetch_one(w.address, interest_map.get(w.address, []),
+                *[self._fetch_one(addr, interest_map.get(addr, []),
                                   counterparties, decimals,
-                                  sort="desc" if w.status == "enriched" else "asc")
-                  for w in batch],
+                                  sort=sort_mode)
+                  for addr, sort_mode in batch_specs],
                 return_exceptions=True,
             )
-            for wallet, result in zip(batch, results):
+            missing_blocks = sorted({
+                e.block_num
+                for r in results if not isinstance(r, Exception)
+                for e in r if e.ts is None
+            })
+            ts_map = await self.rpc.block_timestamps(missing_blocks) if missing_blocks else {}
+
+            batch_enriched = batch_failed = 0
+            last_err: Exception | None = None
+            committed = False
+            for attempt in range(5):
+                batch_enriched = batch_failed = 0
+                try:
+                    async with db_write_lock():
+                        # Drop any pre-lock WAL read snapshot so writes open on latest WAL head
+                        await session.rollback()
+                        for addr, result in zip(batch_addrs, results):
+                            w = await session.get(Wallet, addr)
+                            if w is None:
+                                continue
+                            if isinstance(result, Exception):
+                                w.status = "failed"
+                                w.error = str(result)[:300]
+                                batch_failed += 1
+                                continue
+                            await self._persist_events(session, w, result, ts_map=ts_map)
+                            batch_enriched += 1
+                        await session.commit()
+                    committed = True
+                    break
+                except OperationalError as e:
+                    if "database is locked" not in str(e).lower() or attempt == 4:
+                        raise
+                    last_err = e
+                    await session.rollback()
+                    jlog(log, logging.WARNING, "enrich batch kena db lock — retry",
+                         attempt=attempt + 1, batch_start=i, err=str(e)[:120])
+                    await asyncio.sleep(min(60.0, 10.0 * (attempt + 1)))
+            if not committed and last_err is not None:
+                raise last_err
+            for addr, result in zip(batch_addrs, results):
                 if isinstance(result, Exception):
-                    wallet.status = "failed"
-                    wallet.error = str(result)[:300]
-                    failed += 1
                     jlog(log, logging.WARNING, "wallet enrich failed",
-                         wallet=wallet.address, error=str(result)[:160])
-                    continue
-                await self._persist_events(session, wallet, result)
-                enriched += 1
-            # S-45g/S-45i: penulisan batch di segmen terkunci singkat —
-            # append-only (tanpa delete), transaksi tidak pernah terbuka
-            # melintasi fetch jaringan.
-            async with db_write_lock():
-                await session.commit()
-            jlog(log, logging.INFO, "enrich progress", done=min(i + len(batch), len(wallets)),
-                 total=len(wallets), enriched=enriched, failed=failed)
+                         wallet=addr, error=str(result)[:160])
+            enriched += batch_enriched
+            failed += batch_failed
+            jlog(log, logging.INFO, "enrich progress", done=min(i + len(batch_specs), len(wallet_specs)),
+                 total=len(wallet_specs), enriched=enriched, failed=failed)
         return {"wallets_enriched": enriched, "wallets_failed": failed}
 
     async def _fetch_one(self, address: str, interest_tokens: list[str],
@@ -619,7 +655,8 @@ class Pipeline:
         return events
 
     async def _persist_events(self, session: AsyncSession, wallet: Wallet,
-                              events: list[TradeEvent]) -> None:
+                              events: list[TradeEvent],
+                              ts_map: dict[int, float] | None = None) -> None:
         """Main-loop part: fill missing timestamps and persist unpriced swaps
         (prices are attached by the targeted prices stage + analyze lookup).
 
@@ -633,8 +670,9 @@ class Pipeline:
             .where(SwapEvent.wallet_address == wallet.address))
         for tok, side, tx in rows:
             existing.add((tok, side, (tx or "").lower()))
-        missing_ts_blocks = [e.block_num for e in events if e.ts is None]
-        ts_map = await self.rpc.block_timestamps(missing_ts_blocks) if missing_ts_blocks else {}
+        if ts_map is None:
+            missing_ts_blocks = [e.block_num for e in events if e.ts is None]
+            ts_map = await self.rpc.block_timestamps(missing_ts_blocks) if missing_ts_blocks else {}
         seen: set[tuple] = set()
         added: set[tuple] = set()  # S-56b: dup-key yang sudah di-add di loop INI —
         # dua transfer di TX sama (multi-hop route) dgn amount beda lolos dari

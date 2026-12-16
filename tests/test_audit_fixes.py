@@ -303,3 +303,67 @@ def test_setup_logging_silences_httpx(monkeypatch):
     lmod.setup_logging()
     assert logging.getLogger("httpx").level == logging.WARNING
     assert logging.getLogger("httpcore").level == logging.WARNING
+
+
+@pytest.mark.asyncio
+async def test_enrich_wallets_retries_batch_on_db_lock(monkeypatch):
+    from src.enrich.tx_fetcher import TradeEvent
+
+    monkeypatch.setattr("src.pipeline.asyncio.sleep", AsyncMock())
+    engine = create_async_engine("sqlite+aiosqlite://", poolclass=StaticPool)
+    async with engine.begin() as c:
+        await c.run_sync(Base.metadata.create_all)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    pipe = Pipeline.__new__(Pipeline)
+    fetch_calls = {"n": 0}
+
+    async def fake_fetch(addr, _interest, _cps, _dec, sort="asc"):
+        fetch_calls["n"] += 1
+        return [TradeEvent(
+            wallet=addr,
+            token="0xtok",
+            side="BUY",
+            token_amount=10.0,
+            block_num=100,
+            ts=T0,
+            tx_hash="0xtx1",
+        )]
+
+    class FakeRpc:
+        async def block_timestamps(self, _blocks):
+            return {}
+
+    pipe._fetch_one = fake_fetch
+    pipe.rpc = FakeRpc()
+
+    try:
+        from config.settings import settings
+
+        monkeypatch.setattr(settings, "enrich_concurrency", 1)
+        async with factory() as s:
+            w1 = Wallet(address="0xw1", status="pending")
+            w2 = Wallet(address="0xw2", status="enriched")
+            s.add_all([w1, w2])
+            await s.commit()
+
+            orig_commit = s.commit
+            commit_calls = {"n": 0}
+
+            async def flaky_commit():
+                commit_calls["n"] += 1
+                if commit_calls["n"] == 1:
+                    raise OperationalError("COMMIT", {}, Exception("database is locked"))
+                return await orig_commit()
+
+            monkeypatch.setattr(s, "commit", flaky_commit)
+            res = await pipe.enrich_wallets(s, [w1, w2])
+            assert res == {"wallets_enriched": 2, "wallets_failed": 0}
+            assert fetch_calls["n"] == 2  # did NOT re-fetch batch 1 on lock retry
+            assert commit_calls["n"] == 3  # batch1 fail + batch1 retry + batch2 ok
+            r1 = await s.get(Wallet, "0xw1")
+            r2 = await s.get(Wallet, "0xw2")
+            assert r1 is not None and r1.status == "enriched"
+            assert r2 is not None and r2.status == "enriched"
+    finally:
+        await engine.dispose()

@@ -2457,3 +2457,30 @@ lain — JANGAN disentuh).
 - **Kontrak Copy-Trade Fase 3 (`results/elite_copytrade_wallets.json`)**: `basic_fifo_candidates: 405`, **`ELITE_EDGE: 24`** (`WHALE_ASLI: 4`, `MID: 13`, `MICRO: 7`; `HUMAN_SCALPER: 14`, `SWING_TRADER: 6`, `MOONBAG_DIAMOND: 4`). Top #1 `0x73DC3210...` (`$5,761.98` FIFO / `$4,063.71` lat30 no-top1 / LCB `0.8331`), Top #2 `0xB2aA7102...` (`$2,847.73` FIFO / `34/34` win `100%` / LCB `0.9263`).
 - **Lokal**: `dedupe_generalist` hapus `32,361` `ACTIVE_MIN` kedaluwarsa; `playbook_smart_confluence`: `SMART net>0: 239 (bersih: 97)`, `priced_fallback=0`, `confluence=137`; `dataset.py`: `wallets=226,258`, `pricing_mode=historical`, `priced_fallback=0`, `calibrated=0`.
 
+## SNAPSHOT S-71 — 2026-12-16/17 (VPS OOM & DB-Lock Cured; Overnight Autonomous Run Active)
+
+### A. 4 Root Cause Dipulihkan & Di-push (`5ebce07`, `78cf4cb`, `0e22875`, `37f380c` | `127 passed, 2 warnings`)
+1. **Supervisor OOM & Log Flood (`scripts/supervisor.py`, `src/utils/logger.py`, `.gitignore`)**:
+   - **Akar masalah**: `httpx`/`httpcore` logging INFO membuat `supervisor_pipeline.log` membengkak **865 MB** (`volume_sweep.log` **393 MB**, plus membocorkan URL/key RPC Alchemy), lalu `supervisor.py:tail()` memanggil `read_text().splitlines()` tiap 30 detik -> RSS `supervisor.py` meledak ke **2.68–3.53 GB** memicu `status=9/KILL` sebanyak **98 kali**.
+   - **Fix**: Silencing `logging.getLogger("httpx").setLevel(logging.WARNING)` & `httpcore` WARNING di `src/utils/logger.py`; `tail()` O(1) baca maks 16 KB dari EOF + `_rotate_log_if_large()` (20 MB); pecah siklus supervisor menjadi 3 subprocess terisolasi (`discover,enrich,prices` -> `analyze` -> `scripts/export_elite_contract.py`) agar RAM dilepas OS 100% antar fase; `expunge_all()` + `gc.collect()` antar stage di `src/pipeline.py`.
+   - **Hasil `[VPS]`**: RSS `supervisor.py` turun **2,683 MB -> 16 MB**, `HTTPX_COUNT = 0`, bersihkan ~1.25 GB log.
+2. **DB-Lock Loop di `enrich_wallets` (`src/pipeline.py`)**:
+   - Pre-fetch `ts_map` & ekstrak `wallet_specs` di luar lock; ambil `db_write_lock()` sebelum `session.rollback()` + `_persist_events()` + retry per-batch (maks 5x) tanpa mengulang stage dari wallet 0.
+3. **Out-of-Lock `session.flush()` di `PriceService._timestamps()` (`src/enrich/price_fetcher.py:323`)**:
+   - `volume_sweep.py` (`track_by_ca.py:147 -> stage_prices`) sempat memanggil `session.flush()` saat pool #1 lalu menahan exclusive write lock SQLite >14 menit tanpa `db_write_lock()` selama loop `getLogs`.
+   - **Fix**: Hapus `session.flush()` dari `_timestamps()`, tambah `_ts_cache` in-memory + `persist_pending_timestamps()` idempoten (`on_conflict_do_nothing`) dipanggil lewat `pre_commit` di dalam `_commit_locked`. Error `database is locked` hilang **100%** (`enrich` selesai `611/611`, `prices` exit `0`).
+4. **OOM di `classify_all_wallets` (`src/analyze/wallet_classifier.py`, `src/pipeline.py`, VPS `/swapfile`)**:
+   - Peak `pipeline --stages analyze` sempat mencapai `4,805,272 kB anon-rss` (`Swap: 0`).
+   - **Fix**: Stream `SwapEvent` per partisi 50.000 baris (`session.stream`), bebaskan `by_wallet` & dict detektor sebelum perakitan/persist, ganti 245K ORM `session.add(WalletLabel)` ke Core `insert(WalletLabel)` per chunk 2.000 baris di dalam `db_write_lock()`, stream `wallet_labels.json`, clear cache `analyze_wallets` (`lookup`, `pools`, `tokens`, `_counterparties`, `expunge_all`), serta aktifkan `/swapfile` **2 GB** (`vm.swappiness=10`) di VPS.
+
+### B. Status Live Saat User Istirahat (`2026-12-16 20:55 UTC` / `2026-12-17 03:55 WIB`)
+- **`[VPS]` otonom aktif**: `topwallet-supervisor` = `active`, `NRestarts = 0`, sedang di `phase="pipeline_analyze"` (`analyzing wallets`, `Mem avail: 1,553 MB`, `Swap: 2 MB / 2,047 MB`, disk `/`: `13G Avail` / 73% used). Akan lanjut otomatis `analyze` -> `export_elite` -> `pipeline_done` -> loop per jam.
+- **`[PC]` bersih**: `0` background task berjalan; GitHub `origin main` sinkron di `37f380c`.
+
+### C. Checklist Besok Pagi (`[PC]`)
+1. Cek status `[VPS]`: pastikan `supervisor_status.json` mencapai `pipeline_done`, `NRestarts=0`, dan timestamp `stats.json` / `top_wallets_latest.json` / `elite_copytrade_wallets.json` terbarukan (16/17 Des).
+2. Download `results/` terbaru dari VPS bila belum ter-sync, lalu jalankan daily delta yang tertunda sejak 7 Des: `.venv\Scripts\python.exe scripts/night_delta.py` (cek disk VPS `>10 GB` lebih dulu).
+3. Refresh lokal: `.venv\Scripts\python.exe scripts/playbook_smart_confluence.py` dan verifikasi `"Database Local only/html/dataset.py"` (`pricing_mode=historical`, `priced_fallback=0`).
+4. Commit + push hasil delta & `PRE_COMPACT` terbaru.
+
+

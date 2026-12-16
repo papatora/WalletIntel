@@ -367,3 +367,63 @@ async def test_enrich_wallets_retries_batch_on_db_lock(monkeypatch):
             assert r2 is not None and r2.status == "enriched"
     finally:
         await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_price_service_timestamps_no_flush_and_idempotent_persist():
+    from src.db.models import BlockTimestamp
+    from src.enrich.price_fetcher import PriceService
+
+    engine = create_async_engine("sqlite+aiosqlite://", poolclass=StaticPool)
+    async with engine.begin() as c:
+        await c.run_sync(Base.metadata.create_all)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    rpc_calls = {"n": 0}
+
+    class FakeRpc:
+        async def block_timestamps(self, anchors):
+            rpc_calls["n"] += 1
+            return {a: T0.timestamp() + a for a in anchors}
+
+    try:
+        async with factory() as s:
+            s.sync_session.autoflush = False
+            # Pre-seed block 100 in DB to test on_conflict_do_nothing safety
+            s.add(BlockTimestamp(block_num=100, ts=T0))
+            await s.commit()
+
+            flush_calls = {"n": 0}
+            orig_flush = s.flush
+
+            async def spy_flush(*args, **kwargs):
+                flush_calls["n"] += 1
+                return await orig_flush(*args, **kwargs)
+
+            s.flush = spy_flush  # type: ignore[method-assign]
+
+            svc = PriceService(FakeRpc(), s)
+            ts1 = await svc._timestamps([100, 150, 200])
+            assert flush_calls["n"] == 0  # NO out-of-lock flush!
+            assert rpc_calls["n"] == 1
+            assert set(ts1.keys()) == {100, 150, 200}
+
+            # Second call hits in-memory _ts_cache -> zero RPC calls, zero flush
+            ts2 = await svc._timestamps([100, 150, 200])
+            assert flush_calls["n"] == 0
+            assert rpc_calls["n"] == 1
+            assert ts2 == ts1
+
+            # Inject conflicting block 100 into _pending_ts and persist twice cleanly (idempotent retry)
+            svc._pending_ts[100] = T0
+            written = await svc.persist_pending_timestamps()
+            assert written == 3  # 100, 150, 200
+            assert await svc.persist_pending_timestamps() == 3  # safe on rollback+retry
+            await s.commit()
+            svc.clear_pending_timestamps()
+            assert await svc.persist_pending_timestamps() == 0
+
+            rows = (await s.execute(BlockTimestamp.__table__.select())).all()
+            assert {r.block_num for r in rows} == {100, 150, 200}
+    finally:
+        await engine.dispose()

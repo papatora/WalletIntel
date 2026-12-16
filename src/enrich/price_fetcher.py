@@ -23,6 +23,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.settings import settings, STABLE_SYMBOLS
@@ -109,6 +110,8 @@ class PriceService:
         self.head_hint: int | None = None
         self._eth_spot: float | None = None
         self._decimals_cache: dict[str, int] = {}              # quote token → decimals
+        self._ts_cache: dict[int, datetime] = {}               # block_num → ts (in-memory)
+        self._pending_ts: dict[int, datetime] = {}             # deferred BlockTimestamp upserts
 
     # ---------------- setup ----------------
 
@@ -139,7 +142,9 @@ class PriceService:
                 total += await self.build_series_for_pool(pool, from_block, to_block)
             except Exception as e:
                 jlog(log, logging.WARNING, "series build failed", pool=pool.address, error=str(e)[:160])
+        await self.persist_pending_timestamps()
         await self.session.commit()
+        self.clear_pending_timestamps()
         jlog(log, logging.INFO, "price series built", points=total, pools=len(pools))
         return total
 
@@ -265,6 +270,23 @@ class PriceService:
             ))
         return len(candidates)
 
+    async def persist_pending_timestamps(self) -> int:
+        """Upsert queued BlockTimestamp rows inside the caller's write lock (idempotent on retry)."""
+        if not self._pending_ts:
+            return 0
+        items = list(self._pending_ts.items())
+        for idx in range(0, len(items), 500):
+            chunk = items[idx:idx + 500]
+            await self.session.execute(
+                sqlite_insert(BlockTimestamp)
+                .values([{"block_num": b, "ts": ts} for b, ts in chunk])
+                .on_conflict_do_nothing(index_elements=[BlockTimestamp.block_num])
+            )
+        return len(items)
+
+    def clear_pending_timestamps(self) -> None:
+        self._pending_ts.clear()
+
     async def _timestamps(self, blocks: list[int]) -> dict[int, datetime]:
         """Timestamps via anchor blocks + linear interpolation.
 
@@ -277,9 +299,14 @@ class PriceService:
         ts_map: dict[int, datetime] = {}
         missing = []
         for b in blocks:
+            cached = self._ts_cache.get(b)
+            if cached is not None:
+                ts_map[b] = cached
+                continue
             row = await self.session.get(BlockTimestamp, b)
             if row:
                 ts_map[b] = row.ts
+                self._ts_cache[b] = row.ts
             else:
                 missing.append(b)
         if not missing:
@@ -319,8 +346,8 @@ class PriceService:
             if ts is None:
                 continue
             ts_map[b] = ts
-            self.session.add(BlockTimestamp(block_num=b, ts=ts))
-        await self.session.flush()
+            self._ts_cache[b] = ts
+            self._pending_ts[b] = ts
         return ts_map
 
     async def _quote_decimals(self, quote_token: str) -> int:

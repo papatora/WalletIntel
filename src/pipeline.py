@@ -71,12 +71,14 @@ ALL_STAGES = ["discover", "enrich", "prices", "analyze"]
 STAGE_YIELD_S = 90
 
 
-async def _commit_locked(session: AsyncSession, reapply=None) -> None:
-    """Single DB write door for pipeline: rollback on lock, backoff, optional reapply, retry."""
+async def _commit_locked(session: AsyncSession, reapply=None, pre_commit=None) -> None:
+    """Single DB write door for pipeline: rollback on lock, backoff, optional reapply/pre_commit, retry."""
     last_err: Exception | None = None
     for attempt in range(5):
         async with db_write_lock():
             try:
+                if pre_commit is not None:
+                    await pre_commit()
                 await session.commit()
                 return
             except OperationalError as e:
@@ -366,10 +368,14 @@ class Pipeline:
         if eth_needed and service._eth_pool:
             eth_pool_row = await session.get(Pool, service._eth_pool)
             if eth_pool_row:
-                built_points += await service.backfill_pool_forward(
+                eth_pts = await service.backfill_pool_forward(
                     eth_pool_row, to_block,
                     max_calls=max(settings.price_max_calls_per_pool, 500),
                 )
+                built_points += eth_pts
+                if eth_pts > 0:
+                    await _commit_locked(session, pre_commit=service.persist_pending_timestamps)
+                    service.clear_pending_timestamps()
                 priced_pools.add(service._eth_pool)
         for token, min_block, max_block in tokens_rows:
             pool = pool_by_token.get(token)
@@ -414,7 +420,8 @@ class Pipeline:
                          pool=pool.address, error=str(e)[:160])
                     break
 
-        await _commit_locked(session)
+        await _commit_locked(session, pre_commit=service.persist_pending_timestamps)
+        service.clear_pending_timestamps()
         jlog(log, logging.INFO, "targeted price series built", points=built_points, pools=len(priced_pools))
         return {"price_points": built_points, "pools_priced": len(priced_pools)}
 

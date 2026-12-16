@@ -33,6 +33,27 @@ DB = REPO / "data" / "topwallet.db"
 OUT = REPO / "results" / "kerucutkan_report.json"
 
 IDLE_DAYS = 60          # wallet tanpa aktivitas > ini = dormant
+# Protected quote/ETH base pools that have no memecoin swaps of their own
+# (e.g. WETH/USDG, ETH/USDG) and must NEVER be pruned as "dead pools".
+PROTECTED_POOLS = (
+    "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",  # WETH/USDG V3
+    "0xa791e52328561ab9ba277f902f40a1e8f5829098",  # ETH/USDG V4 (if present)
+)
+PROTECTED_BASE_TOKENS = (
+    "0x71178fabc80f562b2703f8a366b5145fb9893d97",  # WETH on RH chain
+    "0x0000000000000000000000000000000000000000",  # native ETH
+)
+
+
+def dead_pools_sql_clause() -> str:
+    pools_ph = ",".join(f"'{p}'" for p in PROTECTED_POOLS)
+    toks_ph = ",".join(f"'{t}'" for t in PROTECTED_BASE_TOKENS)
+    return (
+        "select p.address from pools p where "
+        f"lower(p.address) not in ({pools_ph}) "
+        f"and lower(p.token_address) not in ({toks_ph}) "
+        "and not exists (select 1 from swap_events s where s.token_address=p.token_address)"
+    )
 MAX_SWAPS_KEEP = 2      # <= ini + dormant + tanpa label khusus = noise
 KEEP_POINTS_SMALL = 400   # pool 11-100 swap: cap poin
 KEEP_POINTS_TINY = 200    # pool 1-10 swap: cap poin
@@ -93,10 +114,9 @@ def audit(conn: sqlite3.Connection) -> dict:
 
     # ---- price_points ----
     pts_total = conn.execute("select count(*) from price_points").fetchone()[0]
+    dead_sql = dead_pools_sql_clause()
     dead = conn.execute(
-        "select count(*) from price_points where pool_address in ("
-        " select p.address from pools p where not exists ("
-        "  select 1 from swap_events s where s.token_address=p.token_address))"
+        f"select count(*) from price_points where lower(pool_address) in ({dead_sql})"
     ).fetchone()[0]
     small = conn.execute(
         f"""select p.address, count(*) n, (
@@ -151,11 +171,10 @@ def apply(conn: sqlite3.Connection, plan: dict) -> dict:
     done["wallet_prune"] = {"wallets": n_wal, "swap_events": n_sw,
                             "wallet_labels": n_lab, "wallet_social": n_soc}
 
-    # 2. price_points pool mati
+    # 2. price_points pool mati (tetap lindungi WETH/USDG & ETH/USDG)
+    dead_sql = dead_pools_sql_clause()
     dead = conn.execute(
-        "delete from price_points where pool_address in ("
-        " select p.address from pools p where not exists ("
-        "  select 1 from swap_events s where s.token_address=p.token_address))"
+        f"delete from price_points where lower(pool_address) in ({dead_sql})"
     ).rowcount
     done["price_points_dead_pool"] = dead
 

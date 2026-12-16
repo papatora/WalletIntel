@@ -386,3 +386,11 @@ per-stage/per-entry = kelaparan; kunci hanya di commit.
   → 3 P1 tuntas (KOL listener draw-scope, labeler 7702/desc akar, rank social regen).
 - Label final: POOL_CONTRACT=120 (asli), NOISE=52 (idle EOA), CT=379 (dual-X).
 - Detail penuh: PRE_COMPACT S-51.
+
+
+## S-70 (2026-12-13) — Audit Struktural Lengkap & Upgrade ELITE_EDGE_V1 (`wallet_scores: 1 -> 150`)
+- ✅ **FIFO Lot-by-Lot Exact (`src/analyze/position_calculator.py`)**: Mengganti weighted-avg merging menjadi `collections.deque` FIFO lot-by-lot (`build_positions_detailed`, melacak `same_block_rt`, `entry_blocks`, `buy_vol_usd`, `unmatched_sell_usd`).
+- ✅ **Non-Clairvoyant Pricing (`price_fetcher.py`, `pipeline.py`, `dataset.py`, `playbook_smart_confluence.py`)**: Hapus `idx < 0: idx = 0` (`-> None`), terapkan `MAX_PRICE_GAP_SECONDS = 3600`, O(1) smooth S-66 outlier filter, tuple-column `get_series`, `eth_series_latest()`, dan `backfill_pool_forward()`.
+- ✅ **R1/R2/R3 Verifier & Pipeline (`pnl_verifier.py`, `pipeline.py`)**: R1 cocok `0.0085%` vs DexScreener oracle; R2 fixed `px / pe` + `Swap` receipt log check; R3 menyingkirkan open/dust basi tanpa menolak posisi closed terverifikasi; hapus `status='skipped'` death-trap + `_commit_locked` `rollback()`/`reapply()` + bebas OOM (`_SlimEv` + `gc.collect()`).
+- ✅ **Scoring `ELITE_EDGE_V1` & Classifier (`wallet_scorer.py`, `anti_gaming.py`, `wallet_classifier.py`, `tag_overrides.py`, `wallet_monitor.py`)**: Wilson LCB `>=0.45`, Leave-Top-1-Out `>0`, `+30s` (`max(p_lat, entry_px)`) + `2%` RT friction `>0`, blokir `MICRO_SCALPER_BOT`/`SINGLE_TOKEN_SAMPLE`/`INSIDER_SUSPECT`/`UNMATCHED_SELL_TRAP`/`POOL_CONTRACT`, FIFO `_mev_signal`, multi-signal `_dev_signals`, `apply_overrides_to_db/sqlite`, proteksi `WETH/USDG` di `kerucutkan.py`, dan `SwapEvent.ts` 30d cutoff di `dedupe_generalist.py`.
+- ✅ **Terbukti di VPS & Lokal**: `wallet_scores = 150` (`ELITE_EDGE = 24`: `WHALE_ASLI=4, MID=13, MICRO=7`), `wallets_classified = 226,258`, `dataset.py` `pricing_mode=historical`, `priced_fallback=0`, `pytest` `122 passed`.

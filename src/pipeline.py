@@ -11,9 +11,11 @@ from __future__ import annotations
 
 import asyncio
 import bisect
+import gc
 import logging
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from statistics import median
 
 from sqlalchemy import delete, func, or_, select, text
@@ -26,9 +28,15 @@ from src.analyze.position_calculator import (
     CalcPosition,
     PricedEvent,
     PriceWindowLookup,
+    attach_timing,
     build_positions,
+    build_positions_detailed,
 )
-from src.analyze.wallet_scorer import composite_score, compute_metrics
+from src.analyze.wallet_scorer import (
+    composite_score,
+    compute_metrics,
+    evaluate_elite_edge,
+)
 from src.db.database import get_session_factory, init_db
 from src.db.models import (
     PipelineCheckpoint,
@@ -37,6 +45,7 @@ from src.db.models import (
     SwapEvent,
     Token,
     Wallet,
+    WalletLabel,
     WalletScore,
     WalletTokenInterest,
 )
@@ -47,13 +56,13 @@ from src.discover.holder_scraper import (
     extract_wallet_hits,
 )
 from src.discover.leaderboard_scraper import fetch_leaderboard_wallets
-from src.enrich.price_fetcher import PriceService
+from src.enrich.price_fetcher import MAX_PRICE_GAP_SECONDS, PriceService
 from src.enrich.tx_fetcher import TxFetcher, TradeEvent
 from src.rank.export import export_results, eip55
 from src.rank.ranker import rank_wallets
 from src.utils.db_write_lock import db_write_lock
 from src.utils.logger import jlog, setup_logging
-from src.utils.rpc_client import EvmRpcClient
+from src.utils.rpc_client import EvmRpcClient, V3_SWAP_TOPIC0, v4_swap_topic0
 
 log = logging.getLogger(__name__)
 
@@ -62,17 +71,8 @@ ALL_STAGES = ["discover", "enrich", "prices", "analyze"]
 STAGE_YIELD_S = 90
 
 
-async def _commit_locked(session: AsyncSession) -> None:
-    """S-45e: satu-satunya pintu tulis DB untuk pipeline. Dengan autoflush
-    off, seluruh tulisan melewati commit() — dan commit dibungkus flock
-    yang dipegang hanya detik-an (dulu kunci per-STAGE membuat track-ca
-    menunggu 30-60 menit di sela tahap fetch panjang, py-spy 2026-09-25).
-
-    S-59b: commit besar (ribuan WalletScore UPDATE saat analyze) bisa
-    kalah race dengan writer yang TIDAK memakai flock (trending_scanner,
-    cron lain) — sqlite "database is locked" menggugurkan SELURUH cycle
-    (scores=0 3 minggu, insiden 13-17 Nov). Sekarang: rollback + retry
-    dgn backoff; objek sesi tetap dirty, commit ulang me-flush semuanya."""
+async def _commit_locked(session: AsyncSession, reapply=None) -> None:
+    """Single DB write door for pipeline: rollback on lock, backoff, optional reapply, retry."""
     last_err: Exception | None = None
     for attempt in range(5):
         async with db_write_lock():
@@ -80,10 +80,13 @@ async def _commit_locked(session: AsyncSession) -> None:
                 await session.commit()
                 return
             except OperationalError as e:
-                if "database is locked" not in str(e):
+                if "database is locked" not in str(e).lower():
                     raise
                 last_err = e
+                await session.rollback()
         await asyncio.sleep(min(90.0, 20.0 * (attempt + 1)))
+        if reapply is not None:
+            await reapply()
     log.error("commit gagal setelah retry (db locked): %s", str(last_err)[:120])
     raise last_err  # type: ignore[misc]
 
@@ -147,6 +150,8 @@ class Pipeline:
                         elif stage == "analyze":
                             counts.update(await self.stage_analyze(session, started))
                         await self._checkpoint(session, stage)
+                        session.expunge_all()
+                        gc.collect()
                         break
                     except OperationalError as e:
                         if "database is locked" not in str(e).lower() or attempt == 4:
@@ -361,10 +366,9 @@ class Pipeline:
         if eth_needed and service._eth_pool:
             eth_pool_row = await session.get(Pool, service._eth_pool)
             if eth_pool_row:
-                from_block = max(to_block - lookback_blocks, 1)
-                built_points += await service.build_series_for_pool(
-                    eth_pool_row, from_block, to_block,
-                    max_calls=settings.price_max_calls_per_pool,
+                built_points += await service.backfill_pool_forward(
+                    eth_pool_row, to_block,
+                    max_calls=max(settings.price_max_calls_per_pool, 500),
                 )
                 priced_pools.add(service._eth_pool)
         for token, min_block, max_block in tokens_rows:
@@ -702,15 +706,56 @@ class Pipeline:
         current_prices = {t.address: t.price_usd for t in tokens if t.price_usd}
         self._decimals = {t.address: t.decimals for t in tokens}
 
-        # in-memory sync lookup over the stored price series (shared cache with
-        # the verifier so it sees identical prices)
+        # Exclude stock/ETF/commodity wrapped tokens (config/sweep_skip_tokens.json)
+        # from primary memecoin ELITE_EDGE ranking.
+        import json as _json
+        excluded_tokens: set[str] = set()
+        skip_file = Path("config/sweep_skip_tokens.json")
+        if skip_file.exists():
+            try:
+                skip_cfg = _json.loads(skip_file.read_text(encoding="utf-8"))
+                skip_addrs = {a.lower() for a in skip_cfg.get("addresses", []) if a}
+                skip_syms = {s.upper() for s in skip_cfg.get("symbols", []) if s}
+                excluded_tokens.update(skip_addrs)
+                for t in tokens:
+                    if (t.symbol or "").upper() in skip_syms:
+                        excluded_tokens.add(t.address.lower())
+            except Exception as e:
+                jlog(log, logging.WARNING, "sweep_skip_tokens load failed", error=str(e)[:120])
+
+        # Load existing DB + override tags so ELITE_EDGE sees penalty history
+        db_tags: dict[str, set[str]] = defaultdict(set)
+        for lbl_w, lbl_name in (await session.execute(
+            select(WalletLabel.wallet_address, WalletLabel.label)
+        )).all():
+            db_tags[lbl_w.lower()].add(lbl_name)
+        from src.analyze.tag_overrides import load_overrides
+        for ow, ov in load_overrides(settings.results_dir).items():
+            if not isinstance(ov, dict):
+                continue
+            wset = db_tags[ow.lower()]
+            wset.difference_update(ov.get("remove_labels", []) or [])
+            wset.update(ov.get("add_labels", []) or [])
+
+        # in-memory sync lookup over active stored price series (shared cache with
+        # the verifier; skipping dead pools with 0 swaps saves ~2GB RAM & minutes on VPS)
+        active_swap_tokens = {
+            r[0].lower()
+            for r in (await session.execute(select(SwapEvent.token_address).distinct())).all()
+            if r[0]
+        } - excluded_tokens
         pools = (await session.execute(select(Pool))).scalars().all()
-        series_by_pool: dict[str, tuple[list[int], list[float]]] = {}
+        series_by_pool: dict[str, tuple[list[int], list[float], list[float]]] = {}
         for p in pools:
+            tok_l = (p.token_address or "").lower()
+            if tok_l not in active_swap_tokens and p.address != service._eth_pool:
+                continue
             pts = await service.get_series(p.address)
             if pts:
                 series_by_pool[p.address] = (
-                    [q.block for q in pts], [q.price_usd for q in pts],
+                    [q.block for q in pts],
+                    [_dt_epoch(q.ts) for q in pts],
+                    [q.price_usd for q in pts],
                 )
         token_pool = {p.token_address: p.address for p in pools}
         first_block_by_token: dict[str, int] = {}
@@ -720,66 +765,143 @@ class Pipeline:
 
         lookup = _SeriesLookup(series_by_pool, token_pool)
         window_blocks = int(settings.dip_window_days * 86400 / max(self.block_time_s, 0.01))
+        elite_cfg = self.weights_cfg.get("elite_edge", {})
+        rt_friction = float(elite_cfg.get("rt_friction_pct", 0.02))
+        lat_sec = float(elite_cfg.get("latency_seconds", 30))
 
-        query = select(Wallet).where(Wallet.status == "enriched")
+        query = select(Wallet.address).where(Wallet.status == "enriched")
         if restrict_to:
             query = query.where(Wallet.address.in_(restrict_to))
-        wallets = (await session.execute(query)).scalars().all()
-        jlog(log, logging.INFO, "analyzing wallets", wallets=len(wallets))
+        wallet_addrs = list((await session.execute(query)).scalars().all())
+        jlog(log, logging.INFO, "analyzing wallets", wallets=len(wallet_addrs))
 
         scored: list[tuple] = []
         excluded = 0
         wallet_tokens: dict[str, set[str]] = {}
         buys_at: dict[tuple, set] = defaultdict(set)
         sells_at: dict[tuple, set] = defaultdict(set)
-        for wallet in wallets:
-            events = (await session.execute(
-                select(SwapEvent).where(SwapEvent.wallet_address == wallet.address).order_by(SwapEvent.block_num)
-            )).scalars().all()
-            if not events:
-                wallet.status = "skipped"
-                continue
-            by_token: dict[str, list[PricedEvent]] = {}
-            for ev in events:
-                price = ev.price_usd or lookup.price_at(ev.token_address, ev.block_num)
-                if not price:
-                    continue  # trade outside any price series — cannot be valued
-                by_token.setdefault(ev.token_address, []).append(PricedEvent(
-                    token=ev.token_address, side=ev.side, token_amount=ev.token_amount,
-                    price_usd=price, ts=ev.ts, block_num=ev.block_num,
-                ))
-                # counterparty-coincidence index (same token, same block)
-                key = (ev.token_address, ev.block_num)
-                (buys_at if ev.side == "BUY" else sells_at)[key].add(wallet.address)
-            if not by_token:
-                wallet.status = "skipped"
-                continue
-            positions: list[CalcPosition] = []
-            for token, evs in by_token.items():
-                # DexScreener snapshot is fresher than the (lagged) series tip
-                cur_price = current_prices.get(token) or lookup.last_price(token)
-                positions.extend(build_positions(
-                    wallet.address, token, evs,
-                    current_price_usd=cur_price,
-                    price_lookup=lookup, dip_window_blocks=window_blocks,
-                ))
-            metrics = compute_metrics(positions, self.weights_cfg)
-            filters = apply_filters(metrics, positions, [e for evs in by_token.values() for e in evs],
-                                    self.weights_cfg, first_block_by_token)
-            if filters.excluded:
-                excluded += 1
-                wallet.status = "skipped"
-                continue
-            wallet_tokens[wallet.address] = set(by_token.keys())
-            # hard rule: ranked list is for TOP PNL — wallets with negative or
-            # dust realized PnL are excluded regardless of composite score
-            min_pnl = float(self.weights_cfg.get("thresholds", {}).get("min_realized_pnl_usd", 1.0))
-            if (metrics.total_realized_pnl_usd or 0) < min_pnl:
-                wallet.status = "skipped"
-                excluded += 1
-                continue
-            score = composite_score(metrics, self.weights_cfg) if metrics else 0.0
-            scored.append((wallet.address, metrics, positions, score, filters.flags, None))
+        entrants_by_token: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
+        thresh_cfg = self.weights_cfg.get("thresholds", {})
+        min_pos_req = int(thresh_cfg.get("min_positions", 5))
+        min_tok_req = int(thresh_cfg.get("min_distinct_tokens", 3))
+        min_sz_req = float(thresh_cfg.get("min_position_size_usd", 10.0))
+
+        BATCH_W = 2000
+        for b_start in range(0, len(wallet_addrs), BATCH_W):
+            chunk = wallet_addrs[b_start:b_start + BATCH_W]
+            ev_rows = (await session.execute(
+                select(
+                    SwapEvent.wallet_address,
+                    SwapEvent.token_address,
+                    SwapEvent.side,
+                    SwapEvent.token_amount,
+                    SwapEvent.price_usd,
+                    SwapEvent.ts,
+                    SwapEvent.block_num,
+                )
+                .where(SwapEvent.wallet_address.in_(chunk))
+                .order_by(SwapEvent.block_num)
+            )).all()
+            chunk_evs: dict[str, list[tuple]] = defaultdict(list)
+            for row in ev_rows:
+                chunk_evs[row[0]].append(row)
+
+            for w_addr in chunk:
+                events = chunk_evs.get(w_addr)
+                if not events:
+                    continue  # keep wallet 'enriched' (never permanently lock out via 'skipped')
+                by_token: dict[str, list[PricedEvent]] = {}
+                for _wa, tok_addr, side, tok_amt, ev_px, ev_ts, ev_blk in events:
+                    if tok_addr.lower() in excluded_tokens:
+                        continue
+                    price = ev_px or lookup.price_at(
+                        tok_addr, ev_blk, at_ts=ev_ts, max_gap_seconds=MAX_PRICE_GAP_SECONDS
+                    )
+                    if not price:
+                        continue  # trade outside any valid price window — cannot be valued
+                    by_token.setdefault(tok_addr, []).append(PricedEvent(
+                        token=tok_addr, side=side, token_amount=tok_amt,
+                        price_usd=price, ts=ev_ts, block_num=ev_blk,
+                    ))
+                    key = (tok_addr, ev_blk)
+                    (buys_at if side == "BUY" else sells_at)[key].add(w_addr)
+                if not by_token:
+                    continue
+                positions: list[CalcPosition] = []
+                wallet_buy_vol = 0.0
+                wallet_unmatched_sell = 0.0
+                for token, evs in by_token.items():
+                    cur_price = current_prices.get(token) or lookup.last_price(token)
+                    detail = build_positions_detailed(
+                        w_addr, token, evs,
+                        current_price_usd=cur_price,
+                        price_lookup=None, dip_window_blocks=window_blocks,
+                    )
+                    positions.extend(detail.positions)
+                    wallet_buy_vol += detail.buy_vol_usd
+                    wallet_unmatched_sell += detail.unmatched_sell_usd
+
+                # Include ALL priced wallet positions in Whale Entry Map (not only scored)
+                for p in positions:
+                    if p.entry_price_usd and p.size_usd:
+                        agg = entrants_by_token[p.token][p.wallet]
+                        agg[0] += p.size_usd
+                        agg[1] += (p.size_usd / p.entry_price_usd) if p.entry_price_usd else 0.0
+
+                meaningful_n = sum(1 for p in positions if (p.size_usd or 0) >= min_sz_req)
+                meaningful_toks = len({p.token for p in positions if (p.size_usd or 0) >= min_sz_req})
+                if meaningful_n < min_pos_req or meaningful_toks < min_tok_req:
+                    continue
+
+                attach_timing(positions, lookup, window_blocks)
+
+                # Simulate +30s copy-trade entry latency + 2% round-trip friction
+                lat30_by_pos: dict[int, float] = {}
+                for p in positions:
+                    if p.status != "closed":
+                        continue
+                    size = p.size_usd or 0.0
+                    exit_px = p.exit_price_usd or 0.0
+                    p_lat = lookup.price_at_ts(
+                        p.token, _dt_epoch(p.entry_ts) + lat_sec, max_gap_seconds=MAX_PRICE_GAP_SECONDS
+                    )
+                    if p_lat and p_lat > 0 and p.entry_price_usd and p.entry_price_usd > 0 and exit_px > 0:
+                        eff_entry = max(p_lat, p.entry_price_usd)
+                        shares = size / eff_entry
+                        proc = shares * exit_px
+                        lat30_by_pos[id(p)] = proc - size - rt_friction * (size + proc)
+                    else:
+                        proc = size + (p.pnl_usd or 0.0)
+                        lat30_by_pos[id(p)] = (p.pnl_usd or 0.0) - rt_friction * (size + max(proc, 0.0))
+
+                metrics = compute_metrics(
+                    positions, self.weights_cfg,
+                    lat30_pnl_by_pos=lat30_by_pos,
+                    buy_vol_usd=wallet_buy_vol,
+                    unmatched_sell_usd=wallet_unmatched_sell,
+                )
+                filters = apply_filters(
+                    metrics, positions, [e for evs in by_token.values() for e in evs],
+                    self.weights_cfg, first_block_by_token,
+                )
+                if filters.excluded:
+                    excluded += 1
+                    continue
+                wallet_tokens[w_addr] = set(by_token.keys())
+                min_pnl = float(thresh_cfg.get("min_realized_pnl_usd", 50.0))
+                if (metrics.total_realized_pnl_usd or 0) < min_pnl:
+                    excluded += 1
+                    continue
+                evaluate_elite_edge(
+                    metrics, filters.flags, db_tags.get(w_addr), self.weights_cfg,
+                )
+                score = composite_score(metrics, self.weights_cfg) if metrics else 0.0
+                scored.append((w_addr, metrics, positions, score, filters.flags, None))
+
+            done_cnt = min(b_start + BATCH_W, len(wallet_addrs))
+            if done_cnt % 40000 == 0 or done_cnt == len(wallet_addrs):
+                jlog(log, logging.INFO, "analyze progress",
+                     done=done_cnt, total=len(wallet_addrs), scored=len(scored))
 
         # wash-pair detection (subagent-audit finding): two wallets repeatedly
         # on opposite sides of the same token in the same block
@@ -800,15 +922,7 @@ class Pipeline:
         # Whale Entry Map per token (conviction rule) from all entrants' VWAPs
         try:
             from src.analyze.whale_map import Entrant, compute_whale_entry_map
-            import json as _json
 
-            entrants_by_token: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(lambda: [0.0, 0.0]))
-            for _w, _m, positions, _s, _f, _c in scored:
-                for p in positions:
-                    if p.entry_price_usd and p.size_usd:
-                        agg = entrants_by_token[p.token][p.wallet]
-                        agg[0] += p.size_usd
-                        agg[1] += (p.size_usd / p.entry_price_usd) if p.entry_price_usd else 0.0
             whale_maps = {}
             for tok, wallets_agg in entrants_by_token.items():
                 cur = lookup.last_price(tok)
@@ -859,7 +973,25 @@ class Pipeline:
                  before=before, shipped=len(ranked))
 
         await self._persist_scores(session, ranked, replace=persist_replace)
-        await _commit_locked(session)
+        await _commit_locked(
+            session,
+            reapply=lambda: self._persist_scores(session, ranked, replace=persist_replace),
+        )
+
+        # Free multi-GB price series and scoring dicts before classify_all_wallets
+        # to prevent OOM on 8 GB VPS instances.
+        scored_count = len(scored)
+        series_by_pool.clear()
+        service._series_cache.clear()
+        first_block_by_token.clear()
+        buys_at.clear()
+        sells_at.clear()
+        wallet_tokens.clear()
+        db_tags.clear()
+        scored.clear()
+        entrants_by_token.clear()
+        import gc as _gc
+        _gc.collect()
 
         if do_export:
             # --- wallet classification (docs/WALLET_TAXONOMY.md): assign
@@ -876,20 +1008,23 @@ class Pipeline:
             except Exception as e:
                 jlog(log, logging.WARNING, "wallet classification failed",
                      error=str(e)[:200])
-            # on-chain verification verdicts (scripts/reverify_tags.py) override
-            # classifier output so proven wallets keep their corrected category
+            # on-chain verification verdicts (tag_overrides.json) override BOTH
+            # wallet_labels table and results/wallet_labels.json.
             try:
-                from src.analyze.tag_overrides import apply_to_labels_file
+                from src.analyze.tag_overrides import apply_overrides_to_db, apply_to_labels_file
 
+                n_db_ovr = await apply_overrides_to_db(session)
+                if n_db_ovr:
+                    await _commit_locked(session)
                 n_ovr = apply_to_labels_file()
-                if n_ovr:
+                if n_ovr or n_db_ovr:
                     jlog(log, logging.INFO, "on-chain tag overrides applied",
-                         wallets=n_ovr)
+                         wallets=n_ovr, db_wallets=n_db_ovr)
             except Exception as e:
                 jlog(log, logging.WARNING, "tag overrides failed",
                      error=str(e)[:160])
             counts = await self._db_counts(session)
-            counts.update({"wallets_scored": len(scored), "wallets_excluded": excluded})
+            counts.update({"wallets_scored": scored_count, "wallets_excluded": excluded})
             counts.update({k: v for k, v in cls_counts.items() if isinstance(v, int)})
             export_results(ranked, symbols, counts, started)
             if do_push and settings.auto_push_results and settings.github_token:
@@ -900,8 +1035,8 @@ class Pipeline:
         return ranked
 
     async def _rederive_trade(self, wallet: str, pos) -> float | None:
-        """R2 re-derivation: recompute a position's return multiple from RAW
-        Blockscout legs (fresh request, not our DB) + series prices."""
+        """R2 re-derivation: recompute return multiple from fresh explorer
+        transfers + RPC Swap receipt logs + series prices."""
         from src.enrich.tx_fetcher import _parse_amount
 
         wallet = wallet.lower()
@@ -910,32 +1045,62 @@ class Pipeline:
             return None
         items = await self.blockscout.address_token_transfers(wallet, 12, token_filter=pos.token)
         dec = (self._decimals or {}).get(pos.token, 18)
+        v4_topic = v4_swap_topic0().lower()
+        swap_topics = {V3_SWAP_TOPIC0.lower(), v4_topic}
+        tx_swap_cache: dict[str, bool] = {}
 
-        def net_units_at(block: int, tol: int = 10) -> float:
+        async def _is_swap_tx(tx_hash: str) -> bool:
+            if not tx_hash:
+                return False
+            if tx_hash in tx_swap_cache:
+                return tx_swap_cache[tx_hash]
+            ok = False
+            try:
+                receipt = await self.rpc.call("eth_getTransactionReceipt", [tx_hash])
+                for lg in (receipt or {}).get("logs", []):
+                    topics = lg.get("topics") or []
+                    if topics and topics[0].lower() in swap_topics:
+                        ok = True
+                        break
+            except Exception:
+                ok = False
+            tx_swap_cache[tx_hash] = ok
+            return ok
+
+        async def net_units_at(target_blocks: list[int], tol: int = 10) -> float:
             units = 0.0
             for it in items:
                 bn = int(it.get("block_number") or 0)
-                if abs(bn - block) > tol:
+                if not any(abs(bn - b) <= tol for b in target_blocks):
                     continue
                 src = ((it.get("from") or {}).get("hash") or "").lower()
                 dst = ((it.get("to") or {}).get("hash") or "").lower()
+                if dst != wallet and src != wallet:
+                    continue
+                if not ((dst == wallet and src in cps) or (src == wallet and dst in cps)):
+                    tx_hash = (it.get("transaction_hash") or "").lower()
+                    if not await _is_swap_tx(tx_hash):
+                        continue
                 amt = _parse_amount((it.get("total") or {}).get("value") or it.get("value")) or 0.0
-                if dst == wallet and src in cps:
+                if dst == wallet:
                     units += amt
-                elif src == wallet and dst in cps:
+                else:
                     units -= amt
             return abs(units) / (10 ** dec) if units else 0.0
 
-        entry_amt = net_units_at(pos.entry_block)
-        exit_amt = net_units_at(pos.exit_block) if pos.exit_block else 0.0
+        entry_blks = list(getattr(pos, "entry_blocks", None) or [])
+        if pos.entry_block and pos.entry_block not in entry_blks:
+            entry_blks.append(pos.entry_block)
+        entry_amt = await net_units_at(entry_blks) if entry_blks else 0.0
+        exit_amt = await net_units_at([pos.exit_block]) if pos.exit_block else 0.0
         if entry_amt <= 0 or exit_amt <= 0:
             return None
         svc = self._verify_service
-        pe = await svc.price_at(pos.token, pos.entry_block)
-        px = await svc.price_at(pos.token, pos.exit_block)
+        pe = await svc.price_at(pos.token, pos.entry_block, at_ts=getattr(pos, "entry_ts", None))
+        px = await svc.price_at(pos.token, pos.exit_block, at_ts=getattr(pos, "exit_ts", None))
         if not pe or not px:
             return None
-        return (exit_amt * px) / (entry_amt * pe)
+        return px / pe
 
     async def _persist_scores(self, session: AsyncSession, ranked,
                               replace: bool = True) -> None:
@@ -971,6 +1136,14 @@ class Pipeline:
         }
 
 
+def _dt_epoch(dt: datetime | None) -> float:
+    if dt is None:
+        return 0.0
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
+
+
 class _SeriesLookup(PriceWindowLookup):
     """Sync view over per-pool price series for percentile + valuation math."""
 
@@ -978,33 +1151,74 @@ class _SeriesLookup(PriceWindowLookup):
         self.series = series_by_pool
         self.token_pool = token_pool
 
-    def _blocks_prices(self, token: str) -> tuple[list[int], list[float]] | None:
+    def _blocks_prices(self, token: str) -> tuple[list[int], list[float], list[float]] | None:
         pool = self.token_pool.get(token)
-        return self.series.get(pool) if pool else None
+        if not pool or pool not in self.series:
+            return None
+        row = self.series[pool]
+        if len(row) == 2:
+            b, p = row
+            return b, [0.0] * len(b), p
+        return row
 
     def window_prices(self, token: str, block: int, window_blocks: int) -> list[float]:
         bp = self._blocks_prices(token)
         if not bp:
             return []
-        blocks, prices = bp
+        blocks, _epochs, prices = bp
         lo = bisect.bisect_left(blocks, block - window_blocks)
         hi = bisect.bisect_right(blocks, block + window_blocks)
+        span = hi - lo
+        if span > 256:
+            step = max(1, span // 256)
+            return prices[lo:hi:step]
         return prices[lo:hi]
 
-    def price_at(self, token: str, block: int) -> float | None:
-        """Nearest series price at or before `block` (None if series starts later)."""
+    def price_at(
+        self,
+        token: str,
+        block: int,
+        at_ts: datetime | None = None,
+        max_gap_seconds: int = MAX_PRICE_GAP_SECONDS,
+    ) -> float | None:
+        """Nearest series price at or before `block` (None if future or stale > max_gap_seconds)."""
         bp = self._blocks_prices(token)
         if not bp:
             return None
-        blocks, prices = bp
+        blocks, epochs, prices = bp
         idx = bisect.bisect_right(blocks, block) - 1
         if idx < 0:
+            return None
+        if at_ts is not None and max_gap_seconds > 0 and epochs[idx] > 0:
+            gap = _dt_epoch(at_ts) - epochs[idx]
+            if gap < 0 or gap > max_gap_seconds:
+                return None
+        return prices[idx]
+
+    def price_at_ts(
+        self,
+        token: str,
+        target_epoch: float,
+        max_gap_seconds: int = MAX_PRICE_GAP_SECONDS,
+    ) -> float | None:
+        """Nearest series price at or after/before target epoch within max_gap_seconds (for +30s latency)."""
+        bp = self._blocks_prices(token)
+        if not bp:
+            return None
+        _blocks, epochs, prices = bp
+        if not epochs or epochs[-1] <= 0:
+            return None
+        idx = bisect.bisect_right(epochs, target_epoch) - 1
+        if idx < 0:
+            return None
+        gap = target_epoch - epochs[idx]
+        if gap < 0 or gap > max_gap_seconds:
             return None
         return prices[idx]
 
     def last_price(self, token: str) -> float | None:
         bp = self._blocks_prices(token)
-        return bp[1][-1] if bp else None
+        return bp[2][-1] if bp else None
 
     def percentile(self, value: float, window: list[float]) -> float | None:
         if not window:

@@ -40,28 +40,41 @@ def upsert_label(conn, addr, label, conf, ev, now):
 
 
 async def pool_contracts(conn, top_n: int) -> int:
+    from config.settings import settings
     from src.utils.rpc_client import EvmRpcClient
+
     now = datetime.now(timezone.utc).isoformat()
-    # kandidat: top |net| + labeled non-generalist
-    nets = {}
-    for wa, usd, side in conn.execute(
-            "select lower(wallet_address), usd_value, side from swap_events"):
-        if usd is None:
-            continue
-        nets[wa] = nets.get(wa, 0) + (usd if side == "SELL" else -usd)
-    top = [a for a, _ in sorted(nets.items(), key=lambda kv: -abs(kv[1]))[:top_n]]
+    have = {r[0].lower() for r in conn.execute(
+        "select lower(wallet_address) from wallet_labels where label='POOL_CONTRACT'")}
+
+    # 0. Auto-tag any pools/tokens/infra address present in swap_events without RPC cost
+    infra = {r[0].lower() for r in conn.execute("select address from pools") if r[0]}
+    infra |= {r[0].lower() for r in conn.execute("select address from tokens") if r[0]}
+    infra |= {settings.pool_manager.lower(), settings.weth_address.lower()}
+    swap_addrs = {r[0].lower() for r in conn.execute(
+        "select distinct lower(wallet_address) from swap_events") if r[0]}
+    n_infra = 0
+    for addr in sorted((infra & swap_addrs) - have):
+        upsert_label(conn, addr, "POOL_CONTRACT", 0.99,
+                     {"source": "db_infra_match"}, now)
+        have.add(addr)
+        n_infra += 1
+    if n_infra:
+        conn.commit()
+        print(f"auto-tagged infra POOL_CONTRACT: {n_infra}", flush=True)
+
+    # 1. Kandidat RPC check: swap_events.usd_value is 100% NULL, rank by active swap count + labeled priority
+    top = [r[0].lower() for r in conn.execute(
+        "select lower(wallet_address), count(*) c from swap_events "
+        "group by 1 order by c desc limit ?", (top_n,))]
     labeled = [r[0].lower() for r in conn.execute(
         "select distinct lower(wallet_address) from wallet_labels "
         "where label in (" + ",".join("?" * len(PRIORITY)) + ")", PRIORITY)]
-    candidates = list(dict.fromkeys(top + labeled))
-    # buang yang sudah POOL_CONTRACT
-    have = {r[0].lower() for r in conn.execute(
-        "select wallet_address from wallet_labels where label='POOL_CONTRACT'")}
-    candidates = [a for a in candidates if a not in have]
+    candidates = [a for a in dict.fromkeys(top + labeled) if a not in have]
     print(f"pool-contract check: {len(candidates)} wallet", flush=True)
 
     cli = EvmRpcClient()
-    n_contract = 0
+    n_contract = n_infra
     try:
         CH = 100
         for i in range(0, len(candidates), CH):

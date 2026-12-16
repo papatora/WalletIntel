@@ -106,3 +106,109 @@ def apply_to_labels_file(results_dir: Path | None = None) -> int:
             json.dumps(payload, indent=1, sort_keys=False) + "\n", encoding="utf-8"
         )
     return changed
+
+
+async def apply_overrides_to_db(session, results_dir: Path | None = None) -> int:
+    """Apply `tag_overrides.json` directly to SQLite `wallet_labels` via AsyncSession."""
+    from sqlalchemy import delete, select
+    from config.settings import settings
+    from src.db.models import WalletLabel
+
+    rd = Path(results_dir) if results_dir else Path(settings.results_dir)
+    overrides = load_overrides(rd)
+    if not overrides:
+        return 0
+
+    changed = 0
+    now = datetime.now(timezone.utc)
+    for addr, ov in overrides.items():
+        if not isinstance(ov, dict):
+            continue
+        w = addr.lower()
+        remove_set = set(ov.get("remove_labels", []) or [])
+        add_list = list(ov.get("add_labels", []) or [])
+        if not remove_set and not add_list:
+            continue
+        if remove_set:
+            await session.execute(
+                delete(WalletLabel).where(
+                    WalletLabel.wallet_address == w,
+                    WalletLabel.label.in_(remove_set),
+                )
+            )
+        existing = {
+            r[0] for r in (await session.execute(
+                select(WalletLabel.label).where(WalletLabel.wallet_address == w)
+            )).all()
+        }
+        ev_map = ov.get("evidence") or {}
+        conf_map = ov.get("confidence") or {}
+        for lbl in add_list:
+            if lbl in existing:
+                continue
+            proof = dict(ev_map.get(lbl) or {})
+            proof["onchain_verified"] = True
+            proof["verified_at"] = ov.get("verified_at") or now.isoformat()
+            session.add(WalletLabel(
+                wallet_address=w,
+                label=lbl,
+                confidence=float(conf_map.get(lbl, 0.95)),
+                evidence=json.dumps(proof, default=str),
+                assigned_at=now,
+            ))
+        changed += 1
+    return changed
+
+
+def apply_overrides_to_sqlite(db_path: Path | str, results_dir: Path | None = None) -> int:
+    """Synchronous SQLite helper to apply `tag_overrides.json` into `wallet_labels`."""
+    import sqlite3
+    from config.settings import settings
+
+    rd = Path(results_dir) if results_dir else Path(settings.results_dir)
+    overrides = load_overrides(rd)
+    if not overrides:
+        return 0
+    conn = sqlite3.connect(str(db_path), timeout=60)
+    conn.execute("PRAGMA busy_timeout=60000")
+    changed = 0
+    now_iso = datetime.now(timezone.utc).isoformat()
+    try:
+        cur = conn.cursor()
+        for addr, ov in overrides.items():
+            if not isinstance(ov, dict):
+                continue
+            w = addr.lower()
+            remove_set = set(ov.get("remove_labels", []) or [])
+            add_list = list(ov.get("add_labels", []) or [])
+            if not remove_set and not add_list:
+                continue
+            if remove_set:
+                placeholders = ",".join("?" for _ in remove_set)
+                cur.execute(
+                    f"DELETE FROM wallet_labels WHERE wallet_address=? AND label IN ({placeholders})",
+                    [w, *sorted(remove_set)],
+                )
+            existing = {
+                r[0] for r in cur.execute(
+                    "SELECT label FROM wallet_labels WHERE wallet_address=?", (w,)
+                ).fetchall()
+            }
+            ev_map = ov.get("evidence") or {}
+            conf_map = ov.get("confidence") or {}
+            for lbl in add_list:
+                if lbl in existing:
+                    continue
+                proof = dict(ev_map.get(lbl) or {})
+                proof["onchain_verified"] = True
+                proof["verified_at"] = ov.get("verified_at") or now_iso
+                cur.execute(
+                    "INSERT INTO wallet_labels(wallet_address, label, confidence, evidence, assigned_at) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (w, lbl, float(conf_map.get(lbl, 0.95)), json.dumps(proof, default=str), now_iso),
+                )
+            changed += 1
+        conn.commit()
+    finally:
+        conn.close()
+    return changed

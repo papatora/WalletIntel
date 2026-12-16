@@ -40,3 +40,7 @@ nul
 
 # ZCode internal workspace
 .zcode/
+
+# Pre-audit backups and one-off delta logs
+backups/
+results/delta_run_*.log

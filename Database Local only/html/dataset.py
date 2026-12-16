@@ -139,31 +139,40 @@ def build() -> dict:
             calibrated.append([i, round(scale, 6) if scale >= 1e-6 else scale])
         if not rows:
             continue
-        series[tok] = ([r[0] for r in rows], [r[1] for r in rows])
+        series[tok] = ([r[0] for r in rows], [_epoch_ok(r[2]) or 0 for r in rows], [r[1] for r in rows])
         step = max(1, len(rows) // SPARK_POINTS)
         pick = rows[::step] + ([rows[-1]] if (len(rows) - 1) % step else [])
         pts = [[te, r[1]] for r in pick if (te := _epoch_ok(r[2])) is not None]
         if pts:
             spark[i] = pts
 
-    def price_at(tok: str, block: int):
+    def price_at(tok: str, block: int, tx_epoch: int | None = None, max_gap_s: int = 3600):
         s = series.get(tok)
         if not s:
             return None
         j = bisect.bisect_right(s[0], block) - 1
-        return s[1][j] if j >= 0 else s[1][0]
+        if j < 0:
+            return None  # no future-price fallback
+        if tx_epoch is not None and s[1][j] > 0:
+            gap = tx_epoch - s[1][j]
+            if gap < 0 or gap > max_gap_s:
+                return None
+        return s[2][j]
 
     # ---- swaps ------------------------------------------------------------
+    from collections import deque as _deque
     order = sorted(W)
     widx = {a: i for i, a in enumerate(order)}
     swaps_by_w: dict[int, list] = defaultdict(list)
+    fifo_lots: dict[tuple[int, str], _deque] = defaultdict(_deque)
+    realized_fifo: dict[int, float] = defaultdict(float)
     priced = unpriced = outliers = 0
     priced_series = priced_fallback = 0
     bad_ts = 0
     ts_min = ts_max = None
     for wa, ta, ts, block, side, amt, tx in con.execute(
         "select lower(wallet_address), lower(token_address), ts, block_num, side, token_amount, tx_hash "
-        "from swap_events order by ts"
+        "from swap_events order by block_num, ts"
     ):
         if wa not in widx:
             continue
@@ -171,25 +180,38 @@ def build() -> dict:
         if t is None:  # row kotor: tak bisa diletakkan di timeline -> skip, jangan crash
             bad_ts += 1
             continue
-        p = price_at(ta, block)
-        from_fallback = p is None
-        if from_fallback:
-            p = snap.get(ta)  # fallback: harga snapshot terakhir token (kasar, tetap "est.")
-        usd = round(amt * p, 2) if p is not None else -1
+        wi = widx[wa]
+        p = price_at(ta, block, tx_epoch=t)
+        usd = round(amt * p, 2) if (p is not None and amt is not None and amt > 0) else -1
         if usd > (liquidity.get(ta) or 1_000_000):  # bigger than the whole pool = bad price point
             usd = -1
             outliers += 1
         priced += usd >= 0
         unpriced += usd < 0
-        if usd >= 0:  # provenance dihitung dari hasil akhir: outlier tetap tak berharga
-            if from_fallback:
-                priced_fallback += 1
+        if usd >= 0 and p is not None:
+            priced_series += 1
+            if str(side).upper() == "BUY":
+                fifo_lots[(wi, ta)].append([amt, p])
             else:
-                priced_series += 1
+                rem = amt
+                lots = fifo_lots[(wi, ta)]
+                cost_basis = 0.0
+                matched = 0.0
+                while rem > 1e-9 and lots:
+                    lot = lots[0]
+                    take = min(rem, lot[0])
+                    cost_basis += take * lot[1]
+                    matched += take
+                    lot[0] -= take
+                    rem -= take
+                    if lot[0] <= 1e-9:
+                        lots.popleft()
+                if matched > 1e-9:
+                    realized_fifo[wi] += matched * p - cost_basis
         ts_min = t if ts_min is None else min(ts_min, t)
         ts_max = t if ts_max is None else max(ts_max, t)
-        swaps_by_w[widx[wa]].append(
-            [tk(ta), t, 1 if side.upper() == "SELL" else 0, usd, tx, 1 if (usd >= 0 and from_fallback) else 0])
+        swaps_by_w[wi].append(
+            [tk(ta), t, 1 if side.upper() == "SELL" else 0, usd, tx, 0])
 
     # ---- scores / verification ---------------------------------------------
     scores: dict[str, dict] = {}
@@ -244,7 +266,7 @@ def build() -> dict:
         gaps = [b - a for a, b in zip(tss, tss[1:]) if b >= a]
         med_gap = _stats.median(gaps) if gaps else 10 ** 9
         toks = {e[0] for e in wl}
-        net = sum(e[3] if e[2] == 1 else -e[3] for e in wl if e[3] >= 0)
+        net = realized_fifo.get(wi, 0.0)
         early_buys = sum(1 for e in wl if e[2] == 0 and e[1] - first_ts.get(e[0], e[1]) <= 120)
         botlike = med_gap <= 20 and len(wl) >= 150
         labs = []

@@ -46,6 +46,10 @@ def setup_logging(level: str = "INFO") -> None:
     )
     file_handler.setFormatter(JsonFormatter())
     root.addHandler(file_handler)
+
+    # Silence verbose HTTP client info logs (prevents GB log bloat & API key URLs in logs)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
     _CONFIGURED = True
 
 

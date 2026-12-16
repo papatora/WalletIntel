@@ -1,0 +1,3591 @@
+{
+  "generated_at": "2026-12-13T16:56:36.615636+00:00",
+  "env": "vps",
+  "checked_count": 120,
+  "eoa_clean_count": 23,
+  "contract_count": 6,
+  "sybil_cluster_count": 0,
+  "overrides_updated": 6,
+  "wallets": [
+    {
+      "wallet": "0x93764f433f1eff622f9b7649272e14c5780a929d",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "tx_hash": "0xea48f6bd7ed5f9e776cd7d49d87f078566d5e59ed8782066201e9bc1d26408f3",
+        "block": 2079235,
+        "eth_amount": 0.004721
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.2912,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": -1895.8,
+      "no_top1_pnl_usd": -3053.28,
+      "lat30_pnl_usd": -5744.5,
+      "lat30_no_top1_pnl_usd": -6118.64,
+      "wilson_lcb": 0.4648,
+      "profit_factor": 0.5103,
+      "closed_positions": 13,
+      "distinct_tokens": 6,
+      "median_hold_min": 1294.27,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x6c744c2d5378cad07d85cdea7000ef45ba32c2f6",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x503d506e3cea1ecd7dd8a0a3bb7ec621499041bd",
+        "tx_hash": "0xd51ea37d91c61a340dcc0609f08318d44e400485200048e2d671de2121aba5c8",
+        "block": 130926226,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3683,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 58004.46,
+      "no_top1_pnl_usd": 21217.09,
+      "lat30_pnl_usd": 417520.36,
+      "lat30_no_top1_pnl_usd": 253137.72,
+      "wilson_lcb": 0.5835,
+      "profit_factor": 2.8559,
+      "closed_positions": 125,
+      "distinct_tokens": 35,
+      "median_hold_min": 15.04,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xa7a8e8b2cb8e7660e174047c77012a4d9f7a2cd0",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xd609f5564c1ffc9f1d9ed1cf21d3ea7753d14e2e",
+        "tx_hash": "0x3ae92ba8cdccf2af9b5e7266c01f76aaf61df462231ab3c90c6f0f8e6b303193",
+        "block": 129619083,
+        "eth_amount": 6e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3971,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 72224.85,
+      "no_top1_pnl_usd": 35510.81,
+      "lat30_pnl_usd": 381646.25,
+      "lat30_no_top1_pnl_usd": 241173.95,
+      "wilson_lcb": 0.5474,
+      "profit_factor": 4.2573,
+      "closed_positions": 124,
+      "distinct_tokens": 35,
+      "median_hold_min": 10.63,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xe129d1a853f902d9f18d36177cda8f6e6897527b",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xfc7e1eb72f8f535c89344e21b284503fb0e49d61",
+        "tx_hash": "0xa1b6342c1f5e37db2d8c663c3f1c9741fb44d85c38caa0b60e0ea4a2cd32e2af",
+        "block": 129532116,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4232,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 116668.19,
+      "no_top1_pnl_usd": 57366.41,
+      "lat30_pnl_usd": 478615.3,
+      "lat30_no_top1_pnl_usd": 231033.81,
+      "wilson_lcb": 0.642,
+      "profit_factor": 4.8634,
+      "closed_positions": 156,
+      "distinct_tokens": 35,
+      "median_hold_min": 14.2,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x38b6bfe705b84ff32832527f9ddcefa620c01120",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x250655f58625840cb3fd9f686b5c02e671313e28",
+        "tx_hash": "0xba27859ef306f9647bf997ea6058b9ed6edeec4f52d3ecdd2b3e4fbd64c842f3",
+        "block": 129527499,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.5686,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 66926.84,
+      "no_top1_pnl_usd": 41847.95,
+      "lat30_pnl_usd": 827692.64,
+      "lat30_no_top1_pnl_usd": 225155.14,
+      "wilson_lcb": 0.5287,
+      "profit_factor": 3.8969,
+      "closed_positions": 121,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.37,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x2b0e5a7c642842ffa7ef182556b3a930912c8ad9",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x0e56357308c5bbb68a1a3ded7dcde77c94ef4270",
+        "tx_hash": "0xf5b1dc0c1e3711ee8c2bbdc90d6884da9dc69320d57d3df37e3cc9ddd0e082f7",
+        "block": 130788805,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3614,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 129086.96,
+      "no_top1_pnl_usd": 48973.88,
+      "lat30_pnl_usd": 638008.2,
+      "lat30_no_top1_pnl_usd": 221184.38,
+      "wilson_lcb": 0.5494,
+      "profit_factor": 6.2845,
+      "closed_positions": 127,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.31,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x5179bf1b25fa07313d5eb42cee579d030c3bacdf",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xd41113af81fa08837cb6b064c6001c27156471eb",
+        "tx_hash": "0x97cba881904f432ac145a5fde0ae15f268ab3a98fdc54e13b638a8e06f36ae6b",
+        "block": 130854772,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4215,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 101108.66,
+      "no_top1_pnl_usd": 49692.92,
+      "lat30_pnl_usd": 470642.71,
+      "lat30_no_top1_pnl_usd": 204849.88,
+      "wilson_lcb": 0.5681,
+      "profit_factor": 5.5098,
+      "closed_positions": 163,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.03,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x75e71b487f6e4782b6c54e29aefe89f3dd5841c5",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x6b2b05486d7843363d20e359c9ead788befafb1d",
+        "tx_hash": "0xf45b774a672ea842872f6ae5d3a1c58ba8f770ab72620b1a8d09224369712f8a",
+        "block": 131572184,
+        "eth_amount": 1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.5657,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 124007.55,
+      "no_top1_pnl_usd": 65130.09,
+      "lat30_pnl_usd": 603974.52,
+      "lat30_no_top1_pnl_usd": 203229.91,
+      "wilson_lcb": 0.5605,
+      "profit_factor": 6.0651,
+      "closed_positions": 123,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.13,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xd21367b41e54a45f8d61ab57f77857581d843318",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x6aa9cc518f06691822678cf8ea95297632e4749f",
+        "tx_hash": "0x8b64c93496a0be158e5b330c461b9e6015bbbf81ceaaf077108a0bf4020b9f5b",
+        "block": 130865861,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4471,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 85472.42,
+      "no_top1_pnl_usd": 44997.14,
+      "lat30_pnl_usd": 377727.56,
+      "lat30_no_top1_pnl_usd": 196411.0,
+      "wilson_lcb": 0.5785,
+      "profit_factor": 3.8702,
+      "closed_positions": 113,
+      "distinct_tokens": 34,
+      "median_hold_min": 14.92,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x72de7afabea47f750f02949df48001989531e6a2",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf5fc4101a293116d8cf5f4356f3d7ca7bde33ad0",
+        "tx_hash": "0xb26e11f32968c5b70bbc6af63128c07948361bb0499a75ea9a0bf8dcf0a36d99",
+        "block": 129949980,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.377,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 65906.49,
+      "no_top1_pnl_usd": 33575.94,
+      "lat30_pnl_usd": 364590.21,
+      "lat30_no_top1_pnl_usd": 190677.85,
+      "wilson_lcb": 0.5435,
+      "profit_factor": 3.4348,
+      "closed_positions": 130,
+      "distinct_tokens": 35,
+      "median_hold_min": 13.8,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x7acd61c3f8fb2c1be52223d637299db37368bf97",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x69f17ed35cdbb2913b851fa3ff65254ff20c9015",
+        "tx_hash": "0xb74eaf013af2c7e7a5727ef8162779f961db718198c18081e76c11c985eaa3b5",
+        "block": 129953388,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3714,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 54035.84,
+      "no_top1_pnl_usd": 23365.58,
+      "lat30_pnl_usd": 290195.64,
+      "lat30_no_top1_pnl_usd": 179778.81,
+      "wilson_lcb": 0.5915,
+      "profit_factor": 2.6468,
+      "closed_positions": 141,
+      "distinct_tokens": 36,
+      "median_hold_min": 15.73,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xf5b15c79378d8666e1bc9760b33fb330aef34bb7",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x46f617b2dd352fbd213bb6f93271cf68a2c801c0",
+        "tx_hash": "0xfb7dc12590c8c51d5274f72467e7296474a28c9ab9159abb2a1976dd41bcaea1",
+        "block": 131016689,
+        "eth_amount": 6e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.5381,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 116887.86,
+      "no_top1_pnl_usd": 61090.22,
+      "lat30_pnl_usd": 764730.17,
+      "lat30_no_top1_pnl_usd": 171666.99,
+      "wilson_lcb": 0.5513,
+      "profit_factor": 6.6817,
+      "closed_positions": 130,
+      "distinct_tokens": 33,
+      "median_hold_min": 13.97,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x10e6acab8ec259f3f1b00e62c7478cf8043ec849",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xba6f995f218d8d7be5c449c795565970db6c459c",
+        "tx_hash": "0x2864858b620be3e53fad0155782ee8b175fe379b22c23d8bc2cfdf89f6d4cced",
+        "block": 130865664,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3819,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 142625.86,
+      "no_top1_pnl_usd": 81107.85,
+      "lat30_pnl_usd": 297155.16,
+      "lat30_no_top1_pnl_usd": 135038.54,
+      "wilson_lcb": 0.5889,
+      "profit_factor": 5.3297,
+      "closed_positions": 148,
+      "distinct_tokens": 35,
+      "median_hold_min": 14.2,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x3a64357f5ba4f0edd1f4f64f3d0d9e902cf14933",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xd8cde6ad08ae0851060da6e39dff23027f6a86cf",
+        "tx_hash": "0x794573ec09d0e089ad1cd64e3db5a66cd59ec7914bcaae2b9586f6612cdc0612",
+        "block": 130074232,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3819,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 79819.75,
+      "no_top1_pnl_usd": 3587.89,
+      "lat30_pnl_usd": 328285.91,
+      "lat30_no_top1_pnl_usd": 134827.17,
+      "wilson_lcb": 0.4588,
+      "profit_factor": 3.5404,
+      "closed_positions": 128,
+      "distinct_tokens": 35,
+      "median_hold_min": 9.22,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x33c1b0919b5371f9ef92359c2a14844c822a5822",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x48cd9b72ab19ffda15a0eec253fc06dc638adb18",
+        "tx_hash": "0xe01499acf2195a0ebda331755099e89aac775a1f6dcb01f36767007a55366c68",
+        "block": 130899581,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.5157,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 92281.39,
+      "no_top1_pnl_usd": 43736.44,
+      "lat30_pnl_usd": 310896.04,
+      "lat30_no_top1_pnl_usd": 127138.29,
+      "wilson_lcb": 0.5879,
+      "profit_factor": 4.4043,
+      "closed_positions": 145,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.14,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x4f17a07fac7540ff8fa532a2539b8ef85bbbec07",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x795d020dc14ee637fc97603043718c32ff8a3886",
+        "tx_hash": "0x70a140c65aade438cb95dba6c94035d8c98548d47ce306f6ba92ae2e5e98bb14",
+        "block": 130035492,
+        "eth_amount": 1.2e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3515,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 93171.35,
+      "no_top1_pnl_usd": 33944.02,
+      "lat30_pnl_usd": 228563.68,
+      "lat30_no_top1_pnl_usd": 122623.47,
+      "wilson_lcb": 0.4926,
+      "profit_factor": 4.2528,
+      "closed_positions": 133,
+      "distinct_tokens": 34,
+      "median_hold_min": 11.38,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xc62b30c1b083688f6048546a9a41e80edd3c9f5e",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xbbee674f574f9ee67c6b4fa8f0f6819bab713b65",
+        "tx_hash": "0xdb3f3f8e2b7b3a863dae935e382170f0084dee40d3aad94515a290101a8d7516",
+        "block": 129468992,
+        "eth_amount": 1.2e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3911,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 42769.71,
+      "no_top1_pnl_usd": 23106.32,
+      "lat30_pnl_usd": 313330.12,
+      "lat30_no_top1_pnl_usd": 122197.33,
+      "wilson_lcb": 0.5414,
+      "profit_factor": 2.3536,
+      "closed_positions": 160,
+      "distinct_tokens": 36,
+      "median_hold_min": 10.95,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xc1174c0dbbf171d44b3938b6aabf5fef08351810",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x54fd820ca52fcc52c24a245e086503c8d6d29f22",
+        "tx_hash": "0x99553784077549f52aa6c745121727a89ab6636c6c9552a63455c0b7a3f97920",
+        "block": 130361545,
+        "eth_amount": 6e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4994,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 59258.19,
+      "no_top1_pnl_usd": 41985.79,
+      "lat30_pnl_usd": 206160.6,
+      "lat30_no_top1_pnl_usd": 107363.34,
+      "wilson_lcb": 0.567,
+      "profit_factor": 3.326,
+      "closed_positions": 130,
+      "distinct_tokens": 34,
+      "median_hold_min": 17.8,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x3eb380474ff1eb6f85b78652f94f11c94237c89c",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x63a2af30956faab76eaf1ed011308f46aef8309b",
+        "tx_hash": "0x85e36adfd6e23b3b71f9497d7142a15531fb72344de0e475635931445fe2e2b7",
+        "block": 129970990,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3446,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 58516.68,
+      "no_top1_pnl_usd": 39193.85,
+      "lat30_pnl_usd": 173469.04,
+      "lat30_no_top1_pnl_usd": 106588.76,
+      "wilson_lcb": 0.5958,
+      "profit_factor": 2.9789,
+      "closed_positions": 148,
+      "distinct_tokens": 35,
+      "median_hold_min": 13.54,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xfea95ed34e25a41028be217978fd972bb2c1c080",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x093c3b2e5eae53d76eee6aec670aa641a98f9974",
+        "tx_hash": "0x96df9de4523c65531198225ba3ea9391b8807c350f263568a3d438902b6484d1",
+        "block": 130783460,
+        "eth_amount": 8e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.5739,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 45210.14,
+      "no_top1_pnl_usd": 22470.04,
+      "lat30_pnl_usd": 340153.8,
+      "lat30_no_top1_pnl_usd": 103524.6,
+      "wilson_lcb": 0.5611,
+      "profit_factor": 2.5567,
+      "closed_positions": 143,
+      "distinct_tokens": 35,
+      "median_hold_min": 14.25,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xfb2104399c4b934d743cfc536076e61e3b87ce78",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x386070889d8def50d304a6401c01e2e314b3ad27",
+        "tx_hash": "0x39d8d6ddbfa577d7af01997a89fc2c97d5d3cb77a08a98b8a81382b56f07bcd5",
+        "block": 129540470,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.2985,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 62435.37,
+      "no_top1_pnl_usd": 25259.8,
+      "lat30_pnl_usd": 814500.68,
+      "lat30_no_top1_pnl_usd": 98431.56,
+      "wilson_lcb": 0.5234,
+      "profit_factor": 2.7817,
+      "closed_positions": 140,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.33,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x2a4b6a1114ec57c4c45cac00b36c1070e907ac83",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x10433ece54137f669153d9f08e3375c975e26900",
+        "tx_hash": "0xadaa38e2c1d90c4c69111a22c6d0d3f4c9b33a087c335ca00c48edbdfc901740",
+        "block": 130855407,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.5121,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 47891.99,
+      "no_top1_pnl_usd": 29554.85,
+      "lat30_pnl_usd": 149538.45,
+      "lat30_no_top1_pnl_usd": 98237.94,
+      "wilson_lcb": 0.5243,
+      "profit_factor": 2.6077,
+      "closed_positions": 138,
+      "distinct_tokens": 35,
+      "median_hold_min": 10.46,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x2ee0afc727c39b75b882fe7c7b7808be5ccf8688",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x16bf27bbc01874a07d9ee26c918e22fcab2fb852",
+        "tx_hash": "0x32cd9403030c00616912eb364773f52e7385dc27f0fdba2637552221cbdbc10c",
+        "block": 130865653,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3714,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 44727.32,
+      "no_top1_pnl_usd": 4974.88,
+      "lat30_pnl_usd": 259208.95,
+      "lat30_no_top1_pnl_usd": 97613.76,
+      "wilson_lcb": 0.5001,
+      "profit_factor": 2.4024,
+      "closed_positions": 133,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.85,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x0bd31210e08f49c34df2f989efdbd4ecaf81b378",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x97d901bf01b0c7eaf46d2848d471bacdbd2a93fe",
+        "tx_hash": "0x71f9033d0c4ece97bb11d76913ad5326bb538ace20a8465e1d508d75086f9753",
+        "block": 129629004,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.3628,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 54762.24,
+      "no_top1_pnl_usd": 17790.88,
+      "lat30_pnl_usd": 395795.79,
+      "lat30_no_top1_pnl_usd": 97277.49,
+      "wilson_lcb": 0.5348,
+      "profit_factor": 2.4328,
+      "closed_positions": 146,
+      "distinct_tokens": 34,
+      "median_hold_min": 14.44,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x05531ee45284e250113be2ce4e35247f73fd7665",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x4da3be377861ea834ad9f0dd6913bd741b0129b4",
+        "tx_hash": "0x9c51ee8fa96b06da798b1b0ab7d8acb8a4142675325ef3996d2db538cfb25913",
+        "block": 131106162,
+        "eth_amount": 9e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.5051,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 101223.82,
+      "no_top1_pnl_usd": 48199.39,
+      "lat30_pnl_usd": 242307.64,
+      "lat30_no_top1_pnl_usd": 97159.3,
+      "wilson_lcb": 0.6167,
+      "profit_factor": 4.8933,
+      "closed_positions": 148,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.77,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x59121c4d5022e63e1d7f1b6841af9d47d1c08363",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x55ad466a307c83df91b3b9d9c4fcca02ee4f27d6",
+        "tx_hash": "0x87d9548f69dc8f9c67b11b80bda17cd8402a2fe58d5117e5c57edd927eb7368b",
+        "block": 129556109,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4133,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 41120.37,
+      "no_top1_pnl_usd": 25575.1,
+      "lat30_pnl_usd": 137564.49,
+      "lat30_no_top1_pnl_usd": 93737.47,
+      "wilson_lcb": 0.5157,
+      "profit_factor": 2.3769,
+      "closed_positions": 122,
+      "distinct_tokens": 35,
+      "median_hold_min": 11.87,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xcb570a729ae95154269d6df3e4fc980344254e6d",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x4b0fe015efbd1e00317d00b46b869edc5469fc90",
+        "tx_hash": "0xcb41690acceb81d101128dbb63efda43ebdc41e2b883cef4839d004d795076be",
+        "block": 130318590,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4545,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 93856.05,
+      "no_top1_pnl_usd": 44358.98,
+      "lat30_pnl_usd": 271299.6,
+      "lat30_no_top1_pnl_usd": 93152.52,
+      "wilson_lcb": 0.5769,
+      "profit_factor": 4.2927,
+      "closed_positions": 141,
+      "distinct_tokens": 34,
+      "median_hold_min": 11.51,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x3bb363317081f8610411470e289cde61c6513062",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x953ea7bc03fa3abb4717220fe015dee90b65b242",
+        "tx_hash": "0x3b078946947b51bfe188884cbe4cd14bb1586a28ecdaa0afad9612ad67079a2f",
+        "block": 129546016,
+        "eth_amount": 5e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4009,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 20279.43,
+      "no_top1_pnl_usd": 6721.88,
+      "lat30_pnl_usd": 125079.73,
+      "lat30_no_top1_pnl_usd": 90837.01,
+      "wilson_lcb": 0.5187,
+      "profit_factor": 1.6112,
+      "closed_positions": 143,
+      "distinct_tokens": 37,
+      "median_hold_min": 12.87,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xc2f20d1af072300407e4e0a75e9b3518adf32325",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x2807b7b4f607b52a4ac8a6af588ec21b3d52f535",
+        "tx_hash": "0xcb3082629286cc81f2488f1bd5408817dec64e8cef14203276b2fffde4be9d5f",
+        "block": 130437127,
+        "eth_amount": 7e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4338,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 80910.99,
+      "no_top1_pnl_usd": 55798.31,
+      "lat30_pnl_usd": 183880.72,
+      "lat30_no_top1_pnl_usd": 88783.31,
+      "wilson_lcb": 0.6465,
+      "profit_factor": 4.3122,
+      "closed_positions": 155,
+      "distinct_tokens": 35,
+      "median_hold_min": 17.47,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x393298b596ca35e33e99b90dabc64f01a555b7af",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x19f8b9c25369d201c4a9d470db0619c4643e28b2",
+        "tx_hash": "0x3f0fa2658ced53c5ac4e8f0987836d31ae4cd722e064129f2b8c366d0d8ac9d6",
+        "block": 129944448,
+        "eth_amount": 6e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "http_403"
+      },
+      "unmatched_sell_ratio": 0.4058,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 96702.52,
+      "no_top1_pnl_usd": 14179.05,
+      "lat30_pnl_usd": 357529.91,
+      "lat30_no_top1_pnl_usd": 88667.71,
+      "wilson_lcb": 0.474,
+      "profit_factor": 3.9913,
+      "closed_positions": 132,
+      "distinct_tokens": 36,
+      "median_hold_min": 11.33,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xba29a2d4e2823081e6d385198b71309fa40d0d60",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x19805833215bfdc718887d3141ddffa97a57364f",
+        "tx_hash": "0x4c457d3407912fb69dea38236a8cab9467501a18b8e85c255ecca5ce01109612",
+        "block": 131005924,
+        "eth_amount": 9e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4422,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 50810.07,
+      "no_top1_pnl_usd": 33366.45,
+      "lat30_pnl_usd": 141433.35,
+      "lat30_no_top1_pnl_usd": 87828.67,
+      "wilson_lcb": 0.5451,
+      "profit_factor": 2.7895,
+      "closed_positions": 140,
+      "distinct_tokens": 34,
+      "median_hold_min": 14.53,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xe78f0348cfa6e5abc352e644d6a1bd742be2ac55",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x496dadac4f8d55c2df70247adede0e82b00cac87",
+        "tx_hash": "0x12056df250906974e8b1f31acd552676d2b851bc569466d8715213a7e14f8dee",
+        "block": 130865560,
+        "eth_amount": 1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3764,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 68769.12,
+      "no_top1_pnl_usd": 8616.53,
+      "lat30_pnl_usd": 300177.12,
+      "lat30_no_top1_pnl_usd": 86572.74,
+      "wilson_lcb": 0.5054,
+      "profit_factor": 2.7518,
+      "closed_positions": 128,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.41,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x3a105eed8ea92791b41546c26309b1131169fcf1",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x13bdf15bd6c22786597a8761592451bc1eee2856",
+        "tx_hash": "0x9c87ca611e7ebfbc0bd510737df54fbd5c1335d4a8d1a1b1baba78d3b79b12e9",
+        "block": 130989171,
+        "eth_amount": 7e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.5073,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 99895.79,
+      "no_top1_pnl_usd": 22793.63,
+      "lat30_pnl_usd": 347404.7,
+      "lat30_no_top1_pnl_usd": 84434.56,
+      "wilson_lcb": 0.4987,
+      "profit_factor": 4.0442,
+      "closed_positions": 154,
+      "distinct_tokens": 35,
+      "median_hold_min": 9.57,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xd5e622c55406bb888fcaf908a896f1cc88b8739e",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xc6e2319c80d3d2802ee9da7550279c4ea3b956bf",
+        "tx_hash": "0xb24c68b52fc31e66fb18311d6af51282d15fd6aabb4c230cdda5281526bd8896",
+        "block": 129527030,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4197,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 107435.47,
+      "no_top1_pnl_usd": 39848.94,
+      "lat30_pnl_usd": 462285.12,
+      "lat30_no_top1_pnl_usd": 82199.75,
+      "wilson_lcb": 0.4996,
+      "profit_factor": 4.5748,
+      "closed_positions": 135,
+      "distinct_tokens": 34,
+      "median_hold_min": 10.87,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xdfa06011d243bf66a4eddd610499dbe99293626a",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xc912f85a08e8ea13edc61ce1b0e899bff7901648",
+        "tx_hash": "0x8288c254761a93f37c504ed97b38544f3be2d8cf2d3fc72d56b5b6f812542df6",
+        "block": 129473627,
+        "eth_amount": 9e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3587,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 41405.64,
+      "no_top1_pnl_usd": 12771.11,
+      "lat30_pnl_usd": 200662.05,
+      "lat30_no_top1_pnl_usd": 80928.99,
+      "wilson_lcb": 0.5741,
+      "profit_factor": 2.1693,
+      "closed_positions": 140,
+      "distinct_tokens": 37,
+      "median_hold_min": 14.5,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xe83c2a947b89ec11b4bd3ba4562540418849b7d5",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x2f523c950a1948fcbc87ecb476386a8187bd3969",
+        "tx_hash": "0xfd7ff87c04d0f60e292e1547d8658c0e00a06a5f55fce4d807b7e3a6d52ec6a9",
+        "block": 130968509,
+        "eth_amount": 6e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.366,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 28284.81,
+      "no_top1_pnl_usd": 14221.02,
+      "lat30_pnl_usd": 106575.53,
+      "lat30_no_top1_pnl_usd": 79933.03,
+      "wilson_lcb": 0.4707,
+      "profit_factor": 2.0748,
+      "closed_positions": 123,
+      "distinct_tokens": 36,
+      "median_hold_min": 7.69,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x0eea53978e1a0eaba1908529e0f8b255c61bba75",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3701,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 72925.95,
+      "no_top1_pnl_usd": 14829.45,
+      "lat30_pnl_usd": 456344.55,
+      "lat30_no_top1_pnl_usd": 78640.55,
+      "wilson_lcb": 0.5536,
+      "profit_factor": 3.3878,
+      "closed_positions": 138,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.34,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xa5c2e6dc3d1d938f00a537f9f018fae7b1916ded",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x447f08688879881526b844ce2c1fbe35a5ef2996",
+        "tx_hash": "0xc96093badbc77c5d56786ae8beef4ef33282b739a33d8652192b3613ca867a36",
+        "block": 129967700,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.5333,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 43753.09,
+      "no_top1_pnl_usd": 14096.1,
+      "lat30_pnl_usd": 155963.97,
+      "lat30_no_top1_pnl_usd": 76787.04,
+      "wilson_lcb": 0.4914,
+      "profit_factor": 2.4652,
+      "closed_positions": 139,
+      "distinct_tokens": 34,
+      "median_hold_min": 11.62,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x0e46c79ca3638ab99ea085216e96a51e34a09e8e",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x8cafa62edd82c5c9199d7347e4c636d2505892cb",
+        "tx_hash": "0x935e697b78ee4445eaf4b052596735f1ca5430370e0821db0fee699c848ee960",
+        "block": 130034133,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3907,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 112018.34,
+      "no_top1_pnl_usd": 30950.64,
+      "lat30_pnl_usd": 374202.87,
+      "lat30_no_top1_pnl_usd": 76531.13,
+      "wilson_lcb": 0.5681,
+      "profit_factor": 4.3492,
+      "closed_positions": 153,
+      "distinct_tokens": 34,
+      "median_hold_min": 10.15,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x4b4fc5f47114488e1b669bb28e8e9ebf8ea913ee",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x042ad2708fed50c7917d178fa9ef26cacf0224f8",
+        "tx_hash": "0x9d2a6177e79fad5e4a25f8600c80736ee6b963ee128ba4d00bfcabb286ecbf7b",
+        "block": 131020267,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3915,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 42544.51,
+      "no_top1_pnl_usd": 27823.43,
+      "lat30_pnl_usd": 98766.78,
+      "lat30_no_top1_pnl_usd": 71751.9,
+      "wilson_lcb": 0.5148,
+      "profit_factor": 2.7461,
+      "closed_positions": 144,
+      "distinct_tokens": 34,
+      "median_hold_min": 7.6,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x00bf21233e751cf4d283a7f5c3b53301f867a5ef",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x33b647816b32d1830391017f0166218fe4d14847",
+        "tx_hash": "0xd18f33a9411775057e8805dd2d8faab7798edfca1e99c1d4a15fe6f4209a0113",
+        "block": 129943332,
+        "eth_amount": 1e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3728,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 86825.32,
+      "no_top1_pnl_usd": 16107.81,
+      "lat30_pnl_usd": 690466.23,
+      "lat30_no_top1_pnl_usd": 69688.13,
+      "wilson_lcb": 0.5985,
+      "profit_factor": 3.6128,
+      "closed_positions": 130,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.26,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x54c30d259df3256be1279f8f9e95f4ab8b3e1ab6",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x6c06d2a9b1e3473667302cc7a3226fe9d3c47f42",
+        "tx_hash": "0x3bc1fc69f949072a700af8f3dad6b9949b6f83001688bc0a208d46564217cb41",
+        "block": 130909440,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4613,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 58423.0,
+      "no_top1_pnl_usd": 35177.35,
+      "lat30_pnl_usd": 205548.18,
+      "lat30_no_top1_pnl_usd": 69120.56,
+      "wilson_lcb": 0.5686,
+      "profit_factor": 2.7571,
+      "closed_positions": 128,
+      "distinct_tokens": 35,
+      "median_hold_min": 16.15,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x8556da5794d37c8d58257b7fe8960ee5d1ce6fd4",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x5547663aad3661e6793af93dafe55191e77b3e06",
+        "tx_hash": "0x7e839b821c5813dd8d9e91c4bb5c47d05b21400027e65def56caaa5c0f5738ee",
+        "block": 130866079,
+        "eth_amount": 7e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3877,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 27616.2,
+      "no_top1_pnl_usd": 13018.53,
+      "lat30_pnl_usd": 144593.94,
+      "lat30_no_top1_pnl_usd": 67521.0,
+      "wilson_lcb": 0.5906,
+      "profit_factor": 1.82,
+      "closed_positions": 138,
+      "distinct_tokens": 34,
+      "median_hold_min": 19.28,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x7310d8abc75004fdd9704a4cce53f369bb1ccd67",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x2e68066d16d4119c7d5f208394487bc28108ef04",
+        "tx_hash": "0x3089b3cd88be1e9e00011377d9b8d435b047867cd5f8bab83e79f975a347320b",
+        "block": 130789817,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4089,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 41047.5,
+      "no_top1_pnl_usd": 15413.38,
+      "lat30_pnl_usd": 194540.03,
+      "lat30_no_top1_pnl_usd": 66612.96,
+      "wilson_lcb": 0.5641,
+      "profit_factor": 2.3529,
+      "closed_positions": 154,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.67,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x4d53d0d8f286f6dba3d0853397d6071465128fa7",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x503d506e3cea1ecd7dd8a0a3bb7ec621499041bd",
+        "tx_hash": "0x715a2cfb70ecc5c2fea4fae4698fcc89897380692d75dc2762875747a1039b61",
+        "block": 130866913,
+        "eth_amount": 9e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4143,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 49686.25,
+      "no_top1_pnl_usd": 13419.78,
+      "lat30_pnl_usd": 166301.54,
+      "lat30_no_top1_pnl_usd": 66324.03,
+      "wilson_lcb": 0.5052,
+      "profit_factor": 2.4141,
+      "closed_positions": 117,
+      "distinct_tokens": 34,
+      "median_hold_min": 13.76,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x3ba851ba25efdcf1d7620d7207db3facdf063549",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xe341e2e4c3dcc89bf6dad7ec1bedffdaefa7c4c7",
+        "tx_hash": "0xac8b360240ba3a46a23cb0c1d7f1ac464ec570e6b6fd75582fa830dd5da82778",
+        "block": 130492937,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.366,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 23446.59,
+      "no_top1_pnl_usd": 7205.33,
+      "lat30_pnl_usd": 99367.21,
+      "lat30_no_top1_pnl_usd": 65292.15,
+      "wilson_lcb": 0.5686,
+      "profit_factor": 1.6996,
+      "closed_positions": 128,
+      "distinct_tokens": 36,
+      "median_hold_min": 15.03,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xad11e8f350205837e37794cb4572eb086d26397c",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x15b610733a7d28411a2c1cd20f96c3c034691e63",
+        "tx_hash": "0x25cda724e4fffe03ae76ce81f461184f0c3349fa4a489034fbe5b18c098ea02a",
+        "block": 130785940,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4447,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 29582.46,
+      "no_top1_pnl_usd": 16762.29,
+      "lat30_pnl_usd": 110046.7,
+      "lat30_no_top1_pnl_usd": 62904.37,
+      "wilson_lcb": 0.6078,
+      "profit_factor": 1.8051,
+      "closed_positions": 150,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.63,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xe86cd0ae52d1bb93707bcc77f01f79d83acd63d5",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x316f898ce4c55512a972b8a77a2f662ab81823c9",
+        "tx_hash": "0x4759886fb93d5525ac80d96dad84886ee2ebbf7bc92ff36515a792095d23d614",
+        "block": 130472095,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3255,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 24823.57,
+      "no_top1_pnl_usd": 5322.56,
+      "lat30_pnl_usd": 90967.53,
+      "lat30_no_top1_pnl_usd": 62530.62,
+      "wilson_lcb": 0.5915,
+      "profit_factor": 1.7011,
+      "closed_positions": 141,
+      "distinct_tokens": 34,
+      "median_hold_min": 14.38,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xac4dc565d144821db218222d2ef6cf7e33639c8f",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x59d61c38237f80395b40c9ea2c02c92eaae4ba15",
+        "tx_hash": "0xade6a1b575ca93507c9ee07fa1d47ac049505e24dc1c1d49f555b39a13a69e68",
+        "block": 129866459,
+        "eth_amount": 7e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3862,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 56389.04,
+      "no_top1_pnl_usd": 14366.22,
+      "lat30_pnl_usd": 181169.25,
+      "lat30_no_top1_pnl_usd": 61099.54,
+      "wilson_lcb": 0.5966,
+      "profit_factor": 2.6378,
+      "closed_positions": 151,
+      "distinct_tokens": 34,
+      "median_hold_min": 13.75,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xd5884b93db142f24cdc2555d748b1e63f261446f",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xbb6d5567d4378a13f8f7745a2078f05591260444",
+        "tx_hash": "0xe23e1b87de720fe695cd1d12ae03665e30ad1e6f6bd5d85176e73e5d684f8acc",
+        "block": 130777307,
+        "eth_amount": 5e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3876,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 101722.18,
+      "no_top1_pnl_usd": 9424.35,
+      "lat30_pnl_usd": 230675.83,
+      "lat30_no_top1_pnl_usd": 61092.28,
+      "wilson_lcb": 0.4666,
+      "profit_factor": 4.3085,
+      "closed_positions": 124,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.01,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x2652afb5c28cf03326d716538f14e3cb495d4dcf",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xa4f0ee982d76a3f69196493722d051e2cfe17e1c",
+        "tx_hash": "0xa877dbb966ffb4eda5963a878152934e9fb90a3db3657b45a9768282b9cb8fe3",
+        "block": 130785840,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.5415,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 38379.31,
+      "no_top1_pnl_usd": 13328.21,
+      "lat30_pnl_usd": 184988.46,
+      "lat30_no_top1_pnl_usd": 60926.57,
+      "wilson_lcb": 0.5731,
+      "profit_factor": 2.3314,
+      "closed_positions": 132,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.26,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x742b8f0a0edb18580d5c703539919f0bec293888",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4838,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 93395.81,
+      "no_top1_pnl_usd": 7401.4,
+      "lat30_pnl_usd": 744969.18,
+      "lat30_no_top1_pnl_usd": 60046.78,
+      "wilson_lcb": 0.5219,
+      "profit_factor": 4.2555,
+      "closed_positions": 135,
+      "distinct_tokens": 34,
+      "median_hold_min": 10.43,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x70f6f4227c477eab3aa531022733af3081892bde",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xd94cb5836ca91023bbfb125282d17d5fd0848d23",
+        "tx_hash": "0x8d1966a236b22b0c1984a37b7533a55ee4a3c4bd1c7181ef5513a47fdaa50f84",
+        "block": 130362413,
+        "eth_amount": 1.2e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3353,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 32511.06,
+      "no_top1_pnl_usd": 11912.23,
+      "lat30_pnl_usd": 225092.94,
+      "lat30_no_top1_pnl_usd": 59715.24,
+      "wilson_lcb": 0.5654,
+      "profit_factor": 1.9434,
+      "closed_positions": 152,
+      "distinct_tokens": 34,
+      "median_hold_min": 11.17,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xf31b8ec0a167bef2c285697538bd01c321d8f227",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xbe8f77093ddbc56c9a2a70255186f09fd4f6a068",
+        "tx_hash": "0xf1c7eb46069d551084840d86d7405db8008ae546c56d46edea0dccd56a9d5444",
+        "block": 129967698,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4255,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 43516.36,
+      "no_top1_pnl_usd": 11390.73,
+      "lat30_pnl_usd": 202479.18,
+      "lat30_no_top1_pnl_usd": 59414.69,
+      "wilson_lcb": 0.5249,
+      "profit_factor": 2.3276,
+      "closed_positions": 145,
+      "distinct_tokens": 36,
+      "median_hold_min": 12.38,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x66d4cb7eb3b930133fc951e630652da4ca9c6ab9",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x431476b01bd5ab81b7178dceb876d8f087b30d58",
+        "tx_hash": "0x0cb58d4a3fabdb76e87e19f9b96bb57ce313de632aabf09ebeb7c8ba2f59f9bd",
+        "block": 131023049,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3533,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 48112.13,
+      "no_top1_pnl_usd": 30038.48,
+      "lat30_pnl_usd": 93861.71,
+      "lat30_no_top1_pnl_usd": 58778.34,
+      "wilson_lcb": 0.5518,
+      "profit_factor": 2.5946,
+      "closed_positions": 135,
+      "distinct_tokens": 34,
+      "median_hold_min": 13.4,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x6bbc76cf1a616e448cbfc35375f4bc910e1dc79a",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf1aedf50aaa933c3f95ddaa17c6a71447f2c3fd4",
+        "tx_hash": "0x822677ae98d60739b8baf7fccd18b36ce6654c61cb0d5acb30ff03c97ab4a231",
+        "block": 130789514,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3897,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 71317.08,
+      "no_top1_pnl_usd": 8283.11,
+      "lat30_pnl_usd": 357318.66,
+      "lat30_no_top1_pnl_usd": 58732.24,
+      "wilson_lcb": 0.5572,
+      "profit_factor": 2.9724,
+      "closed_positions": 122,
+      "distinct_tokens": 34,
+      "median_hold_min": 13.31,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xfd4cfad1dbf558a6443fb666d70dbd9242557e3b",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x1109a79fa01717e9cc424fdc7e451f6c66f68fcf",
+        "tx_hash": "0x760bf642742eadb2f6446879d2f320604c990a77d590fb1bfd2dc2146a10c733",
+        "block": 129583043,
+        "eth_amount": 1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3985,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 25788.97,
+      "no_top1_pnl_usd": 5293.71,
+      "lat30_pnl_usd": 85330.82,
+      "lat30_no_top1_pnl_usd": 58538.43,
+      "wilson_lcb": 0.5125,
+      "profit_factor": 1.7285,
+      "closed_positions": 130,
+      "distinct_tokens": 34,
+      "median_hold_min": 13.25,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xcd891af3e9294ee00030eae45c6cab37406ae543",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x34155c367a569e66b8cd6a5684523e985c38ebee",
+        "tx_hash": "0xb979ffa06c15f922d6fdc208403cb3826c5fe0458e51ec66b4688587053cbe19",
+        "block": 130922981,
+        "eth_amount": 1e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3516,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 36134.22,
+      "no_top1_pnl_usd": 12644.23,
+      "lat30_pnl_usd": 132420.36,
+      "lat30_no_top1_pnl_usd": 56093.85,
+      "wilson_lcb": 0.5284,
+      "profit_factor": 1.9939,
+      "closed_positions": 137,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.49,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xa488dae75674c9772a2d7d32636eb87e3c411875",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x6f32d0641e7d6c3aa9af493781af79064db5920e",
+        "tx_hash": "0xa8a1729be0a513b823fd1e89909e54f684a6da3a6db471173218d9f295579ed8",
+        "block": 130055773,
+        "eth_amount": 1.2e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3687,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 23505.46,
+      "no_top1_pnl_usd": 10979.71,
+      "lat30_pnl_usd": 75315.96,
+      "lat30_no_top1_pnl_usd": 55958.64,
+      "wilson_lcb": 0.4999,
+      "profit_factor": 1.7276,
+      "closed_positions": 120,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.38,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xa3392c4aa92f70af1c490ab64b11aef32117ca54",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x926650fa4f6309728b6b2f6f6621e541ca16a1c9",
+        "tx_hash": "0x1c638c234fe34d9938f487ab3999071aff3a839168c4f51b9ea1776d510b2764",
+        "block": 130918076,
+        "eth_amount": 6e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3672,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 28151.71,
+      "no_top1_pnl_usd": 17160.46,
+      "lat30_pnl_usd": 86690.84,
+      "lat30_no_top1_pnl_usd": 54548.25,
+      "wilson_lcb": 0.5668,
+      "profit_factor": 1.9917,
+      "closed_positions": 145,
+      "distinct_tokens": 34,
+      "median_hold_min": 13.03,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xfa2ea1834375637df4a827a352ff9aeee4229d90",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x7cf34571b7abc2d03f0986863fc43b008256b95a",
+        "tx_hash": "0x4eab4e7d55710bb692b599b9ef5e0009e63ef75b14826c4a9a4f48f5bf0b255e",
+        "block": 130876955,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.5203,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 77532.17,
+      "no_top1_pnl_usd": 6865.52,
+      "lat30_pnl_usd": 457808.84,
+      "lat30_no_top1_pnl_usd": 54152.28,
+      "wilson_lcb": 0.4582,
+      "profit_factor": 3.1274,
+      "closed_positions": 110,
+      "distinct_tokens": 34,
+      "median_hold_min": 11.67,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xbd3b18d13bb6fa1a6513212e2d3f47763beb2048",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4718,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 49058.36,
+      "no_top1_pnl_usd": 18035.23,
+      "lat30_pnl_usd": 224964.21,
+      "lat30_no_top1_pnl_usd": 53813.02,
+      "wilson_lcb": 0.5973,
+      "profit_factor": 2.4453,
+      "closed_positions": 154,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.92,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x888c58bdd5c64a0e90f65a1451a989a5de2a3608",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xdb4cab8d21a24b6d3b7fa1bd829b274eb7ae8fe2",
+        "tx_hash": "0xb400482b3256e6d8e7fce9c68eb2a99a6bab8dbe9ff6547d2b8a052c8962f775",
+        "block": 130834730,
+        "eth_amount": 1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3042,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 85581.77,
+      "no_top1_pnl_usd": 19568.84,
+      "lat30_pnl_usd": 239893.61,
+      "lat30_no_top1_pnl_usd": 53621.03,
+      "wilson_lcb": 0.5915,
+      "profit_factor": 3.4478,
+      "closed_positions": 133,
+      "distinct_tokens": 33,
+      "median_hold_min": 14.34,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xa0b3795275fc1a8a58cf6cca982b2564714db7f6",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x844ce25c65538b1a5735352c5626d882d59d0e6d",
+        "tx_hash": "0x4e97529312e98c178e6ee2b5f14949ff3047fb884f1bac3b9a8c00ef26d612b8",
+        "block": 130441516,
+        "eth_amount": 1e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3938,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 24372.97,
+      "no_top1_pnl_usd": 8855.05,
+      "lat30_pnl_usd": 86943.87,
+      "lat30_no_top1_pnl_usd": 51826.58,
+      "wilson_lcb": 0.4663,
+      "profit_factor": 1.6766,
+      "closed_positions": 144,
+      "distinct_tokens": 35,
+      "median_hold_min": 10.5,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xe13ca9a32261f4335281e1931f0ad6c5c942a3af",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x54e4b07835cf9e58887a4f795d48351f8c11c7ad",
+        "tx_hash": "0xdbfdd85c4e839289b78f2ae4f78b502ddb702d934000db88639ebee67990ab04",
+        "block": 130321295,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3894,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 101406.94,
+      "no_top1_pnl_usd": 8234.1,
+      "lat30_pnl_usd": 546663.61,
+      "lat30_no_top1_pnl_usd": 49925.52,
+      "wilson_lcb": 0.6106,
+      "profit_factor": 4.1715,
+      "closed_positions": 123,
+      "distinct_tokens": 34,
+      "median_hold_min": 13.78,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x8d71e758b309f9d2ccccab125332621e7b506ac0",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x3702143c9f7a5d5ae4681869cc191a4a89fad1d2",
+        "tx_hash": "0x3eef8c7eae34ceb52867c3401ab54f2d9aa0d615b4984fb0d5380ae66231b9e6",
+        "block": 129529851,
+        "eth_amount": 9e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3464,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 86989.87,
+      "no_top1_pnl_usd": 9749.76,
+      "lat30_pnl_usd": 408254.27,
+      "lat30_no_top1_pnl_usd": 47772.36,
+      "wilson_lcb": 0.5137,
+      "profit_factor": 3.339,
+      "closed_positions": 137,
+      "distinct_tokens": 35,
+      "median_hold_min": 11.66,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xdf045d81d6b328ba335b46df84c36246e19aeb57",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x607e5e38f3b8ddd4b10761de867665a8c1c70f32",
+        "tx_hash": "0x5713d94adb931ebd6cdd704329adb087473d5b4ebec33340713d7951d229a7c8",
+        "block": 129913484,
+        "eth_amount": 5e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3549,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 24008.22,
+      "no_top1_pnl_usd": 9299.32,
+      "lat30_pnl_usd": 68854.3,
+      "lat30_no_top1_pnl_usd": 47127.95,
+      "wilson_lcb": 0.5346,
+      "profit_factor": 1.6478,
+      "closed_positions": 125,
+      "distinct_tokens": 33,
+      "median_hold_min": 10.32,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xc479e89e5e5a8ecfc6d9d2a826e6fd38f7b6a86e",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf6dace76934fd2ae07c1949af7570025e6fb65db",
+        "tx_hash": "0xa70abecaac8636b807d48cb8f8ab78756ea323778571cf6deb3fc3f0e65c3acd",
+        "block": 129932868,
+        "eth_amount": 7e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.38,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 49090.49,
+      "no_top1_pnl_usd": 8819.38,
+      "lat30_pnl_usd": 139763.33,
+      "lat30_no_top1_pnl_usd": 46927.2,
+      "wilson_lcb": 0.4826,
+      "profit_factor": 2.3047,
+      "closed_positions": 124,
+      "distinct_tokens": 34,
+      "median_hold_min": 11.8,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x02007f112f955c4dc27dedbb5581d0d8d25579a7",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x1de7551c8321933f8c3eb2dcc3615b6fa67b5f11",
+        "tx_hash": "0xaf9460c50d7e40e0b0c575f165e7316fefe646cac3e7e9259b3acd2103d67102",
+        "block": 129532793,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3926,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 74384.84,
+      "no_top1_pnl_usd": 9264.08,
+      "lat30_pnl_usd": 180704.52,
+      "lat30_no_top1_pnl_usd": 46346.02,
+      "wilson_lcb": 0.4876,
+      "profit_factor": 3.2227,
+      "closed_positions": 119,
+      "distinct_tokens": 34,
+      "median_hold_min": 14.8,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x426fb59f28dd578b5f02a504376a675222f781eb",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xb8435943a08aa888d61f91814f1d774c296adb45",
+        "tx_hash": "0x6345ef1182a263bc76939ea20042afa2cc7047b5c38b627b4fdf2fff2dea7a93",
+        "block": 130473843,
+        "eth_amount": 6e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3242,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 28256.85,
+      "no_top1_pnl_usd": 17201.49,
+      "lat30_pnl_usd": 68862.32,
+      "lat30_no_top1_pnl_usd": 45147.77,
+      "wilson_lcb": 0.6355,
+      "profit_factor": 1.7407,
+      "closed_positions": 141,
+      "distinct_tokens": 34,
+      "median_hold_min": 15.83,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xcbae370f79f5e3baf778070939c455421867d832",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x206c35275d3bdf459340745341127bde5dd3dd7a",
+        "tx_hash": "0xcdd813e7f838cba2a7a94cf9a976dd3e01cbca82b663605552983e1daa120d0d",
+        "block": 129951006,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3899,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 56203.73,
+      "no_top1_pnl_usd": 10140.28,
+      "lat30_pnl_usd": 249700.42,
+      "lat30_no_top1_pnl_usd": 44903.38,
+      "wilson_lcb": 0.4907,
+      "profit_factor": 2.6025,
+      "closed_positions": 124,
+      "distinct_tokens": 35,
+      "median_hold_min": 13.35,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xc42ee75b668f37882603510c49fd2d67dd58e06a",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x43c1f9296ef74a9d687d30db916b4154fdaa5b55",
+        "tx_hash": "0xe7e02fdbea630c1818ccd879315c5077b37d52bafd71516555bc0c0719a0e841",
+        "block": 130323960,
+        "eth_amount": 9e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.5361,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 32732.45,
+      "no_top1_pnl_usd": 11404.6,
+      "lat30_pnl_usd": 75647.19,
+      "lat30_no_top1_pnl_usd": 44330.2,
+      "wilson_lcb": 0.521,
+      "profit_factor": 1.871,
+      "closed_positions": 146,
+      "distinct_tokens": 36,
+      "median_hold_min": 11.86,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x1a9310ddc8c7e965040bc026e49124be56ecc746",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x1ac8ab1de5401c179633509b8f9184ffb079b252",
+        "tx_hash": "0x07df30f90ddd831dd9d357e5af90d0246aa3c28d3a9cec861d78267eb436c30e",
+        "block": 130865962,
+        "eth_amount": 2e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.467,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 73760.67,
+      "no_top1_pnl_usd": 10930.38,
+      "lat30_pnl_usd": 361826.19,
+      "lat30_no_top1_pnl_usd": 42388.16,
+      "wilson_lcb": 0.4776,
+      "profit_factor": 3.1898,
+      "closed_positions": 133,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.3,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xac17fe25d017d3317d228c9ee0d2801e678634b8",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x419feec41a4cf46ba127cf390fb1abb25c3e9572",
+        "tx_hash": "0xfd7a15fb424e0557209c053f6358fee08c34bccf04903ebff2cef3938b0e25a0",
+        "block": 131046853,
+        "eth_amount": 7e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.5142,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 43211.14,
+      "no_top1_pnl_usd": 9064.28,
+      "lat30_pnl_usd": 117969.77,
+      "lat30_no_top1_pnl_usd": 40747.81,
+      "wilson_lcb": 0.4734,
+      "profit_factor": 2.3362,
+      "closed_positions": 140,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.04,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xcad981744d193c66863fbf5d3a9a07f791c9c8ab",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xab174b007441de716405a0936881e9a7b1325b70",
+        "tx_hash": "0x987b6c7e6773284a9ee054dbc2c0353b0d494513c5f7650c65bffeb7eff5f870",
+        "block": 129953788,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4252,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 35578.47,
+      "no_top1_pnl_usd": 6308.97,
+      "lat30_pnl_usd": 241537.59,
+      "lat30_no_top1_pnl_usd": 40503.02,
+      "wilson_lcb": 0.5423,
+      "profit_factor": 1.9539,
+      "closed_positions": 132,
+      "distinct_tokens": 35,
+      "median_hold_min": 13.49,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xfbc18228442d01a0ce96c1870ddd99a32e16cd98",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x40e534e5038f809aed0cba4434fa0f3324fb8e10",
+        "tx_hash": "0xc87a2c49379b11c5fa3100e67741bfed27ade825e240c2452afbd61f0aa490f8",
+        "block": 129528416,
+        "eth_amount": 1.1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3733,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 42457.39,
+      "no_top1_pnl_usd": 17909.23,
+      "lat30_pnl_usd": 96987.45,
+      "lat30_no_top1_pnl_usd": 40083.78,
+      "wilson_lcb": 0.5387,
+      "profit_factor": 2.4145,
+      "closed_positions": 159,
+      "distinct_tokens": 36,
+      "median_hold_min": 8.33,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xc2b03488936964593e85d019e6fbdfc01b0bd36e",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x51ec686c8258e2987b499a9f5d4f2c7482e7d043",
+        "tx_hash": "0x567093deb9a5f264f28904dd4feac97d222e68f4340b820df828cd0c3c47c696",
+        "block": 130073806,
+        "eth_amount": 1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3755,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 42573.7,
+      "no_top1_pnl_usd": 11857.72,
+      "lat30_pnl_usd": 299412.68,
+      "lat30_no_top1_pnl_usd": 38918.56,
+      "wilson_lcb": 0.5849,
+      "profit_factor": 2.3272,
+      "closed_positions": 136,
+      "distinct_tokens": 36,
+      "median_hold_min": 14.11,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xbe7c445dd17ce4e46d2c6b7e40b1ce3dc4c5f61c",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x5c65d2c737386d489d1f27cf951644d95da807fc",
+        "tx_hash": "0xa697b43633e26fbc05c3f5eed15c99845731457568ea96afab5505a72d869e6a",
+        "block": 130441422,
+        "eth_amount": 1e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3657,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 99879.72,
+      "no_top1_pnl_usd": 5886.3,
+      "lat30_pnl_usd": 917640.22,
+      "lat30_no_top1_pnl_usd": 38327.71,
+      "wilson_lcb": 0.4855,
+      "profit_factor": 3.599,
+      "closed_positions": 156,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.96,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x77d1c211843403bb29b817a8bcdc2362e1d5f946",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xb5086ee84ed5c4d8bce7b2c3bba15d577fcff3cd",
+        "tx_hash": "0xa22e912bbdc205d1e9c40f90c8ac2d368b23ffa1e60f2069e7fbdaf54d6f1be9",
+        "block": 130074027,
+        "eth_amount": 5e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3665,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 82650.87,
+      "no_top1_pnl_usd": 13438.53,
+      "lat30_pnl_usd": 420424.96,
+      "lat30_no_top1_pnl_usd": 36045.84,
+      "wilson_lcb": 0.5202,
+      "profit_factor": 3.5466,
+      "closed_positions": 139,
+      "distinct_tokens": 35,
+      "median_hold_min": 11.95,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xc8522b093c1b2a50b355bc41fe169e5b4e793dc5",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xe8625c812c9c5df706c66497e2f5328ee9987cf7",
+        "tx_hash": "0xe608731a3767bc9f7a62eca9d8fedcbf9c88cb7ed82c90f5fa0efa8fb4a80cd5",
+        "block": 130355918,
+        "eth_amount": 5e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4167,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 33462.51,
+      "no_top1_pnl_usd": 8636.45,
+      "lat30_pnl_usd": 186102.59,
+      "lat30_no_top1_pnl_usd": 33908.35,
+      "wilson_lcb": 0.5588,
+      "profit_factor": 1.9933,
+      "closed_positions": 120,
+      "distinct_tokens": 35,
+      "median_hold_min": 13.36,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x1c9f3106b37e3ec9ae7dab6693186fe989c4a85d",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x5946592815fc7490dab1f41f6170e5efdff037d2",
+        "tx_hash": "0x13f39a9eb6c7fcf7db195afddda5e41cec8fd689c831963507a3cace0ad7f229",
+        "block": 130028817,
+        "eth_amount": 3e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3982,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 83609.02,
+      "no_top1_pnl_usd": 5013.76,
+      "lat30_pnl_usd": 886864.42,
+      "lat30_no_top1_pnl_usd": 33593.46,
+      "wilson_lcb": 0.4836,
+      "profit_factor": 3.4065,
+      "closed_positions": 118,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.43,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x44f5e849b0dd402eea2046f0832563c73ad6a166",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x989a86223fcea79ed3e672a684d23e86008eeb3a",
+        "tx_hash": "0x7f37d2b1c09e82dbe28dde6d0b4c6cd68fe76ddc44d9fc9fd4e0ec2fb4996819",
+        "block": 129552032,
+        "eth_amount": 4e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3479,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 25014.29,
+      "no_top1_pnl_usd": 9181.57,
+      "lat30_pnl_usd": 71722.39,
+      "lat30_no_top1_pnl_usd": 32645.34,
+      "wilson_lcb": 0.5609,
+      "profit_factor": 1.7349,
+      "closed_positions": 138,
+      "distinct_tokens": 35,
+      "median_hold_min": 15.92,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x4267f77ce2dad42ac8215113c4129c687893d971",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xd315c71fc9cdf0c97cef7c736b13782f5df258a7",
+        "tx_hash": "0x897c64572de3a220b966e08f191bc2b340645abdf1810c9ea7bb6e0d1eb7f01e",
+        "block": 129914830,
+        "eth_amount": 1e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4359,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 51146.4,
+      "no_top1_pnl_usd": 5134.39,
+      "lat30_pnl_usd": 165432.27,
+      "lat30_no_top1_pnl_usd": 32080.97,
+      "wilson_lcb": 0.4926,
+      "profit_factor": 2.6073,
+      "closed_positions": 133,
+      "distinct_tokens": 34,
+      "median_hold_min": 11.96,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xa9414da85045cc34bd6abf868878b0fc6b2c20a2",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x02e42d6778152e1bb9a6ea18bc9b801d8013dac6",
+        "tx_hash": "0x0619e2a6fb13ffba6d439e58b5d0e10367394da0727a8ea9c28ef67acf716b70",
+        "block": 129630279,
+        "eth_amount": 8e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.386,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 17009.08,
+      "no_top1_pnl_usd": 7718.78,
+      "lat30_pnl_usd": 42657.92,
+      "lat30_no_top1_pnl_usd": 27351.37,
+      "wilson_lcb": 0.5246,
+      "profit_factor": 1.524,
+      "closed_positions": 129,
+      "distinct_tokens": 34,
+      "median_hold_min": 12.85,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x5ea7a4a9ac6441f405c5a43b860141d76888da0b",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf35b107ac40e11e040535e79968262ef08f165fd",
+        "tx_hash": "0x81ce30ba03c962c43438adf7d8dd7a39e73b6affd87c53f0b99ce89fd934f85f",
+        "block": 130835968,
+        "eth_amount": 5e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4143,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 84170.29,
+      "no_top1_pnl_usd": 8041.17,
+      "lat30_pnl_usd": 585368.36,
+      "lat30_no_top1_pnl_usd": 26579.27,
+      "wilson_lcb": 0.5172,
+      "profit_factor": 3.5996,
+      "closed_positions": 147,
+      "distinct_tokens": 35,
+      "median_hold_min": 12.25,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x139d5cb2867441511bd163ed5c522cc76702d5ca",
+      "is_eoa": false,
+      "is_contract": true,
+      "funder": {
+        "status": "ok",
+        "funder": "0xe82e56558f62ff1ba8c3c4f7c07eda7889e2a911",
+        "tx_hash": "0x05e15501337c86046d86b0198be78639ed0a723df523636b28c6e9e0fe1d696e",
+        "block": 78483613,
+        "eth_amount": 1.2e-05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.001,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 13981.82,
+      "no_top1_pnl_usd": 11309.09,
+      "lat30_pnl_usd": 15870.03,
+      "lat30_no_top1_pnl_usd": 13263.94,
+      "wilson_lcb": 0.5013,
+      "profit_factor": 3.7068,
+      "closed_positions": 52,
+      "distinct_tokens": 4,
+      "median_hold_min": 5657.38,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xee92a5cce917da8d1552900def6d381bc0392ae7",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "tx_hash": "0xe49140db6ae6ae451edf41599ffaf0bfb3ec8a59bc1ba5507aa870d77cee2cb6",
+        "block": 12548539,
+        "eth_amount": 1.285298
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1591,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 9407.82,
+      "no_top1_pnl_usd": 6424.34,
+      "lat30_pnl_usd": 7503.02,
+      "lat30_no_top1_pnl_usd": 4786.1,
+      "wilson_lcb": 0.5994,
+      "profit_factor": 5.4362,
+      "closed_positions": 72,
+      "distinct_tokens": 16,
+      "median_hold_min": 7.24,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x73dc3210d3368b1c2ea484c74e4f7d3c405b69fd",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "tx_hash": "0x7ede12844f70275957cb5c34d82c695ea4d4801b3472dce0d89b5f207be92d9d",
+        "block": 53365997,
+        "eth_amount": 1.004
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1211,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 5761.98,
+      "no_top1_pnl_usd": 5028.33,
+      "lat30_pnl_usd": 5267.72,
+      "lat30_no_top1_pnl_usd": 4604.97,
+      "wilson_lcb": 0.8331,
+      "profit_factor": 7.6132,
+      "closed_positions": 24,
+      "distinct_tokens": 4,
+      "median_hold_min": 6334.6,
+      "existing_labels": [
+        "INSIDER"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xb2aa71028679fd1619b6a08ee5fe7db9dc791317",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x7b30cdc21a44faf3a1967aae5a47c6bb69a4a849",
+        "tx_hash": "0x7190fb317de49ca0bd6ddc02fba6dace822b91ab92f975c531b9cc45f8fdfbc9",
+        "block": 7021054,
+        "eth_amount": 0.038653
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 2847.73,
+      "no_top1_pnl_usd": 2628.69,
+      "lat30_pnl_usd": 2990.72,
+      "lat30_no_top1_pnl_usd": 2749.66,
+      "wilson_lcb": 0.9263,
+      "profit_factor": 999.0,
+      "closed_positions": 34,
+      "distinct_tokens": 3,
+      "median_hold_min": 264.06,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x8c50b739c78922e1c25a92f0dd5ef5ca4c176364",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "tx_hash": "0xd30fd8fe297f83a61b4aae3ef65431f5b8bb3bb60331f2bdb7860e4123041777",
+        "block": 99187798,
+        "eth_amount": 0.431532
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.468,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 2708.35,
+      "no_top1_pnl_usd": 2250.36,
+      "lat30_pnl_usd": 3806.71,
+      "lat30_no_top1_pnl_usd": 2504.78,
+      "wilson_lcb": 0.5298,
+      "profit_factor": 6.7641,
+      "closed_positions": 36,
+      "distinct_tokens": 15,
+      "median_hold_min": 676.46,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x7c3a6c65e78eef599af1677f3b89e022e0238519",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xada5bb90d0de0bd1b6f3938708f49295a8d1f7cb",
+        "tx_hash": "0xecfd196d44b031d0046b8eb818f972d229abbea59d84f4b5896f7844818dffa2",
+        "block": 14788489,
+        "eth_amount": 0.166056
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1676,
+      "capital_tier": "MID",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 2063.37,
+      "no_top1_pnl_usd": 1577.2,
+      "lat30_pnl_usd": 1947.67,
+      "lat30_no_top1_pnl_usd": 1468.48,
+      "wilson_lcb": 0.651,
+      "profit_factor": 6.0949,
+      "closed_positions": 22,
+      "distinct_tokens": 4,
+      "median_hold_min": 2162.69,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x16df5a52ee048c0df2ee0af54551647418cf3ba5",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 927.56,
+      "no_top1_pnl_usd": 572.96,
+      "lat30_pnl_usd": 2232.8,
+      "lat30_no_top1_pnl_usd": 1349.56,
+      "wilson_lcb": 0.4601,
+      "profit_factor": 13.5489,
+      "closed_positions": 8,
+      "distinct_tokens": 5,
+      "median_hold_min": 12.47,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "tx_hash": "0x2d8a5eed8e5bdfb19e7c90b26a0d329df5f0d49ff6f00815a2ae44ca44012ba5",
+        "block": 2795834,
+        "eth_amount": 0.199988
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.2221,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 7926.47,
+      "no_top1_pnl_usd": 4702.71,
+      "lat30_pnl_usd": 12238.17,
+      "lat30_no_top1_pnl_usd": 1297.06,
+      "wilson_lcb": 0.5905,
+      "profit_factor": 2.7736,
+      "closed_positions": 45,
+      "distinct_tokens": 10,
+      "median_hold_min": 637.01,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x35968ed6be7260ddb52e8f2433905ee1bb7e2ac1",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xd782268f600403843484b70710daee6846fc0db8",
+        "tx_hash": "0x375984d0f2243f872b465276163dd58e880dfbd418a613b550cbc690113a5a68",
+        "block": 52802202,
+        "eth_amount": 0.093434
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1495.55,
+      "no_top1_pnl_usd": 1235.89,
+      "lat30_pnl_usd": 1371.29,
+      "lat30_no_top1_pnl_usd": 1136.64,
+      "wilson_lcb": 0.6759,
+      "profit_factor": 4.0265,
+      "closed_positions": 28,
+      "distinct_tokens": 6,
+      "median_hold_min": 9.38,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xe0b167a748b34198e3cc0f4fe78c4f65ce7ce3c2",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1443.8,
+      "no_top1_pnl_usd": 1104.12,
+      "lat30_pnl_usd": 1348.93,
+      "lat30_no_top1_pnl_usd": 834.08,
+      "wilson_lcb": 0.6008,
+      "profit_factor": 8.5962,
+      "closed_positions": 12,
+      "distinct_tokens": 3,
+      "median_hold_min": 7.12,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "tx_hash": "0xff236641f2fb0e513584856c5ce1fe346256972e8e1c901fab4d52507d28c6b9",
+        "block": 91924097,
+        "eth_amount": 0.450144
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1529,
+      "capital_tier": "MID",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 750.82,
+      "no_top1_pnl_usd": 443.65,
+      "lat30_pnl_usd": 824.32,
+      "lat30_no_top1_pnl_usd": 541.38,
+      "wilson_lcb": 0.482,
+      "profit_factor": 6.5886,
+      "closed_positions": 16,
+      "distinct_tokens": 6,
+      "median_hold_min": 743.33,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x17e9aa8f8277e99aceb1c123734f7e14c594413a",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xada5bb90d0de0bd1b6f3938708f49295a8d1f7cb",
+        "tx_hash": "0x2b94a8a6d3eef02ed6b70c9d7059a989e5e7ed0652e6778bdaf1ecff37628502",
+        "block": 46435475,
+        "eth_amount": 0.07996
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.2663,
+      "capital_tier": "MID",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 1447.66,
+      "no_top1_pnl_usd": 905.59,
+      "lat30_pnl_usd": 1139.04,
+      "lat30_no_top1_pnl_usd": 530.89,
+      "wilson_lcb": 0.4547,
+      "profit_factor": 6.2835,
+      "closed_positions": 26,
+      "distinct_tokens": 9,
+      "median_hold_min": 2894.27,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xd782268f600403843484b70710daee6846fc0db8",
+        "tx_hash": "0xe5c27d9c0940f6c39d78ec15dc643854c32c18809528804f3652d3b84ec5c7ee",
+        "block": 60721866,
+        "eth_amount": 0.180249
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.232,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1063.38,
+      "no_top1_pnl_usd": 828.01,
+      "lat30_pnl_usd": 697.21,
+      "lat30_no_top1_pnl_usd": 483.89,
+      "wilson_lcb": 0.6988,
+      "profit_factor": 9.4018,
+      "closed_positions": 12,
+      "distinct_tokens": 7,
+      "median_hold_min": 28.24,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x2e49b2912a3d1e807000c3350e74474a19a05915",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x204f4436179cf3d0113820e6dd47e52e4e0ad5ad",
+        "tx_hash": "0x17b2b3e2ef8bb8547fd9b90c642361825075995dfa220cefce311f55d73ae077",
+        "block": 40744611,
+        "eth_amount": 0.013273
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0668,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 516.1,
+      "no_top1_pnl_usd": 424.77,
+      "lat30_pnl_usd": 487.15,
+      "lat30_no_top1_pnl_usd": 399.3,
+      "wilson_lcb": 0.6772,
+      "profit_factor": 40.6066,
+      "closed_positions": 11,
+      "distinct_tokens": 9,
+      "median_hold_min": 5481.28,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xa9788b84c5ffa8d4be88e05cfa54cfeda711727d",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xeb5c1e9b4ba2f6a0bfb95d8a78de27b93d36caff",
+        "tx_hash": "0x22963c183956d2b84c5e77dc319cd60c0f63ac9f44cf49ace2cb25eec86ddab7",
+        "block": 9613681,
+        "eth_amount": 0.154739
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1756,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 706.13,
+      "no_top1_pnl_usd": 589.24,
+      "lat30_pnl_usd": 517.2,
+      "lat30_no_top1_pnl_usd": 391.25,
+      "wilson_lcb": 0.6852,
+      "profit_factor": 4.3721,
+      "closed_positions": 33,
+      "distinct_tokens": 9,
+      "median_hold_min": 104.48,
+      "existing_labels": [
+        "INSIDER"
+      ],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x80ca111fba385220464da1d404044ff9bdb1ec4f",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 713.92,
+      "no_top1_pnl_usd": 513.58,
+      "lat30_pnl_usd": 511.58,
+      "lat30_no_top1_pnl_usd": 379.45,
+      "wilson_lcb": 0.6488,
+      "profit_factor": 999.0,
+      "closed_positions": 5,
+      "distinct_tokens": 3,
+      "median_hold_min": 37.05,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x6261c44840f925c07e9b9e18a35de26418703f75",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4986,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 3449.99,
+      "no_top1_pnl_usd": 674.73,
+      "lat30_pnl_usd": 899.9,
+      "lat30_no_top1_pnl_usd": 350.1,
+      "wilson_lcb": 0.5477,
+      "profit_factor": 167.3703,
+      "closed_positions": 7,
+      "distinct_tokens": 4,
+      "median_hold_min": 14.49,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xda65c0c3b877d26b34cae62f45439c583833c72e",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x728f51950ff096dc03a48f5e83f45ac8bb75f500",
+        "tx_hash": "0x4e70727aec7f3632726fe7ed59337481c0ff833711e5fcef11d36a81fcfb0974",
+        "block": 52607875,
+        "eth_amount": 0.08123
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.5831,
+      "capital_tier": "MICRO",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 483.47,
+      "no_top1_pnl_usd": 360.45,
+      "lat30_pnl_usd": 463.71,
+      "lat30_no_top1_pnl_usd": 344.25,
+      "wilson_lcb": 0.5477,
+      "profit_factor": 105.1911,
+      "closed_positions": 7,
+      "distinct_tokens": 4,
+      "median_hold_min": 2186.35,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xfb85ee85558edf18aebf53b9750b75dbebe74474",
+      "is_eoa": false,
+      "is_contract": true,
+      "funder": {
+        "status": "ok",
+        "funder": "0xa67d7eb4dc68fa6ce8e34ef8cadaf075b9893fbb",
+        "tx_hash": "0x7c5c94a6ac01c9e5620265fd5ee59a897582f258f2556cb3bebabb64dabf8dd9",
+        "block": 13923227,
+        "eth_amount": 0.018927
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0719,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 675.79,
+      "no_top1_pnl_usd": 471.05,
+      "lat30_pnl_usd": 539.55,
+      "lat30_no_top1_pnl_usd": 337.36,
+      "wilson_lcb": 0.5888,
+      "profit_factor": 5.8336,
+      "closed_positions": 8,
+      "distinct_tokens": 5,
+      "median_hold_min": 55.94,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xb17858bb4a6b73a9c759758792d53db664d54697",
+      "is_eoa": false,
+      "is_contract": true,
+      "funder": {
+        "status": "ok",
+        "funder": "0x2eae35fafe81bed028caa3dcd0fd513d02b4eaf8",
+        "tx_hash": "0x580b871a0c35ee402e2ef10e2a64a38b25b0e0816e65cd08a2c2bb3a4ff5b6e0",
+        "block": 19293846,
+        "eth_amount": 0.01924
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1219,
+      "capital_tier": "MID",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 820.68,
+      "no_top1_pnl_usd": 371.9,
+      "lat30_pnl_usd": 767.89,
+      "lat30_no_top1_pnl_usd": 329.27,
+      "wilson_lcb": 0.601,
+      "profit_factor": 5.9569,
+      "closed_positions": 22,
+      "distinct_tokens": 17,
+      "median_hold_min": 246.26,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x7e9fb492fc12e2d9550e706f8af0edf069252125",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x076ecda95837769f481b35286d63815f35097a41",
+        "tx_hash": "0xfeeedee32325c71d3c45a113c8baf7d62d6dbc4ac1b38290f379b483614522a7",
+        "block": 127189260,
+        "eth_amount": 0.672475
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1919,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 879.29,
+      "no_top1_pnl_usd": 625.85,
+      "lat30_pnl_usd": 868.67,
+      "lat30_no_top1_pnl_usd": 263.42,
+      "wilson_lcb": 0.6759,
+      "profit_factor": 11.167,
+      "closed_positions": 28,
+      "distinct_tokens": 8,
+      "median_hold_min": 52.63,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xe4849339d8c4cc1fb7a8dfed830d2473ce764a9b",
+      "is_eoa": false,
+      "is_contract": true,
+      "funder": {
+        "status": "ok",
+        "funder": "0x2fc617e933a52713247ce25730f6695920b3befe",
+        "tx_hash": "0x3972dd6f66256d06f7af65ae68e9b03117a6e7ac74dc0b968c4a5d03c137de2e",
+        "block": 102548008,
+        "eth_amount": 0.066139
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1995,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 302.91,
+      "no_top1_pnl_usd": 106.41,
+      "lat30_pnl_usd": 603.67,
+      "lat30_no_top1_pnl_usd": 256.8,
+      "wilson_lcb": 0.4601,
+      "profit_factor": 6.5471,
+      "closed_positions": 8,
+      "distinct_tokens": 13,
+      "median_hold_min": 93.75,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x913c0ac539def014f7d0f0daafbd3fe4e70a00fd",
+      "is_eoa": false,
+      "is_contract": true,
+      "funder": {
+        "status": "ok",
+        "funder": "0x06ffc893d88d711fe34a7fc970422f870faa9286",
+        "tx_hash": "0x99517b259af491245612ae5384a309d38aa4952954819f0a15689bba35f84ab5",
+        "block": 87638103,
+        "eth_amount": 0.000795
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MICRO",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 356.56,
+      "no_top1_pnl_usd": 265.88,
+      "lat30_pnl_usd": 303.26,
+      "lat30_no_top1_pnl_usd": 225.48,
+      "wilson_lcb": 0.7472,
+      "profit_factor": 999.0,
+      "closed_positions": 8,
+      "distinct_tokens": 3,
+      "median_hold_min": 1606.46,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xd8ba9e5886b7000bace2c9dbdd0be98ac77d4a28",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x60289ad360193c9aa557a7f66409ff4cc4126692",
+        "tx_hash": "0xaf1a17ca92ac45ba898c46d451b56a1fc0decff336a08f38d4d826bffe53dcbe",
+        "block": 70711,
+        "eth_amount": 0.45
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.4301,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1449.47,
+      "no_top1_pnl_usd": 1097.0,
+      "lat30_pnl_usd": 431.59,
+      "lat30_no_top1_pnl_usd": 198.92,
+      "wilson_lcb": 0.7136,
+      "profit_factor": 4.8521,
+      "closed_positions": 18,
+      "distinct_tokens": 8,
+      "median_hold_min": 16.93,
+      "existing_labels": [
+        "GENERALIST"
+      ],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x12dc6a7126ecd22b3eedf66a825094d176c84f5e",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 505.54,
+      "no_top1_pnl_usd": 348.39,
+      "lat30_pnl_usd": 357.5,
+      "lat30_no_top1_pnl_usd": 196.27,
+      "wilson_lcb": 0.5477,
+      "profit_factor": 5.3458,
+      "closed_positions": 7,
+      "distinct_tokens": 4,
+      "median_hold_min": 23.29,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xa854a4b84e9554d8c9a35d4af57805398eebc315",
+      "is_eoa": false,
+      "is_contract": true,
+      "funder": {
+        "status": "ok",
+        "funder": "0xe5367ac7f20b69ea933c92e83fd103f8f8d00445",
+        "tx_hash": "0x018e955d1e01a6c6b5f51b0ab12a745c61fdc571f7ec42fb6daf96d4034b106d",
+        "block": 108824444,
+        "eth_amount": 0.015
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1986,
+      "capital_tier": "MID",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 680.41,
+      "no_top1_pnl_usd": 316.44,
+      "lat30_pnl_usd": 463.14,
+      "lat30_no_top1_pnl_usd": 157.0,
+      "wilson_lcb": 0.4976,
+      "profit_factor": 5.8165,
+      "closed_positions": 6,
+      "distinct_tokens": 3,
+      "median_hold_min": 313.97,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0x21b052502547a2f6843cc5ed21931a06a51fd538",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x32c152502547a2f6843cc5ed21931a06a51fe649",
+        "tx_hash": "0xe3dd419b18acc509e65d1e2002a50eb6ed5dd940f1bebc864ac83790ab9709ec",
+        "block": 832269,
+        "eth_amount": 0.05
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 331.04,
+      "no_top1_pnl_usd": 182.3,
+      "lat30_pnl_usd": 264.11,
+      "lat30_no_top1_pnl_usd": 148.99,
+      "wilson_lcb": 0.6232,
+      "profit_factor": 8.736,
+      "closed_positions": 9,
+      "distinct_tokens": 3,
+      "median_hold_min": 12.58,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xf4191c4a850528ccb2d70e8a3d260f0ed88f601a",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 561.51,
+      "no_top1_pnl_usd": 332.06,
+      "lat30_pnl_usd": 660.33,
+      "lat30_no_top1_pnl_usd": 123.4,
+      "wilson_lcb": 0.4976,
+      "profit_factor": 41.196,
+      "closed_positions": 6,
+      "distinct_tokens": 3,
+      "median_hold_min": 23.26,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x999557b4702cabc012526728a5d56f1b70199999",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xc35138ace450352b4cb0a4b19a21167bee068888",
+        "tx_hash": "0xd92079d94326b62fde17c46842f4f74aef187b9bcc8e90400a983e7231493bdd",
+        "block": 97741418,
+        "eth_amount": 0.001242
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.2176,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 431.14,
+      "no_top1_pnl_usd": 364.52,
+      "lat30_pnl_usd": 208.11,
+      "lat30_no_top1_pnl_usd": 101.27,
+      "wilson_lcb": 0.551,
+      "profit_factor": 2.047,
+      "closed_positions": 61,
+      "distinct_tokens": 22,
+      "median_hold_min": 51.91,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x2c81b50525d5e152c0fbe9f9d6b1ee3c5594c797",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 234.66,
+      "no_top1_pnl_usd": 129.94,
+      "lat30_pnl_usd": 258.04,
+      "lat30_no_top1_pnl_usd": 93.61,
+      "wilson_lcb": 0.6488,
+      "profit_factor": 999.0,
+      "closed_positions": 5,
+      "distinct_tokens": 4,
+      "median_hold_min": 13.94,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x929b215197d7bc3730d45c49c4788dd02ea92de5",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xe902fa09eeb66eee52300ce5e38d414a49ddfbb5",
+        "tx_hash": "0x68496988e8d37ca7f9c1c8a20b4551dfb9616a792ed0ee46275c7e1a83fd0342",
+        "block": 9422418,
+        "eth_amount": 0.112
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.3271,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 157.82,
+      "no_top1_pnl_usd": 99.41,
+      "lat30_pnl_usd": 123.44,
+      "lat30_no_top1_pnl_usd": 76.68,
+      "wilson_lcb": 0.4976,
+      "profit_factor": 20.092,
+      "closed_positions": 6,
+      "distinct_tokens": 3,
+      "median_hold_min": 34.16,
+      "existing_labels": [],
+      "clean_onchain_proven": false
+    },
+    {
+      "wallet": "0xbbd9b986c33ff7ac1b3b4964132adc93ed3545c6",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "no_external_funder_found"
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 461.61,
+      "no_top1_pnl_usd": 219.36,
+      "lat30_pnl_usd": 191.66,
+      "lat30_no_top1_pnl_usd": 63.38,
+      "wilson_lcb": 0.4976,
+      "profit_factor": 14.14,
+      "closed_positions": 6,
+      "distinct_tokens": 4,
+      "median_hold_min": 9.29,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0x16fd923a0401d509e525be6c5902b97564405a68",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0xc9f787fd5a67c0522349848ce888b619d0fe42a3",
+        "tx_hash": "0xc87c06f65fc0112ce9f0b860fa5da2aabab5acf680d75a1395338e6930f892dc",
+        "block": 116444204,
+        "eth_amount": 0.193289
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.1873,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 114.16,
+      "no_top1_pnl_usd": 84.62,
+      "lat30_pnl_usd": 110.75,
+      "lat30_no_top1_pnl_usd": 62.06,
+      "wilson_lcb": 0.7688,
+      "profit_factor": 999.0,
+      "closed_positions": 9,
+      "distinct_tokens": 5,
+      "median_hold_min": 8.45,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xc7170e21bc2ae8d11df525d9ec9612291a566d94",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x581affb9ad193167dab6c3ade14da8bade3585a4",
+        "tx_hash": "0x86fc155ad99c2951aa76195aff39d5fbeb63c4e6b562adc4f71cf7596764339b",
+        "block": 21132634,
+        "eth_amount": 8e-06
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.0397,
+      "capital_tier": "MICRO",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 91.05,
+      "no_top1_pnl_usd": 49.49,
+      "lat30_pnl_usd": 118.03,
+      "lat30_no_top1_pnl_usd": 59.45,
+      "wilson_lcb": 0.5036,
+      "profit_factor": 7.0181,
+      "closed_positions": 9,
+      "distinct_tokens": 5,
+      "median_hold_min": 705.8,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    },
+    {
+      "wallet": "0xef50043d962a57d4811b03af4cbaccfc7ee13793",
+      "is_eoa": true,
+      "is_contract": false,
+      "funder": {
+        "status": "ok",
+        "funder": "0x076ecda95837769f481b35286d63815f35097a41",
+        "tx_hash": "0x46a1a4dd120320d5e466fffce6ea111621c3ba07950ff36a73e336e0c2556ca3",
+        "block": 111692579,
+        "eth_amount": 0.741926
+      },
+      "sybil_cluster": null,
+      "gmgn": {
+        "status": "not_queried"
+      },
+      "unmatched_sell_ratio": 0.2119,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 159.33,
+      "no_top1_pnl_usd": 116.02,
+      "lat30_pnl_usd": 96.39,
+      "lat30_no_top1_pnl_usd": 58.29,
+      "wilson_lcb": 0.5491,
+      "profit_factor": 6.1217,
+      "closed_positions": 19,
+      "distinct_tokens": 4,
+      "median_hold_min": 112.62,
+      "existing_labels": [],
+      "clean_onchain_proven": true
+    }
+  ]
+}

@@ -23,11 +23,25 @@
     "unrealized_5x": 5.0
   },
   "thresholds": {
-    "min_positions": 3,
-    "min_distinct_tokens": 1,
+    "min_positions": 5,
+    "min_distinct_tokens": 3,
     "big_wins_for_moonshot_style": 3,
-    "min_position_size_usd": 1.0,
+    "min_position_size_usd": 10.0,
     "win_threshold_multiple": 1.02,
-    "min_realized_pnl_usd": 1.0
+    "min_realized_pnl_usd": 50.0
+  },
+  "elite_edge": {
+    "min_closed_positions": 5,
+    "min_distinct_tokens": 3,
+    "wilson_z": 1.645,
+    "min_wilson_lcb": 0.45,
+    "min_profit_factor": 1.5,
+    "min_no_top1_pnl_usd": 0.01,
+    "min_lat30_pnl_usd": 0.01,
+    "min_lat30_no_top1_pnl_usd": 0.01,
+    "max_inactive_days": 30,
+    "min_median_hold_hours": 0.083333,
+    "rt_friction_pct": 0.02,
+    "latency_seconds": 30
   }
 }

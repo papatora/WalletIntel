@@ -18,13 +18,37 @@ from sqlalchemy import select
 
 from config.settings import settings
 from src.db.database import get_session_factory, init_db
-from src.db.models import Token
+from src.db.models import Pool, Token
 from src.discover.holder_scraper import BlockscoutClient
+from src.enrich.tx_fetcher import _parse_amount
 from src.track.alert_sender import send_alert
 from src.utils.logger import jlog, setup_logging
+from src.utils.rpc_client import EvmRpcClient, V3_SWAP_TOPIC0, v4_swap_topic0
 
 log = logging.getLogger(__name__)
 STATE_FILE = Path("data/monitor_state.json")
+SPAM_SYMBOL_MARKERS = ("http", "t.me", ".com", ".xyz", ".org", "claim", "airdrop", "visit")
+
+
+def _is_spam_token(symbol: str, raw_value: float | None) -> bool:
+    if not raw_value or raw_value <= 0:
+        return True
+    s = (symbol or "").lower()
+    return any(m in s for m in SPAM_SYMBOL_MARKERS)
+
+
+async def _tx_has_swap_log(rpc: EvmRpcClient, tx_hash: str, v4_topic: str) -> bool:
+    if not tx_hash:
+        return False
+    try:
+        receipt = await rpc.call("eth_getTransactionReceipt", [tx_hash])
+        for lg in (receipt or {}).get("logs", []):
+            topics = lg.get("topics") or []
+            if topics and topics[0].lower() in (V3_SWAP_TOPIC0.lower(), v4_topic.lower()):
+                return True
+    except Exception:
+        return False
+    return False
 
 
 def _load_state() -> dict:
@@ -66,6 +90,8 @@ async def run_monitor() -> None:
     from src.utils.etherscan_client import make_explorer_client
 
     blockscout = make_explorer_client()
+    rpc = EvmRpcClient()
+    v4_topic = v4_swap_topic0()
     session_factory = get_session_factory()
     state = _load_state()
     jlog(log, logging.INFO, "monitor started", interval=settings.monitor_interval_seconds,
@@ -77,6 +103,10 @@ async def run_monitor() -> None:
                 known_tokens = {
                     r[0] for r in (await session.execute(select(Token.address))).all()
                 }
+                known_pools = {
+                    r[0].lower() for r in (await session.execute(select(Pool.address))).all() if r[0]
+                }
+                known_pools.add(settings.pool_manager.lower())
                 wallets = await _top_wallets(session)
 
             new_buys: list[tuple[str, str, str]] = []
@@ -87,13 +117,21 @@ async def run_monitor() -> None:
                 for item in items:
                     block = int(item.get("block_number") or 0)
                     max_block = max(max_block, block)
+                    if block <= seen_block:
+                        continue
                     token = ((item.get("token") or {}).get("address") or "").lower()
                     symbol = ((item.get("token") or {}).get("symbol") or token[:8])
+                    raw_amt = _parse_amount((item.get("total") or {}).get("value") or item.get("value"))
+                    if not token or token in known_tokens or _is_spam_token(symbol, raw_amt):
+                        continue
                     dst = ((item.get("to") or {}).get("hash") or "").lower()
                     src = ((item.get("from") or {}).get("hash") or "").lower()
-                    if dst == wallet and src == settings.pool_manager and token not in known_tokens:
-                        if block > seen_block:
-                            new_buys.append((wallet, symbol, token))
+                    if dst != wallet:
+                        continue
+                    tx_hash = (item.get("transaction_hash") or "").lower()
+                    is_dex_hop = (src in known_pools) or await _tx_has_swap_log(rpc, tx_hash, v4_topic)
+                    if is_dex_hop:
+                        new_buys.append((wallet, symbol, token))
                 state[wallet] = {"block": max_block, "checked": datetime.now(timezone.utc).isoformat()}
             _save_state(state)
 

@@ -75,24 +75,36 @@ async def verify_top_wallets(
     """
     results: dict[str, VerificationResult] = {}
 
-    # R1: ETH oracle cross-check
+    def _aware(dt: datetime) -> datetime:
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+    # R1: ETH oracle cross-check against DB WETH/stable series (never fallback to live oracle!)
     oracle = await eth_oracle_usd()
     pipeline_eth = None
+    pipeline_eth_ts = None
     try:
-        pipeline_eth = await price_lookup.eth_price_at(10 ** 12)  # latest known
+        if hasattr(price_lookup, "eth_series_latest"):
+            pipeline_eth, pipeline_eth_ts = await price_lookup.eth_series_latest()
+        else:
+            pipeline_eth = await price_lookup.eth_price_at(10 ** 12)  # latest known
     except Exception:
         pipeline_eth = None
-    eth_ok = bool(oracle and pipeline_eth and abs(pipeline_eth - oracle) / oracle <= 0.02)
+        pipeline_eth_ts = None
+    eth_fresh = True
+    if pipeline_eth_ts is not None:
+        max_eth_age = timedelta(hours=max(float(settings.stale_open_hours), 48.0))
+        eth_fresh = (datetime.now(timezone.utc) - _aware(pipeline_eth_ts)) <= max_eth_age
+    eth_ok = bool(
+        oracle and pipeline_eth and eth_fresh
+        and abs(pipeline_eth - oracle) / oracle <= 0.02
+    )
     if not eth_ok:
         jlog(log, logging.WARNING, "R1 ETH oracle mismatch",
-             oracle=oracle, pipeline=pipeline_eth)
+             oracle=oracle, pipeline=pipeline_eth, eth_fresh=eth_fresh)
 
     stale_cutoff = datetime.now(timezone.utc) - timedelta(
         hours=float(settings.stale_open_hours)
     )
-
-    def _aware(dt: datetime) -> datetime:
-        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
     # R2 hits Blockscout hard; when the API is in an outage window, wait for
     # it to heal instead of burning retries (hybrid resilience)
@@ -112,15 +124,18 @@ async def verify_top_wallets(
 
         res = VerificationResult(wallet=entry.wallet_address, eth_oracle_ok=eth_ok)
 
-        # R3: stale open positions must not claim unrealized profits
-        open_stale = False
+        # R3: stale open positions must not claim unrealized profits,
+        # WITHOUT rejecting verified closed trades on the rest of the wallet.
+        stale_open = 0
         for p in entry.positions:
-            if p.status == "open" and p.return_multiple and p.return_multiple > 1:
+            if p.status == "open":
                 pt = price_lookup.last_point_ts(p.token)
                 if pt is None or _aware(pt) < stale_cutoff:
-                    open_stale = True
-        if open_stale:
-            res.details.append("R3 stale open-position price")
+                    stale_open += 1
+                    p.exit_price_usd = None
+                    p.return_multiple = None
+        if stale_open:
+            res.details.append(f"R3 excluded {stale_open} stale open position(s)")
 
         # R2: re-derive the top-3 closed trades from raw source data
         closed = sorted(
@@ -145,7 +160,8 @@ async def verify_top_wallets(
                     f"R2 mismatch stored={stored:.2f}x recomputed={recomputed:.2f}x"
                 )
 
-        if eth_ok and res.trades_checked > 0 and res.trades_verified >= 2 and not open_stale:
+        required_verified = min(2, res.trades_checked)
+        if eth_ok and res.trades_checked > 0 and res.trades_verified >= required_verified:
             res.verdict = "verified"
         entry.verification = {
             "verdict": res.verdict,

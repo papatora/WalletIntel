@@ -43,7 +43,10 @@ else:
     _venv_py = REPO / ".venv" / "bin" / "python"
     PY = str(_venv_py) if _venv_py.exists() else "python3"
 
-PIPELINE_CMD = [PY, "-m", "src.cli", "pipeline", "--stages", "discover,enrich,prices,analyze"]
+STAGE_INGEST_CMD = [PY, "-m", "src.cli", "pipeline", "--stages", "discover,enrich,prices"]
+STAGE_ANALYZE_CMD = [PY, "-m", "src.cli", "pipeline", "--stages", "analyze"]
+EXPORT_ELITE_CMD = [PY, "scripts/export_elite_contract.py"]
+PIPELINE_CMD = STAGE_INGEST_CMD
 CHECK_INTERVAL = int(os.getenv("SUPERVISOR_CHECK_INTERVAL", "3600"))  # 1 hour
 LOOP_SLEEP = 120          # between crash-retries
 BACKOFF_MAX = 1800        # max crash backoff
@@ -76,12 +79,32 @@ def write_status(update: dict) -> None:
     os.replace(tmp, STATUS_FILE)
 
 
-def tail(path: Path, n: int = 3) -> str:
+def tail(path: Path, n: int = 3, max_bytes: int = 16384) -> str:
+    """O(1) bounded EOF reader — never reads the entire log into RAM."""
     try:
-        lines = path.read_text(errors="replace").strip().splitlines()
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            if size <= 0:
+                return ""
+            f.seek(max(0, size - max_bytes))
+            chunk = f.read().decode("utf-8", errors="replace")
+        lines = chunk.strip().splitlines()
         return " | ".join(lines[-n:])[-400:]
     except OSError:
         return ""
+
+
+def _rotate_log_if_large(path: Path, max_bytes: int = 20 * 1024 * 1024) -> bool:
+    """Rotate oversized supervisor pipeline log before starting a new cycle."""
+    try:
+        if path.exists() and path.stat().st_size > max_bytes:
+            backup = path.with_suffix(path.suffix + ".1")
+            os.replace(path, backup)
+            return True
+    except OSError:
+        pass
+    return False
 
 
 def zai_watchdog(status: dict) -> str:
@@ -168,24 +191,81 @@ def kill_orphan_pipelines() -> int:
     return killed
 
 
+def _run_subproc(cmd: list[str], log_path: Path, phase: str, cycle: int) -> int:
+    """Run one isolated phase subprocess so OS reclaims 100% RAM between heavy stages."""
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(log_path, "a", encoding="utf-8") as log_fh:
+        log_fh.write(f"\n[supervisor] cycle={cycle} phase={phase} start={now_iso()}\n")
+        log_fh.flush()
+        proc = subprocess.Popen(cmd, cwd=REPO, stdout=log_fh, stderr=subprocess.STDOUT)
+        write_status({
+            "cycle": cycle,
+            "phase": phase,
+            "last_exit": None,
+            "pipeline_pid": proc.pid,
+            "log_tail": tail(log_path, 2),
+        })
+        while proc.poll() is None:
+            time.sleep(30)
+            write_status({"log_tail": tail(log_path, 2)})
+    return int(proc.returncode or 0)
+
+
+def _read_elite_count() -> int | None:
+    try:
+        doc = json.loads((RESULTS / "elite_copytrade_wallets.json").read_text(encoding="utf-8"))
+        return len(doc.get("wallets", []))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return None
+
+
 def run_pipeline_cycle(cycle: int) -> None:
     kill_orphan_pipelines()
-    write_status({"cycle": cycle, "phase": "pipeline", "last_exit": None,
-                  "log_tail": tail(REPO / "logs" / "supervisor_pipeline.log", 2)})
-    log_fh = open(REPO / "logs" / "supervisor_pipeline.log", "a", encoding="utf-8")
-    proc = subprocess.Popen(PIPELINE_CMD, cwd=REPO, stdout=log_fh, stderr=subprocess.STDOUT)
-    write_status({"pipeline_pid": proc.pid})
-    while proc.poll() is None:
-        time.sleep(30)
-        write_status({"log_tail": tail(REPO / "logs" / "supervisor_pipeline.log", 2)})
-    log_fh.close()
+    log_path = REPO / "logs" / "supervisor_pipeline.log"
+    _rotate_log_if_large(log_path)
 
+    rc = _run_subproc(STAGE_INGEST_CMD, log_path, "pipeline_ingest", cycle)
+    if rc != 0:
+        stats = read_stats()
+        write_status({
+            "phase": "pipeline_failed",
+            "last_exit": rc,
+            "top_wallets": stats.get("top_wallets_count", 0),
+            "stats": stats.get("stage_counts"),
+        })
+        return
+
+    rc = _run_subproc(STAGE_ANALYZE_CMD, log_path, "pipeline_analyze", cycle)
+    if rc != 0:
+        stats = read_stats()
+        write_status({
+            "phase": "pipeline_failed",
+            "last_exit": rc,
+            "top_wallets": stats.get("top_wallets_count", 0),
+            "stats": stats.get("stage_counts"),
+        })
+        return
+
+    rc = _run_subproc(EXPORT_ELITE_CMD, log_path, "export_elite", cycle)
     stats = read_stats()
     ranked = stats.get("top_wallets_count", 0)
+    if rc != 0:
+        write_status({
+            "phase": "export_failed",
+            "last_exit": rc,
+            "elite_export_exit": rc,
+            "top_wallets": ranked,
+            "stats": stats.get("stage_counts"),
+        })
+        return
+
+    elite_count = _read_elite_count()
     write_status({
         "phase": "pipeline_done",
-        "last_exit": proc.returncode,
+        "last_exit": 0,
+        "elite_export_exit": 0,
         "top_wallets": ranked,
+        "elite_wallets": elite_count,
         "stats": stats.get("stage_counts"),
     })
 

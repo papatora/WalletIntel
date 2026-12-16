@@ -57,8 +57,19 @@ def apply_filters(
     if closed:
         holds = sorted(p.hold_hours for p in closed)
         median_hold = holds[len(holds) // 2]
-        if median_hold <= (10 / 60) and len(closed) >= 30:
+        same_blk_cnt = sum(1 for p in closed if getattr(p, "same_block_rt", False))
+        if same_blk_cnt >= 1:
             result.flags.append("MEV_BOT")
+            result.excluded = True
+        if median_hold < (5.0 / 60.0) and len(closed) >= 5:
+            result.flags.append("MICRO_SCALPER_BOT")
+            if median_hold <= (10 / 60) and len(closed) >= 30 and "MEV_BOT" not in result.flags:
+                result.flags.append("MEV_BOT")
+            result.excluded = True
+        elif median_hold <= (10 / 60) and len(closed) >= 30:
+            if "MEV_BOT" not in result.flags:
+                result.flags.append("MEV_BOT")
+            result.excluded = True
         if median_hold <= 6 and metrics.median_position_size_usd < 20 and len(closed) >= 30:
             result.flags.append("DUST_ONLY")
 
@@ -70,19 +81,25 @@ def apply_filters(
         if by_token_roundtrips and max(by_token_roundtrips.values()) >= 5:
             result.flags.append("WASH_SUSPECT")
 
+    unmatched_sell = getattr(metrics, "unmatched_sell_usd", 0.0)
+    buy_vol = getattr(metrics, "buy_vol_usd", 0.0)
+    if unmatched_sell > 0 and unmatched_sell > 0.25 * max(buy_vol + unmatched_sell, 1.0):
+        result.flags.append("UNMATCHED_SELL_TRAP")
+        result.excluded = True
+
     if metrics.median_return_multiple > 1000 and metrics.closed_positions < 10:
         result.flags.append("UNREALISTIC_RETURNS")
 
     if metrics.median_position_size_usd < 10:
         result.flags.append("DUST_ONLY")
 
-    # transparency: single-token wallets are specialists with a narrow sample,
-    # not multi-token consistent traders — always disclosed, never hidden
-    if metrics.distinct_tokens == 1:
+    # hard-exclude single-token lucky samples from copy-trade ranking
+    if metrics.distinct_tokens <= 1:
         result.flags.append("SINGLE_TOKEN_SAMPLE")
+        result.excluded = True
 
     # insider: first buy of a token within 300 blocks of first observed trade,
-    # and >80% of that position sold within a day of entry.
+    # and >80% of that position sold within a day of entry -> exclude.
     if first_token_trade_block:
         early_buys = {}
         for p in positions:
@@ -98,6 +115,7 @@ def apply_filters(
                 avg_hold = sum(q.hold_hours or 0 for q in sold) / len(sold)
                 if avg_hold <= 24 and pos.return_multiple and pos.return_multiple > 20:
                     result.flags.append("INSIDER_SUSPECT")
+                    result.excluded = True
                     break
 
     return result

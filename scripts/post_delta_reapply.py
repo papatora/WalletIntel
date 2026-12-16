@@ -151,6 +151,10 @@ def main() -> int:
     run("apply_ct_attributed.py")
     run("dedupe_generalist.py")
 
+    from src.analyze.tag_overrides import apply_overrides_to_sqlite
+    n_ovr = apply_overrides_to_sqlite(DB, REPO / "results")
+    step(f"Tag overrides disinkronkan ke SQLite: {n_ovr} wallet")
+
     conn = sqlite3.connect(DB, timeout=90)
     conn.execute("pragma busy_timeout=90000")
     export_canonical(conn)

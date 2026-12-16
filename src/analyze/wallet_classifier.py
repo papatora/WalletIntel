@@ -46,7 +46,7 @@ from __future__ import annotations
 
 import json
 import logging
-from collections import defaultdict
+from collections import defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -54,7 +54,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.settings import settings
-from src.db.models import Pool, PricePoint, SwapEvent, WalletLabel, WalletScore
+from src.db.models import Pool, PricePoint, SwapEvent, Token, WalletLabel, WalletScore
 
 log = logging.getLogger(__name__)
 
@@ -74,12 +74,14 @@ MEV_MIN_ROUNDTRIPS = 30       # ... across ≥ N buy→sell round trips
 
 # evidence-independent confidence per label (heuristics, not verdicts)
 CONF = {
+    "POOL_CONTRACT": 0.99,
+    "CONTRACT_WALLET": 0.99,
     "DEV_SERIAL_RUGGER": 0.90,
     "DEV": 0.70,
     "BUNDLER_SUSPECT": 0.90,
     "SNIPER": 0.85,
     "INSIDER": 0.60,
-    "PHISHING_SUSPECT": 0.60,   # reserved (rule skipped, see docstring)
+    "PHISHING_SUSPECT": 0.85,
     "CT_ATTRIBUTED": 0.60,
     "CLUSTER_MEMBER_FUNDING": 0.75,
     "CLUSTER_MEMBER_CAPTURE": 0.75,
@@ -94,6 +96,7 @@ CONF = {
 
 # taxonomy priority 1→14 (prefix match covers CLUSTER_MEMBER:<id>)
 PRIMARY_PRIORITY = (
+    "POOL_CONTRACT", "CONTRACT_WALLET",
     "DEV_SERIAL_RUGGER", "DEV", "BUNDLER_SUSPECT", "SNIPER", "INSIDER",
     "PHISHING_SUSPECT", "CT_ATTRIBUTED", "CLUSTER_MEMBER", "AIRDROP_FARMER",
     "SMART_TRACKER", "WHALE", "WHALE_SUS", "FRESH_GOOD", "FRESH_BAD", "MEV_BOT",
@@ -285,6 +288,9 @@ def _dev_signals(by_wallet, token_first, funding):
         fp = (funding.get(wallet) or {}).get("dev_fingerprint") or {}
         early_n = max(early_tokens, int(fp.get("early_entries") or 0))
         flip_n = max(len(fast_flips), int(fp.get("fast_flips") or 0))
+        fast_set = set(fast_flips)
+        early_and_flipped = [h for h in firstbuyer_early if h["token"] in fast_set]
+        is_deployer = bool(fp.get("is_deployer") or fp.get("deployed_tokens"))
         if len(serial_tokens) >= SERIAL_MIN_TOKENS or (
                 early_n >= SERIAL_MIN_TOKENS and flip_n >= SERIAL_MIN_TOKENS):
             serial[wallet] = {
@@ -294,36 +300,75 @@ def _dev_signals(by_wallet, token_first, funding):
                 "sample": serial_tokens[:5] or [
                     {"token": t} for t in fast_flips[:5]],
             }
-        elif 1 <= len(firstbuyer_early) <= 4 and fast_flips:
+        elif is_deployer or (len(firstbuyer_early) >= 2 and len(early_and_flipped) >= 1) or (
+                len(firstbuyer_early) >= 3 and len(fast_flips) >= 2):
             dev[wallet] = {
                 "first_buyer_tokens_le_300_blocks": len(firstbuyer_early),
                 "fast_flips": len(fast_flips),
+                "early_and_flipped": len(early_and_flipped),
                 "sample": firstbuyer_early[:4],
             }
     return serial, dev
 
 
 def _mev_signal(by_wallet) -> dict[str, dict]:
-    """MEV_BOT (#13): ≥30 buy→sell round trips with median hold ≤10 minutes
-    (k-th BUY paired with k-th SELL per token, both block-ordered)."""
+    """MEV_BOT (#13): strict FIFO buy->sell hold <= 10m across >= 30 round-trips,
+    OR atomic same-block buy+sell round-trip (`same_block_rts >= 1`).
+
+    Replaces zip(buys, sells) + max(minutes, 0.0) which clamped negative
+    pre-window deltas to 0.0 and falsely flagged swing/scalp traders.
+    """
     out: dict[str, dict] = {}
     for wallet, evs in by_wallet.items():
-        buys: dict[str, list] = defaultdict(list)
-        sells: dict[str, list] = defaultdict(list)
+        by_token: dict[str, list] = defaultdict(list)
         for e in evs:
-            (buys if e.side == "BUY" else sells)[e.token_address].append(e)
+            by_token[e.token_address].append(e)
         holds: list[float] = []
-        for token, b_list in buys.items():
-            for b, s in zip(b_list, sells.get(token, [])):
-                if b.ts is None or s.ts is None:
+        same_blk = 0
+        for _token, tevs in by_token.items():
+            ordered = sorted(tevs, key=lambda e: (e.block_num, e.side == "SELL", getattr(e, "id", 0) or 0))
+            lots: deque[list] = deque()  # [rem_qty, ts, block_num]
+            for e in ordered:
+                amt = float(getattr(e, "token_amount", 0.0) or 0.0)
+                if amt <= 0:
                     continue
-                minutes = (_as_utc(s.ts) - _as_utc(b.ts)).total_seconds() / 60
-                holds.append(max(minutes, 0.0))
-        if len(holds) >= MEV_MIN_ROUNDTRIPS:
+                if e.side == "BUY":
+                    lots.append([amt, e.ts, e.block_num])
+                else:
+                    rem = amt
+                    consumed = False
+                    first_ts = None
+                    while rem > 1e-9 and lots:
+                        lot = lots[0]
+                        take = min(rem, lot[0])
+                        if first_ts is None:
+                            first_ts = lot[1]
+                        if lot[2] == e.block_num:
+                            same_blk += 1
+                        lot[0] -= take
+                        rem -= take
+                        consumed = True
+                        if lot[0] <= 1e-9:
+                            lots.popleft()
+                    if consumed and first_ts is not None and e.ts is not None:
+                        minutes = (_as_utc(e.ts) - _as_utc(first_ts)).total_seconds() / 60.0
+                        if minutes >= 0.0:
+                            holds.append(minutes)
+        if same_blk >= 1:
+            med = sorted(holds)[len(holds) // 2] if holds else 0.0
+            out[wallet] = {
+                "round_trips": len(holds) or same_blk,
+                "same_block_rts": same_blk,
+                "median_hold_minutes": round(med, 2),
+            }
+        elif len(holds) >= MEV_MIN_ROUNDTRIPS:
             med = sorted(holds)[len(holds) // 2]
             if med <= MEV_MAX_HOLD_MINUTES:
-                out[wallet] = {"round_trips": len(holds),
-                               "median_hold_minutes": round(med, 2)}
+                out[wallet] = {
+                    "round_trips": len(holds),
+                    "same_block_rts": 0,
+                    "median_hold_minutes": round(med, 2),
+                }
     return out
 
 
@@ -435,16 +480,62 @@ async def classify_all_wallets(
     results_dir = Path(results_dir) if results_dir else settings.results_dir
     now = datetime.now(timezone.utc)
 
-    # --- load everything in a handful of queries ---
-    events = (await session.execute(
-        select(SwapEvent).order_by(SwapEvent.block_num, SwapEvent.id)
-    )).scalars().all()
+    # --- load lightweight SwapEvent tuples (avoids 8M ORM allocations / OOM) ---
+    class _SlimEv:
+        __slots__ = ("wallet_address", "token_address", "side", "block_num", "ts", "token_amount", "tx_hash", "id")
+        def __init__(self, wa, ta, side, blk, ts, amt, txh, eid):
+            self.wallet_address = wa
+            self.token_address = ta
+            self.side = side
+            self.block_num = blk
+            self.ts = ts
+            self.token_amount = amt
+            self.tx_hash = txh
+            self.id = eid
+
+    ev_rows = (await session.execute(
+        select(
+            SwapEvent.wallet_address,
+            SwapEvent.token_address,
+            SwapEvent.side,
+            SwapEvent.block_num,
+            SwapEvent.ts,
+            SwapEvent.token_amount,
+            SwapEvent.tx_hash,
+            SwapEvent.id,
+        ).order_by(SwapEvent.block_num, SwapEvent.id)
+    )).all()
     by_wallet: dict[str, list] = defaultdict(list)
-    for e in events:
-        by_wallet[e.wallet_address].append(e)
+    for row in ev_rows:
+        by_wallet[row[0]].append(_SlimEv(*row))
+    del ev_rows
 
     token_pool = dict((await session.execute(
         select(Pool.token_address, Pool.address))).all())
+    all_token_addrs = {r[0].lower() for r in (await session.execute(select(Token.address))).all() if r[0]}
+    all_pool_addrs = {p.lower() for p in token_pool.values() if p}
+    infra_addrs = (
+        all_pool_addrs
+        | all_token_addrs
+        | {
+            settings.pool_manager.lower(),
+            settings.weth_address.lower(),
+            "0x0000000000000000000000000000000000000000",
+        }
+    )
+
+    tag_verif = _load_json(results_dir / "tag_verification.json", {})
+    rpc_contracts: dict[str, dict] = {}
+    phishing_hits: dict[str, dict] = {}
+    for row in (tag_verif.get("wallets") if isinstance(tag_verif, dict) else None) or []:
+        if not isinstance(row, dict) or not row.get("wallet"):
+            continue
+        w = row["wallet"].lower()
+        verdict = str(row.get("verdict") or row.get("tag") or "").upper()
+        if "CONTRACT" in verdict or row.get("is_contract"):
+            rpc_contracts[w] = {"source": "results/tag_verification.json", "is_contract": True}
+        if any(k in verdict for k in ("PHISHING", "AIRDROP_SPAM", "POISON")):
+            phishing_hits[w] = {"source": "results/tag_verification.json", "verdict": verdict}
     pool_first = {pool: block for pool, block in (await session.execute(
         select(PricePoint.pool_address, func.min(PricePoint.block_num))
         .group_by(PricePoint.pool_address))).all()}
@@ -491,6 +582,12 @@ async def classify_all_wallets(
         def add(label: str, evidence: dict) -> None:
             labels.setdefault(label, (CONF[label], evidence))
 
+        if wallet in infra_addrs:
+            add("POOL_CONTRACT", {"reason": "matches known pool/token/infrastructure address"})
+        elif wallet in rpc_contracts:
+            add("CONTRACT_WALLET", rpc_contracts[wallet])
+        if wallet in phishing_hits:
+            add("PHISHING_SUSPECT", phishing_hits[wallet])
         if wallet in sig_serial:
             add("DEV_SERIAL_RUGGER", sig_serial[wallet])
         elif wallet in sig_dev:

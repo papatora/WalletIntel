@@ -86,13 +86,24 @@ def build_pricing(conn: sqlite3.Connection):
     ):
         pool_for[tok] = pool  # asc -> last write = pool dgn terbanyak titik
 
-    series: dict[str, tuple[list[int], list[float]]] = {}
+    series: dict[str, tuple[list[int], list[float], list[float]]] = {}
     calibrated = 0
     would_calibrate_30x = 0
+
+    def _ep(ts_s: str | None) -> float:
+        if not ts_s:
+            return 0.0
+        try:
+            return datetime.strptime(str(ts_s)[:19], "%Y-%m-%d %H:%M:%S").replace(
+                tzinfo=timezone.utc
+            ).timestamp()
+        except ValueError:
+            return 0.0
+
     for tok, pool in pool_for.items():
         rows = [r for r in conn.execute(
-            "select block_num, price_usd from price_points "
-            "where pool_address=? order by block_num", (pool,)).fetchall() if r[1]]
+            "select block_num, price_usd, ts from price_points "
+            "where pool_address=? order by block_num", (pool,)).fetchall() if r[1] and r[1] > 0]
         if not rows:
             continue
         scale = 1.0
@@ -105,14 +116,24 @@ def build_pricing(conn: sqlite3.Connection):
             if not (1 / CALIBRATE_RATIO <= ratio <= CALIBRATE_RATIO):
                 scale = snap_px / last  # signature bug skala (>=1000x) -> rescale
                 calibrated += 1
-        series[tok] = ([r[0] for r in rows], [r[1] * scale for r in rows])
+        series[tok] = (
+            [r[0] for r in rows],
+            [_ep(r[2]) for r in rows],
+            [r[1] * scale for r in rows],
+        )
 
-    def price_at(tok: str, block: int):
+    def price_at(tok: str, block: int, at_ts: str | None = None, max_gap_s: int = 3600):
         s = series.get(tok)
         if not s:
             return None
         j = bisect.bisect_right(s[0], block) - 1
-        return s[1][j] if j >= 0 else s[1][0]  # fallback: titik pertama sesudah
+        if j < 0:
+            return None  # dilarang pakai harga masa depan!
+        if at_ts is not None and s[1][j] > 0:
+            ep = _ep(at_ts)
+            if ep > 0 and (ep - s[1][j] < 0 or ep - s[1][j] > max_gap_s):
+                return None
+        return s[2][j]
 
     return series, snap, liquidity, price_at, calibrated, would_calibrate_30x
 
@@ -207,40 +228,55 @@ def main() -> int:
           f"{n_calibrated} | yang akan di-rescale rule-30x dataset.py: {n_would_30x}", flush=True)
 
     pump_set = pump_tokens
+    from collections import deque as _deque
     net_all: dict[str, float] = defaultdict(float)
     net_pump: dict[str, float] = defaultdict(float)
     buy_all: dict[str, float] = defaultdict(float)
+    fifo_lots: dict[tuple[str, str], _deque] = defaultdict(_deque)
     last_ts: dict[str, str] = {}
     prov = {"priced_series": 0, "priced_fallback": 0, "unpriced": 0, "outlier": 0}
     prov_pump = {"priced": 0, "unpriced": 0}
     for wa, ta, ts, block, side, amt in conn.execute(
             "select lower(wallet_address), lower(token_address), ts, block_num, "
-            "side, token_amount from swap_events order by ts"):
+            "side, token_amount from swap_events order by block_num, ts"):
         if ts > last_ts.get(wa, ""):
             last_ts[wa] = ts
         is_pump = ta in pump_set
-        p = price_at(ta, block)
-        from_fallback = p is None
-        if from_fallback:
-            p = snap.get(ta)
-        usd = round(amt * p, 2) if (p is not None and amt is not None) else -1
+        p = price_at(ta, block, at_ts=ts)
+        usd = round(amt * p, 2) if (p is not None and amt is not None and amt > 0) else -1
         if usd > (liquidity.get(ta) or 1_000_000):  # lebih besar dari seluruh pool = harga rusak
             usd = -1
             prov["outlier"] += 1
-        if usd < 0:
+        if usd < 0 or p is None:
             prov["unpriced"] += 1
             if is_pump:
                 prov_pump["unpriced"] += 1
+            continue
+        prov["priced_series"] += 1
+        if is_pump:
+            prov_pump["priced"] += 1
+        if str(side).upper() == "BUY":
+            buy_all[wa] += usd
+            fifo_lots[(wa, ta)].append([amt, p])
         else:
-            prov["priced_fallback" if from_fallback else "priced_series"] += 1
-            if is_pump:
-                prov_pump["priced"] += 1
-            sgn = 1.0 if side == "SELL" else -1.0
-            net_all[wa] += sgn * usd
-            if is_pump:
-                net_pump[wa] += sgn * usd
-            if side == "BUY":
-                buy_all[wa] += usd
+            rem = amt
+            lots = fifo_lots[(wa, ta)]
+            cost_basis = 0.0
+            sold_matched = 0.0
+            while rem > 1e-9 and lots:
+                lot = lots[0]
+                take = min(rem, lot[0])
+                cost_basis += take * lot[1]
+                sold_matched += take
+                lot[0] -= take
+                rem -= take
+                if lot[0] <= 1e-9:
+                    lots.popleft()
+            if sold_matched > 1e-9:
+                pnl = sold_matched * p - cost_basis
+                net_all[wa] += pnl
+                if is_pump:
+                    net_pump[wa] += pnl
 
     # ---- 5. label + filter playbook (bot / dead) --------------------------
     labels: dict[str, list] = {}
@@ -281,11 +317,14 @@ def main() -> int:
 
     # Subset "bersih": tanpa label yang bisa menjelaskan net positif tanpa
     # skill (insider/airdrop/dev/sniper/bundler) — kandidat copytrade inti.
-    DIRTY = {"INSIDER", "AIRDROP_FARMER", "PHISHING_TARGET", "DEV",
-             "DEV_SERIAL_RUGGER", "SNIPER", "BUNDLER", "MEV_BOT", "BOT",
-             "SNIPER_BOT", "WHALE_SUS", "CLUSTER_MEMBER"}
+    DIRTY = {"INSIDER", "AIRDROP_FARMER", "PHISHING_TARGET", "PHISHING_SUSPECT",
+             "DEV", "DEV_SERIAL_RUGGER", "SNIPER", "BUNDLER_SUSPECT", "BUNDLER",
+             "MEV_BOT", "BOT", "SNIPER_BOT", "WHALE_SUS", "POOL_CONTRACT",
+             "CONTRACT_WALLET", "MICRO_SCALPER_BOT"}
     for w, v in smart_pos.items():
-        v["clean"] = not any(l in DIRTY for l in v["labels"])
+        v["clean"] = not any(
+            l in DIRTY or l.startswith("CLUSTER_MEMBER") for l in v["labels"]
+        )
         # S-66: wallet distribusi — menjual token yang didapat via transfer
         # non-swap (beli dust $0,10 → jual $314K; kasus wallet #1 playbook)
         # bukan trader copytrade-able: buys harus menutup sebagian net.

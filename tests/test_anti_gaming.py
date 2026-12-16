@@ -41,13 +41,13 @@ def test_airdrop_farmer_excluded():
 
 
 def test_mev_bot_flagged():
-    # 40 machine-gun round trips
+    # 40 machine-gun round trips (<5m hold) -> flagged MEV_BOT / MICRO_SCALPER_BOT and excluded
     positions = [pos(f"0x{i % 4}", 1.05, hours=0.05, entry_block=i * 10,
                      exit_block=i * 10 + 1) for i in range(40)]
     m = compute_metrics(positions, WEIGHTS, now=NOW)
     res = apply_filters(m, positions, [buy_ev("0x1", 1)], WEIGHTS)
     assert "MEV_BOT" in res.flags
-    assert not res.excluded  # flagged, scoring punishes via hold/recency
+    assert res.excluded  # <5m high-frequency bot cannot pass ELITE_EDGE copytrade ranking
 
 
 def test_wash_suspect_roundtrips():

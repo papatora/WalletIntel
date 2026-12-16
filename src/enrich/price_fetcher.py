@@ -32,6 +32,7 @@ from src.utils.rpc_client import EvmRpcClient, V3_SWAP_TOPIC0, v4_swap_topic0
 
 log = logging.getLogger(__name__)
 Q96 = 2 ** 96
+MAX_PRICE_GAP_SECONDS = 3600
 
 
 @dataclass
@@ -39,6 +40,33 @@ class SeriesPoint:
     block: int
     ts: datetime
     price_usd: float
+
+
+def filter_series_outliers(series: list[SeriesPoint]) -> list[SeriesPoint]:
+    """Drop obvious single-block sqrtPriceX96 outlier spikes (S-66: >10x or <0.1x local median)."""
+    valid = [p for p in series if p.price_usd and p.price_usd > 0]
+    n = len(valid)
+    if n < 4:
+        return valid
+    cleaned: list[SeriesPoint] = []
+    for i, pt in enumerate(valid):
+        px = pt.price_usd
+        # O(1) fast path: if adjacent points are within 5x, point is smooth and cannot be a >10x spike
+        if 0 < i < n - 1:
+            p_prev = valid[i - 1].price_usd
+            p_next = valid[i + 1].price_usd
+            if (0.2 * p_prev <= px <= 5.0 * p_prev) and (0.2 * p_next <= px <= 5.0 * p_next):
+                cleaned.append(pt)
+                continue
+        lo = max(0, i - 5)
+        hi = min(n, i + 6)
+        neighbors = sorted(valid[j].price_usd for j in range(lo, hi) if j != i)
+        if len(neighbors) >= 3:
+            med = neighbors[len(neighbors) // 2]
+            if med > 0 and (px > 10.0 * med or px < 0.1 * med):
+                continue
+        cleaned.append(pt)
+    return cleaned
 
 
 def _word(data_hex: str, index: int) -> int:
@@ -114,6 +142,29 @@ class PriceService:
         await self.session.commit()
         jlog(log, logging.INFO, "price series built", points=total, pools=len(pools))
         return total
+
+    async def backfill_pool_forward(
+        self, pool: Pool, to_block: int, max_calls: int | None = None
+    ) -> int:
+        """Fetch Swap logs strictly forward from this pool's latest stored block to `to_block`."""
+        from sqlalchemy import func
+
+        max_blk = (await self.session.execute(
+            select(func.max(PricePoint.block_num)).where(PricePoint.pool_address == pool.address)
+        )).scalar_one_or_none()
+        if max_blk is not None:
+            if max_blk >= to_block:
+                return 0
+            from_block = int(max_blk) + 1
+        else:
+            from_block = max(to_block - settings.price_lookback_blocks, 1)
+        self._series_cache.pop(pool.address, None)
+        added = await self.build_series_for_pool(
+            pool, from_block, to_block, max_calls=max_calls
+        )
+        if added > 0:
+            self._series_cache.pop(pool.address, None)
+        return added
 
     async def build_series_for_pool(self, pool: Pool, from_block: int, to_block: int,
                                     max_calls: int | None = None) -> int:
@@ -309,22 +360,25 @@ class PriceService:
             return await self.eth_price_at(block)
         return None
 
+    async def eth_series_latest(self) -> tuple[float | None, datetime | None]:
+        """Latest ETH USD price and timestamp strictly from DB WETH/stable series (no live oracle)."""
+        if self._eth_pool is None:
+            return None, None
+        series = await self.get_series(self._eth_pool)
+        if not series:
+            return None, None
+        return series[-1].price_usd, series[-1].ts
+
     async def eth_price_at(self, block: int) -> float | None:
-        """ETH USD: series from the ETH/stable pool when available, else the
-        verified DexScreener on-chain oracle (WETH most-liquid pool)."""
+        """ETH USD strictly from ETH/stable pool series at or before `block` (no future price fallback)."""
         if self._eth_pool is not None:
             series = await self.get_series(self._eth_pool)
             if series:
-                prices = [p.block for p in series]
-                idx = bisect.bisect_right(prices, block) - 1
+                blocks = [p.block for p in series]
+                idx = bisect.bisect_right(blocks, block) - 1
                 if idx < 0:
-                    idx = 0
+                    return None
                 return series[idx].price_usd
-        if self._eth_spot is None:
-            from src.analyze.pnl_verifier import eth_oracle_usd
-
-            self._eth_spot = await eth_oracle_usd()
-            jlog(log, logging.INFO, "eth spot oracle fallback", usd=self._eth_spot)
         return self._eth_spot
 
     async def _blockscout_coin_price(self) -> float | None:
@@ -342,13 +396,22 @@ class PriceService:
         if pool_address in self._series_cache:
             return self._series_cache[pool_address]
         rows = (await self.session.execute(
-            select(PricePoint).where(PricePoint.pool_address == pool_address).order_by(PricePoint.block_num)
-        )).scalars().all()
-        series = [SeriesPoint(block=r.block_num, ts=r.ts, price_usd=r.price_usd) for r in rows]
+            select(PricePoint.block_num, PricePoint.ts, PricePoint.price_usd)
+            .where(PricePoint.pool_address == pool_address)
+            .order_by(PricePoint.block_num)
+        )).all()
+        raw_series = [SeriesPoint(block=b, ts=t, price_usd=px) for b, t, px in rows]
+        series = filter_series_outliers(raw_series)
         self._series_cache[pool_address] = series
         return series
 
-    async def price_at(self, token_address: str, block: int) -> float | None:
+    async def price_at(
+        self,
+        token_address: str,
+        block: int,
+        at_ts: datetime | None = None,
+        max_gap_seconds: int = MAX_PRICE_GAP_SECONDS,
+    ) -> float | None:
         pool = self._token_pool.get(token_address.lower())
         if pool is None:
             return None
@@ -358,8 +421,15 @@ class PriceService:
         blocks = [p.block for p in series]
         idx = bisect.bisect_right(blocks, block) - 1
         if idx < 0:
-            idx = 0
-        return series[idx].price_usd
+            return None
+        pt = series[idx]
+        if at_ts is not None and pt.ts is not None and max_gap_seconds > 0:
+            a = at_ts if at_ts.tzinfo else at_ts.replace(tzinfo=timezone.utc)
+            b = pt.ts if pt.ts.tzinfo else pt.ts.replace(tzinfo=timezone.utc)
+            gap = (a - b).total_seconds()
+            if gap < 0 or gap > max_gap_seconds:
+                return None
+        return pt.price_usd
 
     async def window_prices(self, token_address: str, block: int, window_blocks: int) -> list[float]:
         """Prices of the token's pool within ±window around `block` (for percentiles)."""
@@ -374,7 +444,7 @@ class PriceService:
 
     def last_point_ts(self, token: str) -> datetime | None:
         """Timestamp of the most recent known price point for a token."""
-        pool = self._token_pool.get(token)
+        pool = self._token_pool.get(token.lower())
         if pool is None or pool not in self._series_cache:
             return None
         series = self._series_cache[pool]

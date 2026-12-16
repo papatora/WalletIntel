@@ -1,0 +1,769 @@
+{
+  "generated_at": "2026-12-13T18:40:20.774148+00:00",
+  "methodology": "ELITE_EDGE_V1: Exact FIFO lot accounting, non-clairvoyant pricing (<=3600s gap + S-66 outlier filter, stock tokens excluded), Wilson LCB z=1.645 >= 0.45, Profit Factor >= 1.5, Leave-Top-1-Out > 0, +30s latency + 2% RT friction > 0 (total & no-top1), <=30d recency, MICRO_SCALPER_BOT (<5m / same-block) excluded, zero penalty tags.",
+  "audit_summary": {
+    "total_wallets_in_db": 425578,
+    "total_swaps_in_db": 4562182,
+    "wallet_scores_in_db": 150,
+    "basic_fifo_candidates": 405,
+    "elite_edge_count": 24,
+    "db_max_ts": "2026-12-13 17:59:02.000000"
+  },
+  "tier_counts": {
+    "ELITE_EDGE": 24,
+    "MICRO": 7,
+    "MID": 13,
+    "WHALE_ASLI": 4
+  },
+  "horizon_counts": {
+    "HUMAN_SCALPER": 14,
+    "MOONBAG_DIAMOND": 4,
+    "SWING_TRADER": 6
+  },
+  "wallets": [
+    {
+      "address": "0x73DC3210d3368B1c2Ea484c74e4F7D3c405B69fD",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "capital_tier": "WHALE_ASLI",
+      "fifo_pnl_usd": 5761.98,
+      "no_top1_pnl_usd": 5028.33,
+      "lat30_pnl_usd": 4726.45,
+      "lat30_no_top1_pnl_usd": 4063.71,
+      "win_rate": 0.9583,
+      "wilson_lcb": 0.8331,
+      "profit_factor": 7.6132,
+      "closed_positions": 24,
+      "distinct_tokens": 4,
+      "median_hold_min": 6334.6,
+      "last_active": "2026-12-03T00:20:24+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 876.78,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 3.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xB2aA71028679FD1619B6A08ee5FE7db9Dc791317",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "SWING_TRADER",
+      "capital_tier": "WHALE_ASLI",
+      "fifo_pnl_usd": 2847.73,
+      "no_top1_pnl_usd": 2628.69,
+      "lat30_pnl_usd": 2683.95,
+      "lat30_no_top1_pnl_usd": 2471.48,
+      "win_rate": 1.0,
+      "wilson_lcb": 0.9263,
+      "profit_factor": 999.0,
+      "closed_positions": 34,
+      "distinct_tokens": 3,
+      "median_hold_min": 264.06,
+      "last_active": "2026-11-30T01:12:37+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0x7b30cdc21a44faf3a1967aae5a47c6bb69a4a849",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 3.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x7c3A6c65E78Eef599AF1677f3b89E022E0238519",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 2063.37,
+      "no_top1_pnl_usd": 1577.2,
+      "lat30_pnl_usd": 1856.32,
+      "lat30_no_top1_pnl_usd": 1380.5,
+      "win_rate": 0.8182,
+      "wilson_lcb": 0.651,
+      "profit_factor": 6.0949,
+      "closed_positions": 22,
+      "distinct_tokens": 4,
+      "median_hold_min": 2162.69,
+      "last_active": "2026-12-04T21:10:08+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xada5bb90d0de0bd1b6f3938708f49295a8d1f7cb",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 635.63,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x35968ed6Be7260DDB52e8F2433905ee1bb7E2Ac1",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 1495.55,
+      "no_top1_pnl_usd": 1235.89,
+      "lat30_pnl_usd": 873.49,
+      "lat30_no_top1_pnl_usd": 638.84,
+      "win_rate": 0.8214,
+      "wilson_lcb": 0.6759,
+      "profit_factor": 4.0265,
+      "closed_positions": 28,
+      "distinct_tokens": 6,
+      "median_hold_min": 9.38,
+      "last_active": "2026-12-08T15:02:58+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xd782268f600403843484b70710daee6846fc0db8",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xE0b167A748B34198E3cC0F4Fe78C4f65ce7Ce3c2",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 1443.8,
+      "no_top1_pnl_usd": 1104.12,
+      "lat30_pnl_usd": 816.13,
+      "lat30_no_top1_pnl_usd": 508.54,
+      "win_rate": 0.8333,
+      "wilson_lcb": 0.6008,
+      "profit_factor": 8.5962,
+      "closed_positions": 12,
+      "distinct_tokens": 3,
+      "median_hold_min": 7.12,
+      "last_active": "2026-12-09T09:18:48+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x92A8d5ce2EcC201Be0D707f4922Ab6484Bb50d61",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "SWING_TRADER",
+      "capital_tier": "WHALE_ASLI",
+      "fifo_pnl_usd": 7926.47,
+      "no_top1_pnl_usd": 4702.71,
+      "lat30_pnl_usd": 3625.53,
+      "lat30_no_top1_pnl_usd": 475.49,
+      "win_rate": 0.7111,
+      "wilson_lcb": 0.5905,
+      "profit_factor": 2.7736,
+      "closed_positions": 45,
+      "distinct_tokens": 10,
+      "median_hold_min": 637.01,
+      "last_active": "2026-12-10T18:30:47+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 11677.64,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 3.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x452e1344f3ACA6d558B0cC3b81911140059ef95A",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 1063.38,
+      "no_top1_pnl_usd": 828.01,
+      "lat30_pnl_usd": 623.4,
+      "lat30_no_top1_pnl_usd": 459.27,
+      "win_rate": 0.9167,
+      "wilson_lcb": 0.6988,
+      "profit_factor": 9.4018,
+      "closed_positions": 12,
+      "distinct_tokens": 7,
+      "median_hold_min": 28.24,
+      "last_active": "2026-11-30T01:58:53+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xd782268f600403843484b70710daee6846fc0db8",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 865.7,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x2E49b2912a3D1E807000C3350e74474a19a05915",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "capital_tier": "WHALE_ASLI",
+      "fifo_pnl_usd": 516.1,
+      "no_top1_pnl_usd": 424.77,
+      "lat30_pnl_usd": 487.14,
+      "lat30_no_top1_pnl_usd": 399.3,
+      "win_rate": 0.9091,
+      "wilson_lcb": 0.6772,
+      "profit_factor": 40.6066,
+      "closed_positions": 11,
+      "distinct_tokens": 9,
+      "median_hold_min": 5481.28,
+      "last_active": "2026-11-26T02:54:00+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0x204f4436179cf3d0113820e6dd47e52e4e0ad5ad",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 1013.43,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 3.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x16dF5A52ee048c0df2eE0aF54551647418Cf3BA5",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 927.56,
+      "no_top1_pnl_usd": 572.96,
+      "lat30_pnl_usd": 684.6,
+      "lat30_no_top1_pnl_usd": 345.03,
+      "win_rate": 0.75,
+      "wilson_lcb": 0.4601,
+      "profit_factor": 13.5489,
+      "closed_positions": 8,
+      "distinct_tokens": 5,
+      "median_hold_min": 12.47,
+      "last_active": "2026-12-09T19:46:26+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xA9788b84c5fFa8D4Be88E05CFA54cFEDa711727d",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 706.13,
+      "no_top1_pnl_usd": 589.24,
+      "lat30_pnl_usd": 437.59,
+      "lat30_no_top1_pnl_usd": 323.49,
+      "win_rate": 0.8182,
+      "wilson_lcb": 0.6852,
+      "profit_factor": 4.3721,
+      "closed_positions": 33,
+      "distinct_tokens": 9,
+      "median_hold_min": 104.48,
+      "last_active": "2026-12-12T16:30:02+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xeb5c1e9b4ba2f6a0bfb95d8a78de27b93d36caff",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 466.51,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x80ca111fba385220464dA1D404044FF9bDB1ec4F",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MICRO",
+      "fifo_pnl_usd": 713.92,
+      "no_top1_pnl_usd": 513.58,
+      "lat30_pnl_usd": 446.7,
+      "lat30_no_top1_pnl_usd": 314.57,
+      "win_rate": 1.0,
+      "wilson_lcb": 0.6488,
+      "profit_factor": 999.0,
+      "closed_positions": 5,
+      "distinct_tokens": 3,
+      "median_hold_min": 37.05,
+      "last_active": "2026-12-09T09:11:18+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 1.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xFE0EA6e74a3107CF67B00ee8B00a13107bBbB938",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "SWING_TRADER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 750.82,
+      "no_top1_pnl_usd": 443.65,
+      "lat30_pnl_usd": 493.49,
+      "lat30_no_top1_pnl_usd": 210.55,
+      "win_rate": 0.6875,
+      "wilson_lcb": 0.482,
+      "profit_factor": 6.5886,
+      "closed_positions": 16,
+      "distinct_tokens": 6,
+      "median_hold_min": 743.33,
+      "last_active": "2026-12-07T14:33:48+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 610.87,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x12Dc6A7126EcD22b3eEDF66a825094d176C84F5E",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 505.54,
+      "no_top1_pnl_usd": 348.39,
+      "lat30_pnl_usd": 334.98,
+      "lat30_no_top1_pnl_usd": 191.92,
+      "win_rate": 0.8571,
+      "wilson_lcb": 0.5477,
+      "profit_factor": 5.3458,
+      "closed_positions": 7,
+      "distinct_tokens": 4,
+      "median_hold_min": 23.29,
+      "last_active": "2026-12-09T19:45:14+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x7e9fB492FC12e2D9550e706f8Af0EdF069252125",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 879.29,
+      "no_top1_pnl_usd": 625.85,
+      "lat30_pnl_usd": 423.86,
+      "lat30_no_top1_pnl_usd": 186.15,
+      "win_rate": 0.8214,
+      "wilson_lcb": 0.6759,
+      "profit_factor": 11.167,
+      "closed_positions": 28,
+      "distinct_tokens": 8,
+      "median_hold_min": 52.63,
+      "last_active": "2026-12-04T06:05:03+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0x076ecda95837769f481b35286d63815f35097a41",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 469.98,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xF4191C4a850528ccB2D70e8a3d260f0eD88f601A",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MICRO",
+      "fifo_pnl_usd": 561.51,
+      "no_top1_pnl_usd": 332.06,
+      "lat30_pnl_usd": 339.35,
+      "lat30_no_top1_pnl_usd": 123.4,
+      "win_rate": 0.8333,
+      "wilson_lcb": 0.4976,
+      "profit_factor": 41.196,
+      "closed_positions": 6,
+      "distinct_tokens": 3,
+      "median_hold_min": 23.26,
+      "last_active": "2026-12-08T23:30:59+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 1.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x21B052502547a2F6843cC5ed21931a06A51FD538",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 331.04,
+      "no_top1_pnl_usd": 182.3,
+      "lat30_pnl_usd": 233.87,
+      "lat30_no_top1_pnl_usd": 118.75,
+      "win_rate": 0.8889,
+      "wilson_lcb": 0.6232,
+      "profit_factor": 8.736,
+      "closed_positions": 9,
+      "distinct_tokens": 3,
+      "median_hold_min": 12.58,
+      "last_active": "2026-12-03T15:25:16+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0x32c152502547a2f6843cc5ed21931a06a51fe649",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xbbD9B986c33fF7AC1b3B4964132Adc93Ed3545c6",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 461.61,
+      "no_top1_pnl_usd": 219.36,
+      "lat30_pnl_usd": 190.8,
+      "lat30_no_top1_pnl_usd": 62.52,
+      "win_rate": 0.8333,
+      "wilson_lcb": 0.4976,
+      "profit_factor": 14.14,
+      "closed_positions": 6,
+      "distinct_tokens": 4,
+      "median_hold_min": 9.29,
+      "last_active": "2026-12-09T19:52:36+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x16fd923a0401D509E525Be6c5902B97564405a68",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MICRO",
+      "fifo_pnl_usd": 114.16,
+      "no_top1_pnl_usd": 84.62,
+      "lat30_pnl_usd": 69.33,
+      "lat30_no_top1_pnl_usd": 45.71,
+      "win_rate": 1.0,
+      "wilson_lcb": 0.7688,
+      "profit_factor": 999.0,
+      "closed_positions": 9,
+      "distinct_tokens": 5,
+      "median_hold_min": 8.45,
+      "last_active": "2026-12-10T20:02:05+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0xc9f787fd5a67c0522349848ce888b619d0fe42a3",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 78.15,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 1.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xeF50043d962a57D4811B03af4cbaCcFC7Ee13793",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 159.33,
+      "no_top1_pnl_usd": 116.02,
+      "lat30_pnl_usd": 79.43,
+      "lat30_no_top1_pnl_usd": 41.34,
+      "win_rate": 0.7368,
+      "wilson_lcb": 0.5491,
+      "profit_factor": 6.1217,
+      "closed_positions": 19,
+      "distinct_tokens": 4,
+      "median_hold_min": 112.62,
+      "last_active": "2026-11-14T16:08:37+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0x076ecda95837769f481b35286d63815f35097a41",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 367.78,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xc7170E21bC2aE8D11Df525D9Ec9612291a566D94",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "SWING_TRADER",
+      "capital_tier": "MICRO",
+      "fifo_pnl_usd": 91.05,
+      "no_top1_pnl_usd": 49.49,
+      "lat30_pnl_usd": 67.72,
+      "lat30_no_top1_pnl_usd": 27.45,
+      "win_rate": 0.7778,
+      "wilson_lcb": 0.5036,
+      "profit_factor": 7.0181,
+      "closed_positions": 9,
+      "distinct_tokens": 5,
+      "median_hold_min": 705.8,
+      "last_active": "2026-11-21T13:47:18+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": "0x581affb9ad193167dab6c3ade14da8bade3585a4",
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 37.83,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 1.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x7021a929883a9B2d8BE8F30920Dd02bAEe905730",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "capital_tier": "MICRO",
+      "fifo_pnl_usd": 41.66,
+      "no_top1_pnl_usd": 22.74,
+      "lat30_pnl_usd": 28.67,
+      "lat30_no_top1_pnl_usd": 11.21,
+      "win_rate": 1.0,
+      "wilson_lcb": 0.6488,
+      "profit_factor": 999.0,
+      "closed_positions": 5,
+      "distinct_tokens": 3,
+      "median_hold_min": 7178.06,
+      "last_active": "2026-12-10T20:02:05+00:00",
+      "onchain_proof": {
+        "is_eoa": null,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 31.02,
+        "same_block_rts": 0,
+        "gmgn_status": null
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 1.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0xBB47795E52D502E25b398Eda4F0b5EB40B217DA5",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "SWING_TRADER",
+      "capital_tier": "MID",
+      "fifo_pnl_usd": 2293.41,
+      "no_top1_pnl_usd": 1266.25,
+      "lat30_pnl_usd": 851.68,
+      "lat30_no_top1_pnl_usd": 8.37,
+      "win_rate": 0.7273,
+      "wilson_lcb": 0.4795,
+      "profit_factor": 115.7217,
+      "closed_positions": 11,
+      "distinct_tokens": 3,
+      "median_hold_min": 585.73,
+      "last_active": "2026-11-19T20:36:23+00:00",
+      "onchain_proof": {
+        "is_eoa": null,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": null
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 2.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x5972d18aF9d29Dd492D8601E613F76401d0aB149",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "SWING_TRADER",
+      "capital_tier": "MICRO",
+      "fifo_pnl_usd": 16.19,
+      "no_top1_pnl_usd": 10.68,
+      "lat30_pnl_usd": 10.55,
+      "lat30_no_top1_pnl_usd": 6.01,
+      "win_rate": 0.8333,
+      "wilson_lcb": 0.4976,
+      "profit_factor": 999.0,
+      "closed_positions": 6,
+      "distinct_tokens": 4,
+      "median_hold_min": 126.97,
+      "last_active": "2026-12-04T17:46:52+00:00",
+      "onchain_proof": {
+        "is_eoa": null,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 27.22,
+        "same_block_rts": 0,
+        "gmgn_status": null
+      },
+      "copytrade_params": {
+        "delay_s": 30,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 1.0,
+        "max_price_impact_pct": 1.0
+      }
+    },
+    {
+      "address": "0x2c81B50525D5E152c0FBe9f9d6b1Ee3C5594C797",
+      "tier": "ELITE_EDGE",
+      "horizon_style": "HUMAN_SCALPER",
+      "capital_tier": "MICRO",
+      "fifo_pnl_usd": 234.66,
+      "no_top1_pnl_usd": 129.94,
+      "lat30_pnl_usd": 101.35,
+      "lat30_no_top1_pnl_usd": 4.06,
+      "win_rate": 1.0,
+      "wilson_lcb": 0.6488,
+      "profit_factor": 999.0,
+      "closed_positions": 5,
+      "distinct_tokens": 4,
+      "median_hold_min": 13.94,
+      "last_active": "2026-12-09T19:48:10+00:00",
+      "onchain_proof": {
+        "is_eoa": true,
+        "funder": null,
+        "sybil_cluster": null,
+        "unmatched_sell_usd": 0.0,
+        "same_block_rts": 0,
+        "gmgn_status": "not_queried"
+      },
+      "copytrade_params": {
+        "delay_s": 15,
+        "kelly_fraction": 0.25,
+        "max_alloc_pct": 1.0,
+        "max_price_impact_pct": 1.0
+      }
+    }
+  ]
+}

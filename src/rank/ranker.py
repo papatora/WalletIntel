@@ -33,7 +33,11 @@ def rank_wallets(
     Wallets carrying hard-exclusion flags (LOW_DATA / AIRDROP_FARMER etc.)
     must already be filtered out by the caller.
     """
-    ordered = sorted(scored, key=lambda t: t[3], reverse=True)
+    ordered = sorted(
+        scored,
+        key=lambda t: (bool(getattr(t[1], "elite_edge", False)), t[3]),
+        reverse=True,
+    )
     ranked: list[RankedWallet] = []
     for i, (wallet, metrics, positions, score, flags, cluster_id) in enumerate(ordered, start=1):
         ranked.append(RankedWallet(

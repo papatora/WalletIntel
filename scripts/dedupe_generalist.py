@@ -15,13 +15,14 @@ from __future__ import annotations
 import json
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 DB = REPO / "data" / "topwallet.db"
 IDLE_DAYS = 30
-BLOCKS_PER_DAY = 864_000
+# Note: Robinhood Chain testnet blocks ~0.1-0.25s; block offsets are misleading
+# compared to SwapEvent.ts wall-clock timestamps. Use SwapEvent.ts directly!
 
 
 def main() -> int:
@@ -56,60 +57,70 @@ def main() -> int:
         if multi2:
             print(f"{bucket} duplikat dgn label khusus dihapus: {len(multi2)}")
 
-    # ---- 2. bucket GENERALIST: DORMANT / ACTIVE_MIN ---------------------
-    cur_block = 80_200_000  # aproksimasi; dipertajam di bawah
-    try:
-        cur_block = int(conn.execute(
-            "select max(block_num) from price_points").fetchone()[0])
-    except Exception:
-        pass
-    cutoff = cur_block - IDLE_DAYS * BLOCKS_PER_DAY
+    # ---- 2. bucket GENERALIST: DORMANT / ACTIVE_MIN (single-scan in Python, index-free) ---
+    swap_cnt: dict[str, int] = {}
+    swap_max: dict[str, str] = {}
+    global_max_ts = ""
+    for wa, ts_s in conn.execute("select lower(wallet_address), ts from swap_events"):
+        if not wa:
+            continue
+        swap_cnt[wa] = swap_cnt.get(wa, 0) + 1
+        tstr = str(ts_s or "")
+        if tstr > swap_max.get(wa, ""):
+            swap_max[wa] = tstr
+        if tstr > global_max_ts:
+            global_max_ts = tstr
 
-    dormant = [r[0] for r in conn.execute("""
-        select a from (
-          select lower(se.wallet_address) a, count(*) n, max(se.block_num) mx
-          from swap_events se
-          group by lower(se.wallet_address)
-          having count(*) between 1 and 2
-        ) s
-        join wallet_labels wl on lower(wl.wallet_address) = s.a
-        where wl.label = 'GENERALIST'
-          and lower(s.a) not in (select lower(wallet_address) from wallet_labels
-                                  where label != 'GENERALIST')
-          and s.mx < ?
-        group by a
-    """, (cutoff,))]
+    if global_max_ts:
+        ref_dt = datetime.strptime(global_max_ts[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    else:
+        ref_dt = datetime.now(timezone.utc)
+    cutoff_ts = (ref_dt - timedelta(days=IDLE_DAYS)).strftime("%Y-%m-%d %H:%M:%S")
+
+    lbls_by_w: dict[str, set[str]] = {}
+    for wa, lbl in conn.execute("select lower(wallet_address), label from wallet_labels"):
+        lbls_by_w.setdefault(wa, set()).add(lbl)
+
+    # Demote expired ACTIVE_MIN labels whose latest swap is older than IDLE_DAYS
+    stale_active = [
+        a for a, sset in lbls_by_w.items()
+        if "ACTIVE_MIN" in sset and swap_max.get(a, "") < cutoff_ts
+    ]
+    if stale_active:
+        conn.executemany(
+            "delete from wallet_labels where lower(wallet_address)=? and label='ACTIVE_MIN'",
+            [(a,) for a in stale_active],
+        )
+        for a in stale_active:
+            lbls_by_w[a].discard("ACTIVE_MIN")
+        print(f"ACTIVE_MIN kedaluwarsa (>30h) dihapus: {len(stale_active)} wallet")
+
+    dormant = [
+        a for a, sset in lbls_by_w.items()
+        if sset == {"GENERALIST"} and 1 <= swap_cnt.get(a, 0) <= 2 and swap_max.get(a, "") < cutoff_ts
+    ]
     for a in dormant:
         conn.execute(
             """insert into wallet_labels (wallet_address, label, confidence,
                  evidence, assigned_at)
                values (?, 'DORMANT', 0.9, ?, ?)
                on conflict(wallet_address, label) do nothing""",
-            (a, json.dumps({"rule": "1-2 swap, max block < cutoff 30d",
-                            "cutoff_block": cutoff}), now))
+            (a, json.dumps({"rule": "1-2 swap, max ts < cutoff 30d",
+                            "cutoff_ts": cutoff_ts}), now))
     print(f"DORMANT dicatat: {len(dormant)} wallet")
 
-    active = [r[0] for r in conn.execute("""
-        select a from (
-          select lower(se.wallet_address) a, count(*) n, max(se.block_num) mx
-          from swap_events se
-          group by lower(se.wallet_address)
-          having count(*) >= 3
-        ) s
-        join wallet_labels wl on lower(wl.wallet_address) = s.a
-        where wl.label = 'GENERALIST'
-          and lower(s.a) not in (select lower(wallet_address) from wallet_labels
-                                  where label != 'GENERALIST')
-          and s.mx >= ?
-        group by a
-    """, (cutoff,))]
+    active = [
+        a for a, sset in lbls_by_w.items()
+        if sset == {"GENERALIST"} and swap_cnt.get(a, 0) >= 3 and swap_max.get(a, "") >= cutoff_ts
+    ]
     for a in active:
         conn.execute(
             """insert into wallet_labels (wallet_address, label, confidence,
                  evidence, assigned_at)
                values (?, 'ACTIVE_MIN', 0.9, ?, ?)
                on conflict(wallet_address, label) do nothing""",
-            (a, json.dumps({"rule": ">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain"}),
+            (a, json.dumps({"rule": ">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain",
+                            "cutoff_ts": cutoff_ts}),
              now))
     print(f"ACTIVE_MIN dicatat: {len(active)} wallet")
     conn.commit()

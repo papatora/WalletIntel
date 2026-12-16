@@ -2435,3 +2435,25 @@ lain — JANGAN disentuh).
   early ≥2 pump 8.189.
 - Commit: `4a09335` (chore night otomatis) + `d9d0ee7` (S-69 results) — push
   origin main OK. PRE_COMPACT sinkron ke Obsidian (Sniper Token/TopWallet).
+
+## SNAPSHOT S-70 — 2026-12-13: AUDIT MENYELURUH & UPGRADE `ELITE_EDGE_V1` + `wallet_scores 1 -> 150`
+
+### A. `book_of_trade/` & Spesifikasi Kuantitatif
+- Koleksi 9 PDF open-access Web2 & Web3 (`book_of_trade/pdfs/`): Bailey & López de Prado (2014), Thorp (1997), Huynh et al. (2024), Victor & Weintraud (2021), Daian et al. (2019), Zhou et al. (2020), Werner et al. (2022), Uniswap v3 & v4 Whitepaper.
+- Dokumen referensi baru: `book_of_trade/README.md` dan `book_of_trade/TRADING_MIND_TO_ONCHAIN_SPEC.md` (konversi edge trading & psikologi ke pembuktian Web3 on-chain).
+- Backup pre-audit tersimpan di lokal `backups/pre-audit-20261213/` dan VPS `/opt/topwallet/backups/pre-audit-20261213/` (`code_backup.tar.gz` 469K + `topwallet.db.bak` 6.3G).
+
+### B. 12 Bug Struktural Diperbaiki & Upgrade Mesin `ELITE_EDGE_V1`
+1. **FIFO Exact (`src/analyze/position_calculator.py`)**: Mengganti weighted-average menjadi antrean lot `collections.deque` (`build_positions_detailed` melacak `same_block_rt`, `entry_blocks`, `buy_vol_usd`, `unmatched_sell_usd`).
+2. **Non-Clairvoyant Pricing (`src/enrich/price_fetcher.py`, `src/pipeline.py`, `dataset.py`, `playbook_smart_confluence.py`)**: Menghapus total `if idx < 0: idx = 0` (-> `None`), memaksa batas celah `MAX_PRICE_GAP_SECONDS = 3600`, menerapkan filter outlier S-66 O(1), menambahkan `eth_series_latest()` & `backfill_pool_forward()`, dan optimasi tuple column query (`get_series`).
+3. **Verifikasi PnL R1/R2/R3 (`src/analyze/pnl_verifier.py`, `src/pipeline.py`)**: R1 membaca seri V4 `ETH/USDG` `0xbac3aa...` (`1476.9249` vs oracle `1476.8`, selisih `0.0085%` <= 2%); R2 memakai `px / pe` + dukungan router-hop `Swap` receipt log; R3 menyingkirkan open/dust basi tanpa menolak posisi closed terverifikasi.
+4. **Hapus `skipped` Death-Trap & Fix `_commit_locked` (`src/pipeline.py`, `src/analyze/wallet_classifier.py`)**: Menghapus seluruh `wallet.status = 'skipped'`, menambahkan `rollback()` + `reapply()` pada `_commit_locked`, dan mencegah OOM 8GB VPS dengan pembebasan cache + `_SlimEv` tuple ringan.
+5. **Scoring `ELITE_EDGE` & Anti-Gaming (`config/scoring_weights.json`, `wallet_scorer.py`, `anti_gaming.py`, `ranker.py`, `export.py`)**: `min_positions=5`, `min_distinct_tokens=3`, `min_realized_pnl_usd=50`, `wilson_lcb (z=1.645) >= 0.45`, `profit_factor >= 1.5`, `no_top1_pnl_usd > 0`, `+30s` latensi (`eff_entry = max(p_lat, entry_px)`) + `2%` RT friction > 0, `30d` recency, mengecualikan `MICRO_SCALPER_BOT` (`<5m` atau `same_blk>=1`), `SINGLE_TOKEN_SAMPLE`, `INSIDER_SUSPECT`, `UNMATCHED_SELL_TRAP` (`>25%`), dan token saham (`sweep_skip_tokens.json`).
+6. **Classifier, Overrides & Lokal (`wallet_classifier.py`, `tag_overrides.py`, `wallet_monitor.py`, 6 scripts)**: Perbaikan FIFO `_mev_signal`, multi-sinyal `_dev_signals`, auto-tag `POOL_CONTRACT` & `PHISHING_SUSPECT`, `apply_overrides_to_db/sqlite`, router-hop monitor, proteksi `WETH/USDG` di `kerucutkan.py`, dan `SwapEvent.ts` 30d cutoff di `dedupe_generalist.py`.
+
+### C. Hasil Terverifikasi di VPS & Lokal (2026-12-13)
+- **VPS DB**: `wallets_in_db: 425,578`, `swap_events: 4,562,182`, `wallet_scores: 1 -> 150`, `wallets_classified: 226,258`, `labels_assigned: 245,209` (`POOL_CONTRACT` baru +579, `SMART_TRACKER: 40`), `topwallet-supervisor: active`, disk `14G Avail` (71%).
+- **Verifikasi On-Chain (`results/onchain_verification_20261213.json`)**: `checked=120`, `eoa_clean=23`, `contracts=6`, `sybil=0`, `overrides_applied_db=10134` (hanya sumber legal bebas CAPTCHA: RPC + Alchemy + GMGN OpenAPI; tanpa solver CAPTCHA/2captcha).
+- **Kontrak Copy-Trade Fase 3 (`results/elite_copytrade_wallets.json`)**: `basic_fifo_candidates: 405`, **`ELITE_EDGE: 24`** (`WHALE_ASLI: 4`, `MID: 13`, `MICRO: 7`; `HUMAN_SCALPER: 14`, `SWING_TRADER: 6`, `MOONBAG_DIAMOND: 4`). Top #1 `0x73DC3210...` (`$5,761.98` FIFO / `$4,063.71` lat30 no-top1 / LCB `0.8331`), Top #2 `0xB2aA7102...` (`$2,847.73` FIFO / `34/34` win `100%` / LCB `0.9263`).
+- **Lokal**: `dedupe_generalist` hapus `32,361` `ACTIVE_MIN` kedaluwarsa; `playbook_smart_confluence`: `SMART net>0: 239 (bersih: 97)`, `priced_fallback=0`, `confluence=137`; `dataset.py`: `wallets=226,258`, `pricing_mode=historical`, `priced_fallback=0`, `calibrated=0`.
+

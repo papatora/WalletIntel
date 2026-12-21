@@ -2483,4 +2483,40 @@ lain — JANGAN disentuh).
 3. Refresh lokal: `.venv\Scripts\python.exe scripts/playbook_smart_confluence.py` dan verifikasi `"Database Local only/html/dataset.py"` (`pricing_mode=historical`, `priced_fallback=0`).
 4. Commit + push hasil delta & `PRE_COMPACT` terbaru.
 
+## SNAPSHOT S-72 — 2026-12-21 (15 Siklus Otonom Tuntas -> `64 ELITE_EDGE`, Audit Alchemy Full & Isolasi Anti-Spam, Delta 20 Des Tuntas)
+
+### A. Hasil Run Otonom VPS (16–20 Des, Pasca Fix S-71)
+- `topwallet-supervisor` berhasil menyelesaikan **15 siklus penuh tanpa OOM (`NRestarts=0`, `0` OOM di `dmesg`)** setelah fix S-71 (`5ebce07..37f380c`).
+- Pertumbuhan VPS DB per **20 Des `08:41–08:48 UTC`** (`db_max_ts: 2026-12-20 02:34:04`, swap terakhir `11:57:33`):
+  - `tokens_in_db: 3,554` · `pools_in_db: 3,588` · `wallets_in_db: 448,085` (raw `449,020`) · `swap_events: 6,645,866` (raw `6,660,695`, naik +2,13 jt!).
+  - `wallets_scored: 898` · `top_wallets_count (verified): 149` · `wallets_classified: 234,544` · `labels_assigned: 254,251`.
+  - **`ELITE_EDGE`: naik `24 -> 64` wallet** (`WHALE_ASLI: 10`, `MID: 35`, `MICRO: 19`; `HUMAN_SCALPER: 48`, `SWING_TRADER: 10`, `MOONBAG_DIAMOND: 6`).
+  - Top 3 `WHALE_ASLI`: `0x73DC...69fD` (`$5,699.83` FIFO / `$3,983.91` lat30 no-top1 / LCB `0.7991`), `0xc2c6...D493` (`$5,420.04` / `$2,623.72` / `0.5352`), `0xB2aA...1317` (`$2,847.73` / `$2,471.48` / `0.9263`).
+
+### B. Audit Alchemy RPC (Masked — Tanpa Mencetak Key Mentah)
+- **Penyebab penuh**: **YA — `WalletIntel` (`/opt/topwallet/.env`: `topwallet-supervisor` + `volume_sweep.py`)** menghabiskan kuota bulanan selama 15 siklus (tidak ada bot lain di VPS yang memakai key tersebut).
+- **Probe live 8 key di `Alchemy rpc.txt`**:
+  - `RPC 0` (`alch_s...qHcb`): `403` (`ROBINHOOD_MAINNET` & `ETH_MAINNET` belum aktif di app).
+  - `RPC 1` (`koEw2j...Wzw9`): `403` (`team inactive` — sudah nonaktif, tidak ada di `.env`).
+  - `RPC 2..7` (`alch_b...r3uS`, `alch_T...yMts`, `alch_Z...uJhq`, `alch_j...AcjC`, `alch_2...1dD3`, `alch_e...rZcy`): **seluruh 6 key `429 Monthly capacity limit exceeded`**.
+- **Fallback API Robinhood Chain (4663)**:
+  - `https://rpc.mainnet.chain.robinhood.com`: **`200 OK`** (gratis, aktif untuk `eth_blockNumber`/`eth_getLogs`/`eth_getCode`/`analyze`/`export`).
+  - `Etherscan V2` (kedua key): akses gratis dinonaktifkan Etherscan untuk chain 4663.
+  - `Blockscout`: `403 Cloudflare` (tidak dibypass).
+- **Isolasi anti-spam diterapkan (`[VPS]` + `[PC]`)**:
+  - Backup `.env`: VPS `/opt/topwallet/.env.bak.20261221` (`chmod 600`), PC `backups/env.bak.20261221` (gitignored).
+  - `EVM_RPC_ENDPOINTS` di VPS & PC diganti menjadi hanya `https://rpc.mainnet.chain.robinhood.com` (`active_alchemy_lines=0`).
+  - `[VPS]`: `topwallet-supervisor` dihentikan (`inactive`), cron `watchdog.py` dan `volume_sweep.py` di-comment (`# PAUSED_20261221_ALCHEMY_FULL`), `trending_scanner.py` (GMGN) & bot lain tidak disentuh.
+
+### C. Delta Harian, Playbook, Explorer & Tests (`[PC]`, 21 Des)
+- **`night_delta.py` (`exit=0`)**: dump **19,155,333 statement** (123 part MD5-verified), rebuild lokal `449,020` wallet / `6,660,695` swap / `11,783,938` `price_points` / `149` `wallet_scores` / `max_ts 2026-12-20 11:57:33`.
+- **`post_delta_reapply.py`**: `wallet_social` restore `1,473`, label lokal `34,199`, `classify_local` `+1,087` label baru (`classify_contracts_noise` timeout 3600s karena Etherscan free plan chain 4663 nonaktif).
+- **`kerucutkan.py --apply`**: DB lokal **`7,081.4 MB -> 5,411.1 MB` (−1,670.3 MB)**, prune `261,367` wallet noise, downsample `693,028` price points, `wallet_labels.json`: `187,465` wallets / `241,522` rows.
+- **`playbook_smart_confluence.py` (`exit=0`)**: `3,592` pool, `560` pump ≥20x, `early >=2 pump: 12,489`, **`SMART (net>0): 593` (bersih: `199`)**, `confluence: 145`, `priced_fallback: 0` (`priced_series: 2,566,186`).
+- **`dataset.py` (`exit=0`)**: `pricing_mode="historical"`, `priced_fallback=0`, `calibrated=[]`, `price_points=11,090,528`.
+- **VPS disk**: `12G Avail` (part dump sementara & snapshot 7 Des sudah dibersihkan).
+- **Tests**: `.venv\Scripts\python.exe -m pytest -q` → **`127 passed, 2 warnings`**.
+- **Catatan re-enable saat key Alchemy baru tersedia / kuota reset**: set `SUPERVISOR_CHECK_INTERVAL=14400` (4 jam) dan batasi `volume_sweep.py` ke tiap 30–60 menit agar kuota CU bulanan bertahan penuh 30 hari.
+
+
 

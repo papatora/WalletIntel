@@ -2518,5 +2518,22 @@ lain — JANGAN disentuh).
 - **Tests**: `.venv\Scripts\python.exe -m pytest -q` → **`127 passed, 2 warnings`**.
 - **Catatan re-enable saat key Alchemy baru tersedia / kuota reset**: set `SUPERVISOR_CHECK_INTERVAL=14400` (4 jam) dan batasi `volume_sweep.py` ke tiap 30–60 menit agar kuota CU bulanan bertahan penuh 30 hari.
 
+## SNAPSHOT S-73 — 2026-12-24 (GitHub PAT Restored + Push Backlog, GMGN Pool Sync, Audit EOA `64/64 ELITE_EDGE` Bersih)
+
+### A. GitHub PAT Baru & Sync Repo
+- PAT terbaru di `github pat.txt` diverifikasi `HTTP 200` (`papatora`, `repo=200 admin/push=True`).
+- Diperbarui di `[PC]` `.env` + remote `origin`, serta `[VPS]` `/opt/topwallet/.env` (tanpa mencetak token).
+- Backlog commit `c8db125` + `254d341` berhasil di-push (`836332f..254d341 main -> main`, `UNPUSHED: NONE`).
+
+### B. 3-Day Catch-Up Tanpa Alchemy (`[VPS]` + `[PC]`)
+- **Status Alchemy per 24 Des**: `RPC 2..7` masih **`429 Monthly capacity limit exceeded`**, `RPC 0` masih `403` (`ROBINHOOD_MAINNET` belum aktif), `RPC 1` `403` (`team inactive`). `topwallet-supervisor` tetap `inactive` (anti-spam), VPS disk **`12G Avail`**, RAM avail `4,451 MB`, Swap `267/2,047 MB`.
+- **DB VPS vs PC**: identik di `max_swap = 2026-12-20 11:57:33` (`449,020` wallets, `6,660,695` swaps) — tidak perlu re-dump `night_delta.py` sampai ada swap baru.
+- **GMGN `wallet_pool.json` synced `[VPS] -> [PC]`**: `2026-12-24T14:00:31Z`, `runs = 1,853`, **`wallets = 12,448`** (lokal sebelumnya tertinggal di 30 Sep).
+  - **Temuan log `trending_scan.log`**: muncul `[gmgn] http 429 /v1/market/rank: RATE_LIMIT_BANNED` (VPS IP kena temp ban karena cron `*/30` di `rps=2.0`, meskipun masih `scan done: tokens=30 total_wallets=12448 tagged=5470 stats_used=0`). Rekomendasi throttle cron GMGN ke tiap 2–4 jam + `rps=0.5`.
+- **Audit on-chain `eth_getCode` gratis (`https://rpc.mainnet.chain.robinhood.com`) pada 64 `ELITE_EDGE` (`results/onchain_verification_20261224.json`)**:
+  - **`checked = 64` · `EOA = 56` · `EIP7702_EOA = 8` · `CONTRACT = 0` · `ERR = 0`** (100% EOA valid, tidak ada kontrak/router nyelinap!).
+  - File laporan disinkron ke `[PC]` dan `[VPS]`.
+
+
 
 

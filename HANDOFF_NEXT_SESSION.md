@@ -1,30 +1,29 @@
-# HANDOFF — STATUS TERBARU & PANDUAN SESI BERIKUTNYA (2026-12-21 / S-72)
+# HANDOFF — STATUS TERBARU & PANDUAN SESI BERIKUTNYA (2026-12-24 / S-73)
 
 > Dokumen ringkas agar sesi berikutnya langsung nyambung tanpa kehilangan konteks.
-> Detail lengkap historis dan angka terverifikasi ada di `PRE_COMPACT.md` (**S-70, S-71, S-72**) dan `docs/FIXED_LEDGER.md`.
+> Detail lengkap historis dan angka terverifikasi ada di `PRE_COMPACT.md` (**S-70, S-71, S-72, S-73**) dan `docs/FIXED_LEDGER.md`.
 
 ---
 
 ## WAJIB BACA DULU DI AWAL SESI
 
-1. `PRE_COMPACT.md` — baca **SNAPSHOT S-71** dan **SNAPSHOT S-72** di bagian paling bawah.
+1. `PRE_COMPACT.md` — baca **SNAPSHOT S-71, S-72, S-73** di bagian paling bawah.
 2. `SECURITY_POLICY.md` — scraping/heavy pipeline = VPS only (`TOPWALLET_RUN_ENV=vps`); jangan sentuh repo luar (`CalloutTracker/`, `TokenSniper/` tetap read-only); jangan pernah pakai solver CAPTCHA/2captcha.
 3. `docs/FIXED_LEDGER.md` — daftar bug yang sudah tuntas & terverifikasi (JANGAN re-open).
 4. Konvensi laporan: selalu tag **[VPS]** (78.31.250.202, `/opt/topwallet`) atau **[PC]** (lokal Windows `C:\Users\ROG\Documents\ClaudeCode\AlphaIntel\WalletIntel`, `.venv\Scripts\python.exe`). Jangan pernah mencetak raw key `.env`. Jangan pernah meninggalkan background task berjalan saat membalas user.
 
 ---
 
-## KONDISI SAAT INI (terverifikasi 2026-12-21 / S-72)
+## KONDISI SAAT INI (terverifikasi 2026-12-24 / S-73)
 
-- **Tests `[PC]`**: `.venv\Scripts\python.exe -m pytest -q` → **`127 passed, 2 warnings`**.
-- **Engine `[VPS]` sengaja DIJEDA sementara (anti-spam Alchemy)**:
-  - Selama 16–20 Des, `topwallet-supervisor` menyelesaikan **15 siklus penuh tanpa OOM (`NRestarts=0`, `0` OOM)**.
-  - Seluruh 6 key Alchemy aktif (`RPC 2..7`) penuh kuota bulanan (`429 Monthly capacity limit exceeded`), `RPC 0` belum mengaktifkan `ROBINHOOD_MAINNET`, `RPC 1` `team inactive`.
-  - `.env` di `[VPS]` (backup `/opt/topwallet/.env.bak.20261221`) dan `[PC]` (backup `backups/env.bak.20261221`) kini hanya berisi `EVM_RPC_ENDPOINTS=https://rpc.mainnet.chain.robinhood.com` (`0` Alchemy aktif).
-  - `topwallet-supervisor.service` = **`inactive`**, cron `watchdog.py` & `volume_sweep.py` di-pause (`# PAUSED_20261221_ALCHEMY_FULL`). `trending_scanner.py` (GMGN) dan layanan VPS lain tidak disentuh. Disk kosong VPS = **`12 GB Avail`**.
-- **Data & Ranking Terbaru (`20 Des`, tersinkron `[VPS]` + `[PC]`)**:
-  - VPS full DB / `results/stats.json`: `448,085` wallets (raw `449,020`), `6,645,866` swaps (raw `6,660,695`), **`149` verified `wallet_scores`**, **`64 ELITE_EDGE`** (`10 WHALE_ASLI`, `35 MID`, `19 MICRO`; `48 HUMAN_SCALPER`, `10 SWING_TRADER`, `6 MOONBAG_DIAMOND`).
-  - Local DB `[PC]` (pasca `night_delta.py` + `kerucutkan.py`): `5,411.1 MB` (`−1,670.3 MB`), `max_ts 2026-12-20 11:57:33`, `wallet_labels.json`: `187,465` wallets / `241,522` rows.
+- **GitHub PAT & Tests `[PC]` + `[VPS]`**: PAT terbaru aktif (`papatora`, `push=True, admin=True`), diperbarui di `.env` PC/VPS & `origin main` (backlog `836332f..254d341` sudah ter-push penuh). Unit tests `.venv\Scripts\python.exe -m pytest -q`: **`127 passed, 2 warnings`**.
+- **Engine `[VPS]` masih DIJEDA (menunggu reset kuota Alchemy / key baru)**:
+  - Per **24 Des**: `RPC 2..7` masih `429 Monthly capacity limit exceeded`, `RPC 0` `403` (`ROBINHOOD_MAINNET` belum aktif), `RPC 1` `403` (`team inactive`).
+  - `topwallet-supervisor.service` = **`inactive`**, cron `watchdog.py` & `volume_sweep.py` di-pause (`# PAUSED_20261221_ALCHEMY_FULL`). Disk kosong VPS = **`12 GB Avail`**.
+  - **Peringatan GMGN `trending_scanner.py`**: cron `*/30` tetap aktif (`wallet_pool.json` ter-sync **`12,448` wallet / `1,853` runs** per `24 Des 14:00 UTC`), namun `trending_scan.log` mencatat `429 RATE_LIMIT_BANNED` sementara pada IP VPS — disarankan throttle ke tiap 2–4 jam (`rps=0.5`).
+- **Data & Verifikasi Terbaru (`[VPS]` + `[PC]`)**:
+  - DB VPS & PC identik di `max_swap = 2026-12-20 11:57:33` (`449,020` wallets, `6,660,695` swaps, `149` verified `wallet_scores`, **`64 ELITE_EDGE`**).
+  - **Audit EOA `ELITE_EDGE` 24 Des (`results/onchain_verification_20261224.json`)**: **`64/64` valid EOA (`56` EOA murni + `8` EIP-7702 EOA, `0` CONTRACT, `0` ERR)** via free Public Robinhood RPC.
   - Playbook `[PC]`: **`SMART (net>0): 593` (bersih `199`)**, `confluence: 145`, `priced_fallback: 0`.
   - Explorer `dataset.py` `[PC]`: `pricing_mode="historical"`, `priced_fallback=0`, `calibrated=[]`, `price_points=11,090,528`.
 

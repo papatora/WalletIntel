@@ -1,0 +1,525 @@
+{
+  "generated_at": "2026-12-24T14:12:17.547377+00:00",
+  "source": "https://rpc.mainnet.chain.robinhood.com (eth_getCode, zero Alchemy)",
+  "elite_edge_checked": 64,
+  "eoa_clean_count": 56,
+  "eip7702_eoa_count": 8,
+  "contract_count": 0,
+  "error_count": 0,
+  "contracts": [],
+  "errors": [],
+  "wallets": [
+    {
+      "address": "0x73DC3210d3368B1c2Ea484c74e4F7D3c405B69fD",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 5699.83
+    },
+    {
+      "address": "0xc2c66AEc8165F0E94b692b088c5459e8eCE2D493",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 5420.04
+    },
+    {
+      "address": "0xB2aA71028679FD1619B6A08ee5FE7db9Dc791317",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 2847.73
+    },
+    {
+      "address": "0x23adA419ECAED72735F77855945a1306a010c574",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 2280.67
+    },
+    {
+      "address": "0x82DEf7480538BB72e2b5DFffb4A897eA74B92142",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 2748.53
+    },
+    {
+      "address": "0x7c3A6c65E78Eef599AF1677f3b89E022E0238519",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 2063.37
+    },
+    {
+      "address": "0x3d6217BfD1a37a239E83B5519B52F71E940D8bc0",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 2959.04
+    },
+    {
+      "address": "0xB5DBf1146a403Af7b04De5808990ef15Dbca6477",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 2251.7
+    },
+    {
+      "address": "0x4128921521EC3E1a575704C9D56b465bf62Ce6cF",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 2489.11
+    },
+    {
+      "address": "0x65021Fced7C61df389f298307007Cba1b096C659",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 2179.2
+    },
+    {
+      "address": "0x81d6005dece5d3317081fcADad7Ca5D4BdBe810b",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 2109.94
+    },
+    {
+      "address": "0x37F2950AD4A35177635A45A2892618121a173Ec8",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1894.49
+    },
+    {
+      "address": "0x5905E8B5ed820FaD7e2dCBE6846136DF0BEF39Fa",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1754.95
+    },
+    {
+      "address": "0x4813A4eb3f5BeB4Cb940DEee2f81471FFdD132bd",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1868.59
+    },
+    {
+      "address": "0x190824d4e4011E6923268AD3665898BCD690fA0f",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1728.64
+    },
+    {
+      "address": "0x797830afc7a7FcA7DF90c2aA35e6c9c1B0A87EE9",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1689.64
+    },
+    {
+      "address": "0x35968ed6Be7260DDB52e8F2433905ee1bb7E2Ac1",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1495.55
+    },
+    {
+      "address": "0x749614Cc2F36312CCEE99fD4B3a37A2BEd33AA44",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1847.8
+    },
+    {
+      "address": "0x4502Ec588B498f99ED6124fB16d45C4362521b9b",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1679.92
+    },
+    {
+      "address": "0x4Cf77b1496F875CD6dC5e6DE07Dc3600A4d8a9aD",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 2116.88
+    },
+    {
+      "address": "0xE0b167A748B34198E3cC0F4Fe78C4f65ce7Ce3c2",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1443.8
+    },
+    {
+      "address": "0x452e1344f3ACA6d558B0cC3b81911140059ef95A",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1063.38
+    },
+    {
+      "address": "0x09F51c070b952E3aEf018A1fd239F3DB79c1ee87",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1222.38
+    },
+    {
+      "address": "0xE636436aed98d49274Aeb658444507029371E750",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1413.31
+    },
+    {
+      "address": "0x2E49b2912a3D1E807000C3350e74474a19a05915",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 516.1
+    },
+    {
+      "address": "0x92A8d5ce2EcC201Be0D707f4922Ab6484Bb50d61",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 7827.43
+    },
+    {
+      "address": "0xDc0FA5e94E7321B9a1A72065CF86D7C5f7DFF32B",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1870.65
+    },
+    {
+      "address": "0x16dF5A52ee048c0df2eE0aF54551647418Cf3BA5",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 927.56
+    },
+    {
+      "address": "0xA9788b84c5fFa8D4Be88E05CFA54cFEDa711727d",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 706.13
+    },
+    {
+      "address": "0x80ca111fba385220464dA1D404044FF9bDB1ec4F",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 713.92
+    },
+    {
+      "address": "0x1Ad70bc7Ac98539DADa8F97360D353687f6C29D6",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "WHALE_ASLI",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 1199.66
+    },
+    {
+      "address": "0x9689B11B77D799181612227e474AF7da3F49A3e3",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 892.66
+    },
+    {
+      "address": "0xFE0EA6e74a3107CF67B00ee8B00a13107bBbB938",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 750.82
+    },
+    {
+      "address": "0xa86a9122B74F11ecF1CAc136fd74b49746AB4e39",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1208.98
+    },
+    {
+      "address": "0x12Dc6A7126EcD22b3eEDF66a825094d176C84F5E",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 505.54
+    },
+    {
+      "address": "0x7e9fB492FC12e2D9550e706f8Af0EdF069252125",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 879.29
+    },
+    {
+      "address": "0xBfB7770b543fe0EFc0Fc4f31F43c72eB1BECb827",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 326.15
+    },
+    {
+      "address": "0x4226960F3Be64daa747872aDF6352127bAb78c4d",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1961.5
+    },
+    {
+      "address": "0x5f69A9623cf50BDee7883A098b82d6AC0F149FD2",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 988.63
+    },
+    {
+      "address": "0xF4191C4a850528ccB2D70e8a3d260f0eD88f601A",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 561.51
+    },
+    {
+      "address": "0x4CBF5623108C81ab7561FcA544a89eB52b30273b",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 413.63
+    },
+    {
+      "address": "0x21B052502547a2F6843cC5ed21931a06A51FD538",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 331.04
+    },
+    {
+      "address": "0x0978126ED5dDCf66ECAeB6F44510ec024a9bA943",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 1021.53
+    },
+    {
+      "address": "0x929b215197D7bc3730d45c49c4788Dd02eA92De5",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 190.18
+    },
+    {
+      "address": "0x4944bB469Fc0A41eeD6Bc8051562C794ea944ac2",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 407.36
+    },
+    {
+      "address": "0xbbD9B986c33fF7AC1b3B4964132Adc93Ed3545c6",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 461.61
+    },
+    {
+      "address": "0x96F6F17e2948020C7578DcA72176782440f78748",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 195.21
+    },
+    {
+      "address": "0xea79c3692cB1450ce368de1C4AC23BA3A5134DBF",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 280.43
+    },
+    {
+      "address": "0xFCC244De33C5B6dd430cF7235dB466463087CcC1",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 143.25
+    },
+    {
+      "address": "0xE6f4d45295C0d55eD0D7b784c9B633134bc97110",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 197.39
+    },
+    {
+      "address": "0x16fd923a0401D509E525Be6c5902B97564405a68",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 114.16
+    },
+    {
+      "address": "0x4DC5F7a80a7E4044C852A8F44aa7a687Faa66a29",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 162.93
+    },
+    {
+      "address": "0x53faf055B37C835B08Fc82D9C942DCBE07420420",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "MID",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 261.09
+    },
+    {
+      "address": "0xc7170E21bC2aE8D11Df525D9Ec9612291a566D94",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 91.05
+    },
+    {
+      "address": "0xfeEe1750c03A99Dc34387296d1AFb47629456e2B",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 550.9
+    },
+    {
+      "address": "0x7021a929883a9B2d8BE8F30920Dd02bAEe905730",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 60.32
+    },
+    {
+      "address": "0xf341010D202Ff7D04F7D0f1ab4079F56c30315c4",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 374.34
+    },
+    {
+      "address": "0x110672F32Ed4FB86765A9C506e5E77FEFC29Ec86",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "MID",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 111.14
+    },
+    {
+      "address": "0x85a2CBAd36541C32b65026ee922d4B5Fd2EDCA86",
+      "kind": "EIP7702_EOA",
+      "code_len": 48,
+      "capital_tier": "MID",
+      "horizon_style": "MOONBAG_DIAMOND",
+      "fifo_pnl_usd": 255.68
+    },
+    {
+      "address": "0x39447263e0ce82Eb4eaa65c21b093C1d4b68074C",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MID",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 339.43
+    },
+    {
+      "address": "0x5972d18aF9d29Dd492D8601E613F76401d0aB149",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 16.19
+    },
+    {
+      "address": "0x2D715C5829fB49e3a33A86064CC16dCc8F58e4b0",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 56.25
+    },
+    {
+      "address": "0x2c81B50525D5E152c0FBe9f9d6b1Ee3C5594C797",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "HUMAN_SCALPER",
+      "fifo_pnl_usd": 234.66
+    },
+    {
+      "address": "0xFFA76EE9507cb28D2995bC1d94510E5f441F068A",
+      "kind": "EOA",
+      "code_len": 2,
+      "capital_tier": "MICRO",
+      "horizon_style": "SWING_TRADER",
+      "fifo_pnl_usd": 14.98
+    }
+  ]
+}

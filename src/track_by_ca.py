@@ -113,8 +113,9 @@ async def _run_track_by_ca(ca: str, top_n: int = 50) -> dict | None:
         exclude |= {p.address for p in pool_rows}
         transfers = await blockscout.token_transfers(ca, max(8, settings.trader_pages_per_token * 3))
         hits = extract_wallet_hits(ca, [], transfers, exclude)
-        holder_items = await blockscout.token_holders(ca, settings.holders_per_token)
-        hits += extract_wallet_hits(ca, holder_items, [], exclude)
+        if not getattr(blockscout, "holders_derived_from_transfers", False):
+            holder_items = await blockscout.token_holders(ca, settings.holders_per_token)
+            hits += extract_wallet_hits(ca, holder_items, [], exclude)
 
         helper = _P()
         # S-45k: segarkan snapshot baca sebelum upsert — sesi membuka

@@ -318,7 +318,7 @@ async def test_enrich_wallets_retries_batch_on_db_lock(monkeypatch):
     pipe = Pipeline.__new__(Pipeline)
     fetch_calls = {"n": 0}
 
-    async def fake_fetch(addr, _interest, _cps, _dec, sort="asc"):
+    async def fake_fetch(addr, _interest, _cps, _dec, sort="asc", from_block=None):
         fetch_calls["n"] += 1
         return [TradeEvent(
             wallet=addr,
@@ -463,5 +463,132 @@ async def test_classify_all_wallets_streams_and_bulk_inserts(tmp_path):
             assert any(r.wallet_address == "0xsniper" and r.label == "SNIPER" for r in rows)
             out_doc = json.loads((tmp_path / "wallet_labels.json").read_text(encoding="utf-8"))
             assert "0xsniper" in out_doc["wallets"]
+    finally:
+        await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_alchemy_circuit_breaker_and_from_block(monkeypatch):
+    from src.utils.alchemy_transfers import AlchemyTransfersClient
+
+    monkeypatch.setenv("ALCHEMY_API_KEYS", "k1,k2")
+    monkeypatch.setattr("src.utils.alchemy_transfers.asyncio.sleep", AsyncMock())
+    cli = AlchemyTransfersClient(rps=100.0)
+
+    seen_params = []
+    responses = [
+        SimpleNamespace(status_code=429, text='{"error":{"code":429,"message":"Monthly capacity limit exceeded"}}', json=lambda: {}),
+        SimpleNamespace(status_code=403, text='{"error":{"code":-32600,"message":"ROBINHOOD_MAINNET is not enabled"}}', json=lambda: {}),
+    ]
+
+    class FakeHttp:
+        is_closed = False
+
+        async def post(self, url, json):
+            seen_params.append((url, json["params"][0]))
+            return responses.pop(0) if responses else SimpleNamespace(status_code=200, text="{}", json=lambda: {"result": {"transfers": []}})
+
+    cli._client = FakeHttp()
+    res = await cli._rpc("alchemy_getAssetTransfers", [{"category": ["erc20"]}])
+    assert res is None
+    assert len(seen_params) == 2  # both keys tried once, then parked 24h
+    # Subsequent call makes ZERO HTTP requests
+    res2 = await cli._rpc("alchemy_getAssetTransfers", [{"category": ["erc20"]}])
+    assert res2 is None
+    assert len(seen_params) == 2
+
+    # Unpark key 0 and verify from_block is encoded as hex
+    cli._parked_until.clear()
+    await cli.address_token_transfers("0xabc", max_pages=1, sort="desc", from_block=12345)
+    assert seen_params[-1][1]["fromBlock"] == hex(12345)
+    assert seen_params[-1][1]["order"] == "desc"
+
+
+@pytest.mark.asyncio
+async def test_pipeline_fetch_one_all_tokens_single_call():
+    pipe = Pipeline.__new__(Pipeline)
+    calls = []
+
+    class FakeAlchemy:
+        supports_all_tokens_fetch = True
+
+        async def address_token_transfers(self, wallet, max_pages, token_filter=None, sort="asc", from_block=None):
+            calls.append((wallet, max_pages, token_filter, sort, from_block))
+            return [
+                {
+                    "from": {"hash": "0xpool1"}, "to": {"hash": wallet},
+                    "token": {"address": "0xt1"}, "total": {"value": str(5 * 10 ** 18)},
+                    "block_number": 200, "timestamp": str(int(T0.timestamp())), "transaction_hash": "0xtx1",
+                },
+                {
+                    "from": {"hash": "0xpool2"}, "to": {"hash": wallet},
+                    "token": {"address": "0xt2"}, "total": {"value": str(3 * 10 ** 18)},
+                    "block_number": 205, "timestamp": str(int(T0.timestamp())), "transaction_hash": "0xtx2",
+                },
+            ]
+
+    pipe.blockscout = FakeAlchemy()
+    evs = await pipe._fetch_one(
+        "0xw", ["0xt1", "0xt2"],
+        {"0xt1": {"0xpool1"}, "0xt2": {"0xpool2"}},
+        {"0xt1": 18, "0xt2": 18},
+        sort="desc",
+        from_block=150,
+    )
+    assert len(calls) == 1  # ONE call instead of 2 per-token calls
+    assert calls[0][2] is None and calls[0][4] == 150
+    assert {e.token for e in evs} == {"0xt1", "0xt2"}
+
+
+@pytest.mark.asyncio
+async def test_stage_discover_reuses_decimals_and_skips_dup_holders(monkeypatch):
+    from src.db.models import Token
+    from src.discover.dex_scraper import PoolData, TokenData
+
+    engine = create_async_engine("sqlite+aiosqlite://", poolclass=StaticPool)
+    async with engine.begin() as c:
+        await c.run_sync(Base.metadata.create_all)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+
+    pipe = Pipeline.__new__(Pipeline)
+    counts = {"token_info": 0, "token_holders": 0, "token_transfers": 0}
+
+    class FakeExplorer:
+        holders_derived_from_transfers = True
+
+        async def token_info(self, addr):
+            counts["token_info"] += 1
+            return {"decimals": "18"}
+
+        async def token_holders(self, addr, n):
+            counts["token_holders"] += 1
+            return []
+
+        async def token_transfers(self, addr, pages):
+            counts["token_transfers"] += 1
+            return [{"from": {"hash": "0xtrader1"}, "to": {"hash": "0xtrader2"}}]
+
+    class FakeDiscovery:
+        async def discover(self):
+            return [TokenData(
+                address="0xtok", symbol="TOK", name="Tok", price_usd=1.0, liquidity_usd=10000.0, volume_24h_usd=5000.0,
+                pool=PoolData(address="0xpool", dex="v4", version=4,
+                              quote_token="0x0", quote_symbol="ETH", liquidity_usd=10000.0, price_usd=1.0),
+            )]
+
+    pipe.blockscout = FakeExplorer()
+    monkeypatch.setattr("src.pipeline.TokenDiscovery", FakeDiscovery)
+    monkeypatch.setattr("src.pipeline.fetch_leaderboard_wallets", AsyncMock(return_value=[]))
+
+    try:
+        async with factory() as s:
+            s.add(Token(address="0xtok", symbol="TOK", name="Tok", decimals=6))
+            await s.commit()
+            res = await pipe.stage_discover(s)
+            assert res["tokens"] == 1
+            assert res["wallet_candidates"] == 2
+            assert counts["token_info"] == 0     # reused DB decimals!
+            assert counts["token_holders"] == 0  # skipped duplicate holders call!
+            assert counts["token_transfers"] == 1
     finally:
         await engine.dispose()

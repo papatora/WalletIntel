@@ -187,7 +187,11 @@ class Pipeline:
         # melampaui busy_timeout ('database is locked' saat discover,
         # 2026-09-26). Transaksi pendek-pendek, semua di dalam kunci.
         for i, t in enumerate(tokens, 1):
-            decimals = await self._token_decimals(t.address)
+            existing_tok = await session.get(Token, t.address)
+            if existing_tok is not None and existing_tok.decimals is not None:
+                decimals = int(existing_tok.decimals)
+            else:
+                decimals = await self._token_decimals_free_first(t.address)
             await self._upsert_token(session, t, decimals)
             if t.pool:
                 await self._upsert_pool(session, t)
@@ -205,9 +209,14 @@ class Pipeline:
         wallets_seen: set[str] = set()
         hits_total = 0
         hits_done = 0
+        skip_dup_holders = bool(getattr(self.blockscout, "holders_derived_from_transfers", False))
         for t in tokens:
-            holders = await self.blockscout.token_holders(t.address, settings.holders_per_token)
             transfers = await self.blockscout.token_transfers(t.address, settings.trader_pages_per_token)
+            holders = (
+                []
+                if skip_dup_holders
+                else await self.blockscout.token_holders(t.address, settings.holders_per_token)
+            )
             hits: list[WalletHit] = extract_wallet_hits(t.address, holders, transfers, exclude)
             for hit in hits:
                 await self._upsert_wallet_interest(session, hit)
@@ -249,6 +258,17 @@ class Pipeline:
         }
         jlog(log, logging.INFO, "discover complete", **counts)
         return counts
+
+    async def _token_decimals_free_first(self, address: str) -> int:
+        try:
+            res = await self.rpc.call("eth_call", [{"to": address.lower(), "data": "0x313ce567"}, "latest"])
+            if isinstance(res, str) and res.startswith("0x") and len(res) > 2:
+                val = int(res, 16)
+                if 0 <= val <= 36:
+                    return val
+        except Exception:
+            pass
+        return await self._token_decimals(address)
 
     async def _token_decimals(self, address: str) -> int:
         data = await self.blockscout.token_info(address)
@@ -523,6 +543,20 @@ class Pipeline:
             (w.address, "desc" if w.status == "enriched" else "asc")
             for w in wallets
         ]
+        # Incremental cursor for refresh wallets (avoids re-scanning from block 0)
+        refresh_addrs = [addr for addr, sm in wallet_specs if sm == "desc"]
+        max_block_by_wallet: dict[str, int] = {}
+        for k in range(0, len(refresh_addrs), 500):
+            chunk = refresh_addrs[k:k + 500]
+            rows = (await session.execute(
+                select(SwapEvent.wallet_address, func.max(SwapEvent.block_num))
+                .where(SwapEvent.wallet_address.in_(chunk))
+                .group_by(SwapEvent.wallet_address)
+            )).all()
+            for wa, mb in rows:
+                if mb is not None and int(mb) > 0:
+                    max_block_by_wallet[wa] = int(mb)
+
         jlog(log, logging.INFO, "enrich starting", wallets=len(wallet_specs))
         enriched = failed = 0
         for i in range(0, len(wallet_specs), settings.enrich_concurrency):
@@ -531,7 +565,9 @@ class Pipeline:
             results = await asyncio.gather(
                 *[self._fetch_one(addr, interest_map.get(addr, []),
                                   counterparties, decimals,
-                                  sort=sort_mode)
+                                  sort=sort_mode,
+                                  from_block=(max_block_by_wallet[addr] + 1)
+                                  if (sort_mode == "desc" and addr in max_block_by_wallet) else None)
                   for addr, sort_mode in batch_specs],
                 return_exceptions=True,
             )
@@ -587,44 +623,25 @@ class Pipeline:
 
     async def _fetch_one(self, address: str, interest_tokens: list[str],
                          counterparties: dict[str, set[str]],
-                         decimals: dict[str, int], sort: str = "asc") -> list[TradeEvent]:
-        """Network-only part (safe to run concurrently): per interested token,
-        pull the wallet's full transfer history for that token and classify
-        swaps by NET flow per transaction.
+                         decimals: dict[str, int], sort: str = "asc",
+                         from_block: int | None = None) -> list[TradeEvent]:
+        """Network-only part (safe to run concurrently): classify swaps by NET flow per tx.
 
-        v4 routes often move tokens PoolManager → router → user, so per-leg
-        classification fails; instead we group a tx's legs and use
-        (received − sent) as the wallet's net trade, requiring only that the
-        tx touched the token's pool or the v4 PoolManager singleton.
-
-        S-45i: sort="desc" (TERBARU dulu) untuk wallet refresh — trade baru
-        ada di UJUNG histori; sort=asc + cap halaman menjemput histori tua
-        dan melewatkan trade baru (kohor refresh 1.200 wallet = nol swap
-        baru, 2026-09-25).
+        When the explorer client supports `supports_all_tokens_fetch` (Alchemy),
+        pull all ERC-20 transfers in ONE from+to request (with optional `from_block`
+        incremental cursor on refreshes) instead of repeating 2×N per-token queries.
         """
         address = address.lower()
         events: list[TradeEvent] = []
         from src.enrich.tx_fetcher import _parse_amount, _parse_ts
 
-        for token in interest_tokens:
-            cps = counterparties.get(token)
-            if not cps:
-                continue
-            items = await self.blockscout.address_token_transfers(
-                address, settings.enrich_max_pages_per_wallet, token_filter=token,
-                sort=sort,
-            )
+        def _classify_token_items(token: str, items: list[dict], cps: set[str]) -> None:
             by_tx: dict[str, list[dict]] = {}
             for it in items:
                 tx = (it.get("transaction_hash") or "").lower()
                 if tx:
                     by_tx.setdefault(tx, []).append(it)
-
             for tx, legs in by_tx.items():
-                # a swap tx touches the pool somewhere even when the wallet's
-                # leg goes through a router (PoolManager→router→wallet), so
-                # test ANY leg of the tx against the pool counterparties —
-                # not just the wallet-adjacent legs (subagent-audit fix)
                 touched_pool = any(
                     ((leg.get("from") or {}).get("hash") or "").lower() in cps
                     or ((leg.get("to") or {}).get("hash") or "").lower() in cps
@@ -645,7 +662,7 @@ class Pipeline:
                     if ts is None:
                         ts = _parse_ts(leg.get("block_timestamp") or leg.get("timestamp"))
                 if not touched_pool or block_num == 0:
-                    continue  # pure wallet-to-wallet transfer / airdrop
+                    continue
                 dec = decimals.get(token, 18)
                 net_units = received - sent
                 if abs(net_units) <= 0:
@@ -658,6 +675,36 @@ class Pipeline:
                     wallet=address, token=token, side=side, token_amount=token_amount,
                     block_num=block_num, ts=ts, tx_hash=tx,
                 ))
+
+        if getattr(self.blockscout, "supports_all_tokens_fetch", False) and interest_tokens:
+            max_pg = (
+                min(settings.enrich_max_pages_per_wallet, 2)
+                if sort == "desc"
+                else settings.enrich_max_pages_per_wallet
+            )
+            kwargs: dict = {"token_filter": None, "sort": sort}
+            if from_block is not None and from_block > 0:
+                kwargs["from_block"] = from_block
+            all_items = await self.blockscout.address_token_transfers(address, max_pg, **kwargs)
+            by_token: dict[str, list[dict]] = defaultdict(list)
+            for it in all_items:
+                tok = ((it.get("token") or {}).get("address") or "").lower()
+                if tok in counterparties:
+                    by_token[tok].append(it)
+            for tok, tok_items in by_token.items():
+                _classify_token_items(tok, tok_items, counterparties[tok])
+            events.sort(key=lambda e: e.block_num)
+            return events
+
+        for token in interest_tokens:
+            cps = counterparties.get(token)
+            if not cps:
+                continue
+            items = await self.blockscout.address_token_transfers(
+                address, settings.enrich_max_pages_per_wallet, token_filter=token,
+                sort=sort,
+            )
+            _classify_token_items(token, items, cps)
         events.sort(key=lambda e: e.block_num)
         return events
 

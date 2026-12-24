@@ -69,6 +69,9 @@ def _iso_to_epoch(ts: str | None) -> int:
 class AlchemyTransfersClient:
     """Drop-in utk EtherscanV2Client di atas getAssetTransfers."""
 
+    supports_all_tokens_fetch = True
+    holders_derived_from_transfers = True
+
     def __init__(self, rps: float | None = None):
         self.keys = _keys_from_env()
         if not self.keys:
@@ -77,6 +80,9 @@ class AlchemyTransfersClient:
         self._limiter = AsyncLimiter(rps or settings.etherscan_rps * len(self.keys), 1.0)
         self._client: httpx.AsyncClient | None = None
         self._consec_err = 0
+        self._parked_until: dict[int, float] = {}
+        self._last_all_parked_log = 0.0
+        self.calls_made = 0
         # S-59b: kompatibilitas pnl_verifier.verify_top_wallets — verifier
         # membaca total_ok/total_5xx/consecutive_5xx/wait_until_healthy pada
         # client explorer apa pun. Tanpa ini analyze crash TIAP cycle
@@ -111,20 +117,51 @@ class AlchemyTransfersClient:
                                              headers={"User-Agent": "WalletIntel/0.1"})
         return self._client
 
+    def _pick_key_index(self) -> int | None:
+        now = time.time()
+        n = len(self.keys)
+        for offset in range(1, n + 1):
+            idx = (self._idx + offset) % n
+            if now >= self._parked_until.get(idx, 0.0):
+                self._idx = idx
+                return idx
+        return None
+
     async def _rpc(self, method: str, params: list[Any]) -> dict | None:
-        """POST JSON-RPC dgn rotasi key; return envelope dict atau None."""
+        """POST JSON-RPC dgn rotasi key & circuit breaker 24 jam utk 401/403/429 quota."""
         last_err = ""
         for attempt in range(5):
-            self._idx = (self._idx + 1) % len(self.keys)
-            url = BASE.format(self.keys[self._idx])
+            idx = self._pick_key_index()
+            if idx is None:
+                now = time.time()
+                if now - self._last_all_parked_log >= 300.0:
+                    self._last_all_parked_log = now
+                    log.warning("alchemy semua key sedang di-park (quota/disabled) — skip %s", method)
+                return None
+            url = BASE.format(self.keys[idx])
             try:
                 client = await self._http()
                 async with self._limiter:
+                    self.calls_made += 1
                     resp = await client.post(url, json={
                         "jsonrpc": "2.0", "id": 1, "method": method, "params": params})
                 if resp.status_code in (401, 403, 429):
                     self.total_5xx += 1
+                    body_low = (resp.text or "").lower()
+                    is_quota_or_dead = resp.status_code in (401, 403) or any(
+                        tok in body_low for tok in ("monthly", "capacity", "exceeded", "inactive")
+                    )
+                    if is_quota_or_dead:
+                        self._parked_until[idx] = time.time() + 86400.0
+                        log.warning(
+                            "alchemy key#%d parked 24h (http %d quota/disabled)",
+                            idx, resp.status_code,
+                        )
+                    else:
+                        self._parked_until[idx] = time.time() + 30.0
                     last_err = f"http {resp.status_code}"
+                    if self._pick_key_index() is None:
+                        return None
                     await asyncio.sleep(min(30.0, 2.0 * (2 ** attempt)))
                     continue
                 data = resp.json()
@@ -215,13 +252,16 @@ class AlchemyTransfersClient:
 
     async def address_token_transfers(self, wallet: str, max_pages: int,
                                       token_filter: str | None = None,
-                                      sort: str = "asc") -> list[dict]:
+                                      sort: str = "asc",
+                                      from_block: int | None = None) -> list[dict]:
         """ERC-20 transfer wallet KEDUA arah (from+to) — setara tokentx."""
         items: list[dict] = []
         for direction in ("fromAddress", "toAddress"):
             p: dict[str, Any] = {"category": ["erc20"], direction: wallet.lower()}
             if token_filter:
                 p["contractAddresses"] = [token_filter.lower()]
+            if from_block is not None and from_block > 0:
+                p["fromBlock"] = hex(int(from_block))
             raw = await self._transfers(p, max_pages, sorter_desc=(sort == "desc"))
             items.extend(self._to_transfer_shape(t) for t in raw)
         items.sort(key=lambda x: x["block_number"])

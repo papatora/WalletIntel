@@ -2534,6 +2534,32 @@ lain — JANGAN disentuh).
   - **`checked = 64` · `EOA = 56` · `EIP7702_EOA = 8` · `CONTRACT = 0` · `ERR = 0`** (100% EOA valid, tidak ada kontrak/router nyelinap!).
   - File laporan disinkron ke `[PC]` dan `[VPS]`.
 
+## SNAPSHOT S-74 — 2026-12-24 (Audit Akar Boros CU Alchemy, 6 Fix Hemat 30–100×, `RPC 8` Live Mode Hemat)
+
+### A. Temuan 6 Bug/Loop Pemboros CU (Kenapa 6 Key = 180M CU Habis 5 Hari)
+1. `EVM_RPC_ENDPOINTS` mencampur 7 key Alchemy dengan 1 public RPC sehingga 7/8 `eth_getLogs` (75 CU), `eth_call`, `eth_getCode`, `eth_getTransactionReceipt` menghantam Alchemy.
+2. `_fetch_one()` me-loop `address_token_transfers()` per token (`2×N` call) & re-scan dari blok 0 setiap refresh.
+3. `stage_discover()` & `track_by_ca.py` memanggil `token_holders()` yang di `AlchemyTransfersClient` memanggil ulang `token_transfers()` (dobel CU per token).
+4. `stage_discover()` memanggil `token_info()` (2 `eth_call`) pada Alchemy untuk token yang `decimals`-nya sudah tersimpan di DB.
+5. `AlchemyTransfersClient._rpc()` tidak punya circuit breaker utk `401/403/429 Monthly capacity limit exceeded` (spam 5× retry ke key mati/penuh).
+6. Jadwal terlalu agresif: `CHECK_INTERVAL=3600` (24×/hari), `volume_sweep.py` `*/5` (288×/hari), `trending_scanner.py` `*/30` (memicu GMGN `429 RATE_LIMIT_BANNED`).
+
+### B. 6 Fix Deployed & Ter-push (`83ea314` | `130 passed, 2 warnings`)
+- **`src/utils/alchemy_transfers.py`**: circuit breaker **24 jam** untuk `401/403` dan quota-`429` (`0` HTTP call saat semua key di-park), short cooldown 30s burst `429`, `from_block` hex cursor di `address_token_transfers`, flag `supports_all_tokens_fetch=True` & `holders_derived_from_transfers=True`.
+- **`src/pipeline.py`**:
+  - `stage_discover`: reuse `Token.decimals` DB, fallback decimals via free RPC `eth_call`, skip duplicate `token_holders()`.
+  - `enrich_wallets` + `_fetch_one`: batch query `max(block_num)` utk refresh wallets, 1 all-token fetch (`from+to`, cap 2 hal utk refresh + `fromBlock`), klasifikasi multi-token in-memory.
+- **`src/track_by_ca.py`**: skip duplicate `token_holders()` bila `holders_derived_from_transfers=True`.
+- **Probe `RPC 8` (`alch_2...bSBN`)**: `eth_blockNumber=200 OK`, `alchemy_getAssetTransfers=200 OK`, `fromBlock+desc=200 OK`.
+
+### C. Mode Hemat CU Live di `[VPS]` (`2026-12-24 16:36 UTC` / `23:36 WIB`)
+- `.env` `[VPS]` & `[PC]`: **`EVM_RPC_ENDPOINTS=https://rpc.mainnet.chain.robinhood.com`** (0 Alchemy!), **`ALCHEMY_API_KEYS=<RPC 8 only>`**.
+- Tuning `[VPS]`: `SUPERVISOR_CHECK_INTERVAL=21600` (6 jam), `ENRICH_REFRESH_LIMIT=120`, `ENRICH_MAX_PAGES_PER_WALLET=3`, `TRADER_PAGES_PER_TOKEN=1`, `MAX_TOKENS=150`.
+- Crontab `[VPS]`: `watchdog.py` `0 * * * *`, `volume_sweep.py` **`0 */2 * * *`** (2 jam), `trending_scanner.py` **`15 */3 * * *`** (3 jam).
+- Verifikasi startup 25s: `topwallet-supervisor` = **`active`**, **`NRestarts=0`**, RSS **`16 MB`**, `stage_discover` tuntas **5 detik** (`16:36:36 -> 16:36:41`), **`0` error `429`/`403`**, disk **`12G Avail`**, RAM avail `4,561 MB`.
+- **Estimasi kasar pemakaian CU**: dari puluhan juta CU/hari turun menjadi orde ratusan ribu CU/hari (jauh di bawah batas 30M CU/bulan utk 1 key free tier).
+
+
 
 
 

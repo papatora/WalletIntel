@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T17:45:08.787333+00:00",
+ "generated_at": "2026-12-27T15:59:01.666306+00:00",
  "chain": "robinhood",
  "chain_id": 4663,
  "total_ranked": 149,
@@ -48,7 +48,7 @@
    "trading_style": "dip_buyer_diamond_hands_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670628"
+   "computed_at": "2026-12-27 13:04:57.475558"
   },
   {
    "rank": 2,
@@ -93,7 +93,7 @@
    "trading_style": "dip_buyer_scalper_multi_moonshot",
    "risk_flags": [],
    "cluster_id": "cluster_6b438f4f",
-   "computed_at": "2026-12-20 08:30:38.670630"
+   "computed_at": "2026-12-27 13:04:57.475559"
   },
   {
    "rank": 3,
@@ -138,7 +138,7 @@
    "trading_style": "dip_buyer_scalper_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670632"
+   "computed_at": "2026-12-27 13:04:57.475561"
   },
   {
    "rank": 4,
@@ -183,7 +183,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e111c5e3",
-   "computed_at": "2026-12-20 08:30:38.670635"
+   "computed_at": "2026-12-27 13:04:57.475562"
   },
   {
    "rank": 5,
@@ -228,7 +228,7 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_433db4c2",
-   "computed_at": "2026-12-20 08:30:38.670468"
+   "computed_at": "2026-12-27 13:04:57.475452"
   },
   {
    "rank": 6,
@@ -273,7 +273,7 @@
    "trading_style": "dip_buyer_top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670637"
+   "computed_at": "2026-12-27 13:04:57.475564"
   },
   {
    "rank": 7,
@@ -318,7 +318,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_17bbb363",
-   "computed_at": "2026-12-20 08:30:38.670640"
+   "computed_at": "2026-12-27 13:04:57.475565"
   },
   {
    "rank": 8,
@@ -363,7 +363,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670642"
+   "computed_at": "2026-12-27 13:04:57.475567"
   },
   {
    "rank": 9,
@@ -408,10 +408,55 @@
    "trading_style": "dip_buyer_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670645"
+   "computed_at": "2026-12-27 13:04:57.475568"
   },
   {
    "rank": 10,
+   "wallet_address": "0xe95f71be27345366e82e0cef662247f50fa3dd5d",
+   "composite_score": 63.58,
+   "metrics": {
+    "total_positions": 5,
+    "closed_positions": 2,
+    "open_positions": 3,
+    "winning_positions": 2,
+    "win_rate": 1.0,
+    "median_return_multiple": 5.78,
+    "max_return_multiple": 9.575,
+    "total_realized_pnl_usd": 216.13,
+    "total_unrealized_pnl_usd": 507.77,
+    "avg_hold_duration_hours": 15.42,
+    "consistency_score": 0.56,
+    "dip_buying_accuracy": 0.6,
+    "top_selling_accuracy": 0.0,
+    "distinct_tokens": 4,
+    "big_wins": 0,
+    "recent_win_rate": 1.0,
+    "active_months": 3,
+    "last_active": "2026-12-22T16:48:29+00:00",
+    "median_position_size_usd": 44.59,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.425,
+    "profit_factor": 999.0,
+    "no_top1_pnl_usd": 43.93,
+    "lat30_pnl_usd": 209.22,
+    "lat30_no_top1_pnl_usd": 41.26,
+    "buy_vol_usd": 972.41,
+    "unmatched_sell_usd": 143.04,
+    "same_block_rts": 0,
+    "median_hold_hours": 15.4168,
+    "horizon_style": "SWING_TRADER",
+    "capital_tier": "MICRO",
+    "elite_edge": false
+   },
+   "trading_style": "dip_buyer",
+   "risk_flags": [],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475569"
+  },
+  {
+   "rank": 11,
    "wallet_address": "0x39b91402769fce9c0ed3bbb0c405fb3674e7dc01",
    "composite_score": 62.82,
    "metrics": {
@@ -453,10 +498,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_0c878223",
-   "computed_at": "2026-12-20 08:30:38.670647"
+   "computed_at": "2026-12-27 13:04:57.475571"
   },
   {
-   "rank": 11,
+   "rank": 12,
    "wallet_address": "0xa10be59c80bbf9358468ddcfb9a676a72ac07c63",
    "composite_score": 62.68,
    "metrics": {
@@ -498,10 +543,10 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670649"
+   "computed_at": "2026-12-27 13:04:57.475572"
   },
   {
-   "rank": 12,
+   "rank": 13,
    "wallet_address": "0x1c66ae54d5e4ee86980c90edbc55ddb29161b4ea",
    "composite_score": 62.14,
    "metrics": {
@@ -530,8 +575,8 @@
     "wilson_lcb": 0.8397,
     "profit_factor": 1.5601,
     "no_top1_pnl_usd": 14322.75,
-    "lat30_pnl_usd": 8728.75,
-    "lat30_no_top1_pnl_usd": 7367.62,
+    "lat30_pnl_usd": 8711.18,
+    "lat30_no_top1_pnl_usd": 7350.05,
     "buy_vol_usd": 88227.77,
     "unmatched_sell_usd": 12837.42,
     "same_block_rts": 0,
@@ -543,10 +588,10 @@
    "trading_style": "diamond_hands_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670652"
+   "computed_at": "2026-12-27 13:04:57.475574"
   },
   {
-   "rank": 13,
+   "rank": 14,
    "wallet_address": "0x2cd42bb0c0b4dfaafea3f4b638f700c24053f1fd",
    "composite_score": 62.06,
    "metrics": {
@@ -588,10 +633,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670654"
+   "computed_at": "2026-12-27 13:04:57.475575"
   },
   {
-   "rank": 14,
+   "rank": 15,
    "wallet_address": "0x826848d44c7241a581e6b264b0abf154fb04ada3",
    "composite_score": 61.91,
    "metrics": {
@@ -633,10 +678,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670656"
+   "computed_at": "2026-12-27 13:04:57.475577"
   },
   {
-   "rank": 15,
+   "rank": 16,
    "wallet_address": "0xc2c66aec8165f0e94b692b088c5459e8ece2d493",
    "composite_score": 61.88,
    "metrics": {
@@ -668,7 +713,7 @@
     "lat30_pnl_usd": 7384.78,
     "lat30_no_top1_pnl_usd": 5625.69,
     "buy_vol_usd": 15226.84,
-    "unmatched_sell_usd": 1536.22,
+    "unmatched_sell_usd": 3242.23,
     "same_block_rts": 0,
     "median_hold_hours": 48.4493,
     "horizon_style": "MOONBAG_DIAMOND",
@@ -678,10 +723,10 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670659"
+   "computed_at": "2026-12-27 13:04:57.475578"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "wallet_address": "0x2a6c2b2552431bb74a276c74910c4bb5c3a6a3d6",
    "composite_score": 61.84,
    "metrics": {
@@ -710,8 +755,8 @@
     "wilson_lcb": 0.5888,
     "profit_factor": 45.881,
     "no_top1_pnl_usd": 577.97,
-    "lat30_pnl_usd": 16.69,
-    "lat30_no_top1_pnl_usd": -39.14,
+    "lat30_pnl_usd": 26.99,
+    "lat30_no_top1_pnl_usd": -34.73,
     "buy_vol_usd": 500.05,
     "unmatched_sell_usd": 0.0,
     "same_block_rts": 0,
@@ -723,10 +768,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670661"
+   "computed_at": "2026-12-27 13:04:57.475580"
   },
   {
-   "rank": 17,
+   "rank": 18,
    "wallet_address": "0x06cb79ab17e241d4c282b65b06b206ffbfd7952b",
    "composite_score": 61.8,
    "metrics": {
@@ -768,10 +813,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670664"
+   "computed_at": "2026-12-27 13:04:57.475581"
   },
   {
-   "rank": 18,
+   "rank": 19,
    "wallet_address": "0xe6f4d45295c0d55ed0d7b784c9b633134bc97110",
    "composite_score": 61.73,
    "metrics": {
@@ -813,10 +858,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670486"
+   "computed_at": "2026-12-27 13:04:57.475467"
   },
   {
-   "rank": 19,
+   "rank": 20,
    "wallet_address": "0x57de1a19d95279698fce00ab2e20c3389bc5d358",
    "composite_score": 61.42,
    "metrics": {
@@ -858,10 +903,10 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": "cluster_57de1a19",
-   "computed_at": "2026-12-20 08:30:38.670666"
+   "computed_at": "2026-12-27 13:04:57.475582"
   },
   {
-   "rank": 20,
+   "rank": 21,
    "wallet_address": "0xff82ef1207319825a95c63783418dc4d4ac75485",
    "composite_score": 61.12,
    "metrics": {
@@ -903,10 +948,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-20 08:30:38.670668"
+   "computed_at": "2026-12-27 13:04:57.475584"
   },
   {
-   "rank": 21,
+   "rank": 22,
    "wallet_address": "0xbb47795e52d502e25b398eda4f0b5eb40b217da5",
    "composite_score": 60.27,
    "metrics": {
@@ -948,10 +993,10 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670670"
+   "computed_at": "2026-12-27 13:04:57.475585"
   },
   {
-   "rank": 22,
+   "rank": 23,
    "wallet_address": "0xea79c3692cb1450ce368de1c4ac23ba3a5134dbf",
    "composite_score": 60.13,
    "metrics": {
@@ -993,10 +1038,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670489"
+   "computed_at": "2026-12-27 13:04:57.475470"
   },
   {
-   "rank": 23,
+   "rank": 24,
    "wallet_address": "0x9689b11b77d799181612227e474af7da3f49a3e3",
    "composite_score": 60.09,
    "metrics": {
@@ -1038,10 +1083,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670491"
+   "computed_at": "2026-12-27 13:04:57.475471"
   },
   {
-   "rank": 24,
+   "rank": 25,
    "wallet_address": "0x73fcea7f0dd5f63485803927c2f932591937671c",
    "composite_score": 59.88,
    "metrics": {
@@ -1083,10 +1128,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670672"
+   "computed_at": "2026-12-27 13:04:57.475587"
   },
   {
-   "rank": 25,
+   "rank": 26,
    "wallet_address": "0x452e1344f3aca6d558b0cc3b81911140059ef95a",
    "composite_score": 59.85,
    "metrics": {
@@ -1128,10 +1173,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670494"
+   "computed_at": "2026-12-27 13:04:57.475473"
   },
   {
-   "rank": 26,
+   "rank": 27,
    "wallet_address": "0xf02416a20b58daa1289e50c49f0020f91ad1cced",
    "composite_score": 59.67,
    "metrics": {
@@ -1173,10 +1218,100 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-20 08:30:38.670674"
+   "computed_at": "2026-12-27 13:04:57.475588"
   },
   {
-   "rank": 27,
+   "rank": 28,
+   "wallet_address": "0xfcc244de33c5b6dd430cf7235db466463087ccc1",
+   "composite_score": 59.62,
+   "metrics": {
+    "total_positions": 6,
+    "closed_positions": 5,
+    "open_positions": 1,
+    "winning_positions": 5,
+    "win_rate": 1.0,
+    "median_return_multiple": 1.6796,
+    "max_return_multiple": 1.9887,
+    "total_realized_pnl_usd": 143.25,
+    "total_unrealized_pnl_usd": 26.35,
+    "avg_hold_duration_hours": 0.36,
+    "consistency_score": 0.56,
+    "dip_buying_accuracy": 1.0,
+    "top_selling_accuracy": 0.0,
+    "distinct_tokens": 4,
+    "big_wins": 0,
+    "recent_win_rate": 1.0,
+    "active_months": 1,
+    "last_active": "2026-12-19T14:02:57+00:00",
+    "median_position_size_usd": 35.53,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.6488,
+    "profit_factor": 999.0,
+    "no_top1_pnl_usd": 69.24,
+    "lat30_pnl_usd": 111.9,
+    "lat30_no_top1_pnl_usd": 49.06,
+    "buy_vol_usd": 242.01,
+    "unmatched_sell_usd": 0.0,
+    "same_block_rts": 0,
+    "median_hold_hours": 0.3103,
+    "horizon_style": "HUMAN_SCALPER",
+    "capital_tier": "MICRO",
+    "elite_edge": true
+   },
+   "trading_style": "dip_buyer_scalper",
+   "risk_flags": [],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475474"
+  },
+  {
+   "rank": 29,
+   "wallet_address": "0xfb85ee85558edf18aebf53b9750b75dbebe74474",
+   "composite_score": 59.55,
+   "metrics": {
+    "total_positions": 16,
+    "closed_positions": 12,
+    "open_positions": 4,
+    "winning_positions": 11,
+    "win_rate": 0.9167,
+    "median_return_multiple": 2.0755,
+    "max_return_multiple": 4.3262,
+    "total_realized_pnl_usd": 865.18,
+    "total_unrealized_pnl_usd": 303.0,
+    "avg_hold_duration_hours": 5.62,
+    "consistency_score": 0.7333,
+    "dip_buying_accuracy": 0.625,
+    "top_selling_accuracy": 0.3333,
+    "distinct_tokens": 10,
+    "big_wins": 0,
+    "recent_win_rate": 0.8931,
+    "active_months": 3,
+    "last_active": "2026-12-25T13:35:54+00:00",
+    "median_position_size_usd": 107.9,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.6988,
+    "profit_factor": 7.1882,
+    "no_top1_pnl_usd": 660.44,
+    "lat30_pnl_usd": 565.76,
+    "lat30_no_top1_pnl_usd": 395.54,
+    "buy_vol_usd": 2102.73,
+    "unmatched_sell_usd": 553.0,
+    "same_block_rts": 0,
+    "median_hold_hours": 0.9324,
+    "horizon_style": "HUMAN_SCALPER",
+    "capital_tier": "MID",
+    "elite_edge": false
+   },
+   "trading_style": "dip_buyer_scalper",
+   "risk_flags": [],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475590"
+  },
+  {
+   "rank": 30,
    "wallet_address": "0x081046e4a4bea047268deb19b85c000cde43e18d",
    "composite_score": 59.5,
    "metrics": {
@@ -1205,8 +1340,8 @@
     "wilson_lcb": 0.7344,
     "profit_factor": 7.053,
     "no_top1_pnl_usd": 421.12,
-    "lat30_pnl_usd": 495.27,
-    "lat30_no_top1_pnl_usd": 344.29,
+    "lat30_pnl_usd": 495.2,
+    "lat30_no_top1_pnl_usd": 344.22,
     "buy_vol_usd": 967.6,
     "unmatched_sell_usd": 0.0,
     "same_block_rts": 0,
@@ -1218,10 +1353,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670677"
+   "computed_at": "2026-12-27 13:04:57.475591"
   },
   {
-   "rank": 28,
+   "rank": 31,
    "wallet_address": "0xc2d6509f1d760d6e073c9a0a6d3ae49d81cd5d0f",
    "composite_score": 59.47,
    "metrics": {
@@ -1263,10 +1398,10 @@
    "trading_style": "dip_buyer_diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670679"
+   "computed_at": "2026-12-27 13:04:57.475592"
   },
   {
-   "rank": 29,
+   "rank": 32,
    "wallet_address": "0xccc65ba684ccbfc91171fa1241015c6029c6ebd8",
    "composite_score": 59.42,
    "metrics": {
@@ -1308,10 +1443,10 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": "cluster_953c2277",
-   "computed_at": "2026-12-20 08:30:38.670681"
+   "computed_at": "2026-12-27 13:04:57.475594"
   },
   {
-   "rank": 30,
+   "rank": 33,
    "wallet_address": "0x1ba0877d79157524a002afbfc0e33de030227263",
    "composite_score": 59.32,
    "metrics": {
@@ -1342,8 +1477,8 @@
     "no_top1_pnl_usd": 252.47,
     "lat30_pnl_usd": -19.15,
     "lat30_no_top1_pnl_usd": -49.0,
-    "buy_vol_usd": 493.43,
-    "unmatched_sell_usd": 2.25,
+    "buy_vol_usd": 505.46,
+    "unmatched_sell_usd": 16.11,
     "same_block_rts": 0,
     "median_hold_hours": 0.0572,
     "horizon_style": "MICRO_SCALPER_BOT",
@@ -1353,10 +1488,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670683"
+   "computed_at": "2026-12-27 13:04:57.475595"
   },
   {
-   "rank": 31,
+   "rank": 34,
    "wallet_address": "0x4da70959a434a16937c2a118cce6059592e69021",
    "composite_score": 59.27,
    "metrics": {
@@ -1398,10 +1533,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670685"
+   "computed_at": "2026-12-27 13:04:57.475597"
   },
   {
-   "rank": 32,
+   "rank": 35,
    "wallet_address": "0x4944bb469fc0a41eed6bc8051562c794ea944ac2",
    "composite_score": 59.25,
    "metrics": {
@@ -1443,100 +1578,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670497"
+   "computed_at": "2026-12-27 13:04:57.475476"
   },
   {
-   "rank": 33,
-   "wallet_address": "0xfcc244de33c5b6dd430cf7235db466463087ccc1",
-   "composite_score": 59.12,
-   "metrics": {
-    "total_positions": 6,
-    "closed_positions": 5,
-    "open_positions": 1,
-    "winning_positions": 5,
-    "win_rate": 1.0,
-    "median_return_multiple": 1.6796,
-    "max_return_multiple": 1.9887,
-    "total_realized_pnl_usd": 143.25,
-    "total_unrealized_pnl_usd": 26.35,
-    "avg_hold_duration_hours": 0.36,
-    "consistency_score": 0.56,
-    "dip_buying_accuracy": 0.8333,
-    "top_selling_accuracy": 0.2,
-    "distinct_tokens": 4,
-    "big_wins": 0,
-    "recent_win_rate": 1.0,
-    "active_months": 1,
-    "last_active": "2026-12-19T14:02:57+00:00",
-    "median_position_size_usd": 35.53,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.6488,
-    "profit_factor": 999.0,
-    "no_top1_pnl_usd": 69.24,
-    "lat30_pnl_usd": 111.9,
-    "lat30_no_top1_pnl_usd": 49.06,
-    "buy_vol_usd": 242.01,
-    "unmatched_sell_usd": 0.0,
-    "same_block_rts": 0,
-    "median_hold_hours": 0.3103,
-    "horizon_style": "HUMAN_SCALPER",
-    "capital_tier": "MICRO",
-    "elite_edge": true
-   },
-   "trading_style": "dip_buyer_scalper",
-   "risk_flags": [],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670499"
-  },
-  {
-   "rank": 34,
-   "wallet_address": "0xfb85ee85558edf18aebf53b9750b75dbebe74474",
-   "composite_score": 59.04,
-   "metrics": {
-    "total_positions": 13,
-    "closed_positions": 10,
-    "open_positions": 3,
-    "winning_positions": 9,
-    "win_rate": 0.9,
-    "median_return_multiple": 2.2063,
-    "max_return_multiple": 4.3262,
-    "total_realized_pnl_usd": 823.91,
-    "total_unrealized_pnl_usd": 181.9,
-    "avg_hold_duration_hours": 6.68,
-    "consistency_score": 0.612,
-    "dip_buying_accuracy": 0.6923,
-    "top_selling_accuracy": 0.4,
-    "distinct_tokens": 7,
-    "big_wins": 0,
-    "recent_win_rate": 0.8564,
-    "active_months": 3,
-    "last_active": "2026-12-15T20:24:02+00:00",
-    "median_position_size_usd": 131.66,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.6523,
-    "profit_factor": 6.893,
-    "no_top1_pnl_usd": 619.17,
-    "lat30_pnl_usd": 544.01,
-    "lat30_no_top1_pnl_usd": 373.79,
-    "buy_vol_usd": 1809.28,
-    "unmatched_sell_usd": 553.0,
-    "same_block_rts": 0,
-    "median_hold_hours": 1.3942,
-    "horizon_style": "HUMAN_SCALPER",
-    "capital_tier": "MID",
-    "elite_edge": false
-   },
-   "trading_style": "dip_buyer",
-   "risk_flags": [],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670687"
-  },
-  {
-   "rank": 35,
+   "rank": 36,
    "wallet_address": "0x5287d41f0f90123b826a1b38402b6b52cc5eaded",
    "composite_score": 58.89,
    "metrics": {
@@ -1578,10 +1623,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f3fec3e4",
-   "computed_at": "2026-12-20 08:30:38.670689"
+   "computed_at": "2026-12-27 13:04:57.475598"
   },
   {
-   "rank": 36,
+   "rank": 37,
    "wallet_address": "0xc7a8f4f75f5e165a1d281d9d96236a3f78b364ed",
    "composite_score": 58.78,
    "metrics": {
@@ -1623,10 +1668,10 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670691"
+   "computed_at": "2026-12-27 13:04:57.475600"
   },
   {
-   "rank": 37,
+   "rank": 38,
    "wallet_address": "0xfeee1750c03a99dc34387296d1afb47629456e2b",
    "composite_score": 58.45,
    "metrics": {
@@ -1668,10 +1713,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670501"
+   "computed_at": "2026-12-27 13:04:57.475477"
   },
   {
-   "rank": 38,
+   "rank": 39,
    "wallet_address": "0x1011a725a7ec5af47e6164271580aaf285c0b84a",
    "composite_score": 58.43,
    "metrics": {
@@ -1713,10 +1758,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-20 08:30:38.670693"
+   "computed_at": "2026-12-27 13:04:57.475601"
   },
   {
-   "rank": 39,
+   "rank": 40,
    "wallet_address": "0x110672f32ed4fb86765a9c506e5e77fefc29ec86",
    "composite_score": 58.34,
    "metrics": {
@@ -1758,10 +1803,10 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670504"
+   "computed_at": "2026-12-27 13:04:57.475479"
   },
   {
-   "rank": 40,
+   "rank": 41,
    "wallet_address": "0x2e49b2912a3d1e807000c3350e74474a19a05915",
    "composite_score": 58.07,
    "metrics": {
@@ -1798,15 +1843,15 @@
     "median_hold_hours": 91.3547,
     "horizon_style": "MOONBAG_DIAMOND",
     "capital_tier": "WHALE_ASLI",
-    "elite_edge": true
+    "elite_edge": false
    },
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670506"
+   "computed_at": "2026-12-27 13:04:57.475603"
   },
   {
-   "rank": 41,
+   "rank": 42,
    "wallet_address": "0x21b052502547a2f6843cc5ed21931a06a51fd538",
    "composite_score": 57.98,
    "metrics": {
@@ -1848,10 +1893,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670509"
+   "computed_at": "2026-12-27 13:04:57.475481"
   },
   {
-   "rank": 42,
+   "rank": 43,
    "wallet_address": "0xcc13955ec304d4c387af3e07ccef8eeefecf2de7",
    "composite_score": 57.77,
    "metrics": {
@@ -1893,10 +1938,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-20 08:30:38.670696"
+   "computed_at": "2026-12-27 13:04:57.475604"
   },
   {
-   "rank": 43,
+   "rank": 44,
    "wallet_address": "0x283a27307e71268cb872a905cde7667deb32f9a5",
    "composite_score": 57.75,
    "metrics": {
@@ -1940,10 +1985,10 @@
     "WASH_PAIR"
    ],
    "cluster_id": "cluster_fc91380a",
-   "computed_at": "2026-12-20 08:30:38.670698"
+   "computed_at": "2026-12-27 13:04:57.475606"
   },
   {
-   "rank": 44,
+   "rank": 45,
    "wallet_address": "0x3baad83e47201de9dcff8a917fe5761af9c31b44",
    "composite_score": 57.51,
    "metrics": {
@@ -1985,52 +2030,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8671b982",
-   "computed_at": "2026-12-20 08:30:38.670700"
-  },
-  {
-   "rank": 45,
-   "wallet_address": "0x798fa3233985cc200d2338d7de654cc3cef61602",
-   "composite_score": 57.37,
-   "metrics": {
-    "total_positions": 5,
-    "closed_positions": 2,
-    "open_positions": 3,
-    "winning_positions": 2,
-    "win_rate": 1.0,
-    "median_return_multiple": 1.3436,
-    "max_return_multiple": 1.638,
-    "total_realized_pnl_usd": 66.75,
-    "total_unrealized_pnl_usd": 1242.12,
-    "avg_hold_duration_hours": 24.92,
-    "consistency_score": 0.52,
-    "dip_buying_accuracy": 1.0,
-    "top_selling_accuracy": 0.0,
-    "distinct_tokens": 3,
-    "big_wins": 0,
-    "recent_win_rate": 1.0,
-    "active_months": 1,
-    "last_active": "2026-12-18T17:32:44+00:00",
-    "median_position_size_usd": 173.7,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.425,
-    "profit_factor": 999.0,
-    "no_top1_pnl_usd": 7.1,
-    "lat30_pnl_usd": -122.7,
-    "lat30_no_top1_pnl_usd": -122.7,
-    "buy_vol_usd": 859.0,
-    "unmatched_sell_usd": 0.0,
-    "same_block_rts": 0,
-    "median_hold_hours": 24.9192,
-    "horizon_style": "MOONBAG_DIAMOND",
-    "capital_tier": "MICRO",
-    "elite_edge": false
-   },
-   "trading_style": "dip_buyer",
-   "risk_flags": [],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670702"
+   "computed_at": "2026-12-27 13:04:57.475607"
   },
   {
    "rank": 46,
@@ -2075,7 +2075,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8697332c",
-   "computed_at": "2026-12-20 08:30:38.670704"
+   "computed_at": "2026-12-27 13:04:57.475609"
   },
   {
    "rank": 47,
@@ -2120,7 +2120,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670705"
+   "computed_at": "2026-12-27 13:04:57.475610"
   },
   {
    "rank": 48,
@@ -2165,7 +2165,7 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670708"
+   "computed_at": "2026-12-27 13:04:57.475612"
   },
   {
    "rank": 49,
@@ -2210,7 +2210,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670511"
+   "computed_at": "2026-12-27 13:04:57.475482"
   },
   {
    "rank": 50,
@@ -2255,7 +2255,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_6b438f4f",
-   "computed_at": "2026-12-20 08:30:38.670710"
+   "computed_at": "2026-12-27 13:04:57.475613"
   },
   {
    "rank": 51,
@@ -2300,7 +2300,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-20 08:30:38.670711"
+   "computed_at": "2026-12-27 13:04:57.475614"
   },
   {
    "rank": 52,
@@ -2345,7 +2345,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-20 08:30:38.670513"
+   "computed_at": "2026-12-27 13:04:57.475483"
   },
   {
    "rank": 53,
@@ -2390,7 +2390,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670516"
+   "computed_at": "2026-12-27 13:04:57.475485"
   },
   {
    "rank": 54,
@@ -2435,7 +2435,7 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-20 08:30:38.670713"
+   "computed_at": "2026-12-27 13:04:57.475616"
   },
   {
    "rank": 55,
@@ -2480,7 +2480,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670715"
+   "computed_at": "2026-12-27 13:04:57.475618"
   },
   {
    "rank": 56,
@@ -2525,7 +2525,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_1a799834",
-   "computed_at": "2026-12-20 08:30:38.670716"
+   "computed_at": "2026-12-27 13:04:57.475619"
   },
   {
    "rank": 57,
@@ -2570,7 +2570,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670518"
+   "computed_at": "2026-12-27 13:04:57.475486"
   },
   {
    "rank": 58,
@@ -2615,7 +2615,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": "cluster_57de1a19",
-   "computed_at": "2026-12-20 08:30:38.670718"
+   "computed_at": "2026-12-27 13:04:57.475620"
   },
   {
    "rank": 59,
@@ -2660,55 +2660,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670719"
+   "computed_at": "2026-12-27 13:04:57.475622"
   },
   {
    "rank": 60,
-   "wallet_address": "0x6c39d7e6d7689b7a0d81aff7cc8a346fe054ff13",
-   "composite_score": 56.03,
-   "metrics": {
-    "total_positions": 19,
-    "closed_positions": 17,
-    "open_positions": 2,
-    "winning_positions": 14,
-    "win_rate": 0.8235,
-    "median_return_multiple": 3.2825,
-    "max_return_multiple": 10.3224,
-    "total_realized_pnl_usd": 1445.97,
-    "total_unrealized_pnl_usd": 361.62,
-    "avg_hold_duration_hours": 0.26,
-    "consistency_score": 0.56,
-    "dip_buying_accuracy": 0.6842,
-    "top_selling_accuracy": 0.0588,
-    "distinct_tokens": 7,
-    "big_wins": 1,
-    "recent_win_rate": 0.7764,
-    "active_months": 2,
-    "last_active": "2026-12-16T20:38:57+00:00",
-    "median_position_size_usd": 46.63,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.631,
-    "profit_factor": 128.0705,
-    "no_top1_pnl_usd": 1253.89,
-    "lat30_pnl_usd": 259.5,
-    "lat30_no_top1_pnl_usd": 148.67,
-    "buy_vol_usd": 1948.21,
-    "unmatched_sell_usd": 411.4,
-    "same_block_rts": 0,
-    "median_hold_hours": 0.2083,
-    "horizon_style": "HUMAN_SCALPER",
-    "capital_tier": "MID",
-    "elite_edge": true
-   },
-   "trading_style": "dip_buyer_diamond_hands_scalper",
-   "risk_flags": [],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670521"
-  },
-  {
-   "rank": 61,
    "wallet_address": "0xe683f640ac654f62e52bfde43082164429346bf1",
    "composite_score": 55.98,
    "metrics": {
@@ -2750,10 +2705,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-20 08:30:38.670721"
+   "computed_at": "2026-12-27 13:04:57.475623"
   },
   {
-   "rank": 62,
+   "rank": 61,
    "wallet_address": "0x021ea898473a2f2c7b3f95147897e1e337609333",
    "composite_score": 55.79,
    "metrics": {
@@ -2795,10 +2750,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670723"
+   "computed_at": "2026-12-27 13:04:57.475625"
   },
   {
-   "rank": 63,
+   "rank": 62,
    "wallet_address": "0x913c0ac539def014f7d0f0daafbd3fe4e70a00fd",
    "composite_score": 55.72,
    "metrics": {
@@ -2840,10 +2795,10 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670725"
+   "computed_at": "2026-12-27 13:04:57.475626"
   },
   {
-   "rank": 64,
+   "rank": 63,
    "wallet_address": "0x386f2e55ce46b246cae6ee6cfb1b185adff6adf5",
    "composite_score": 55.65,
    "metrics": {
@@ -2885,10 +2840,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_09c895c9",
-   "computed_at": "2026-12-20 08:30:38.670727"
+   "computed_at": "2026-12-27 13:04:57.475628"
   },
   {
-   "rank": 65,
+   "rank": 64,
    "wallet_address": "0x7c3a6c65e78eef599af1677f3b89e022e0238519",
    "composite_score": 55.3,
    "metrics": {
@@ -2930,10 +2885,10 @@
    "trading_style": "dip_buyer_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670523"
+   "computed_at": "2026-12-27 13:04:57.475488"
   },
   {
-   "rank": 66,
+   "rank": 65,
    "wallet_address": "0xd4b89943dea6b4210304cac04eaad4e433470a62",
    "composite_score": 55.28,
    "metrics": {
@@ -2975,10 +2930,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670729"
+   "computed_at": "2026-12-27 13:04:57.475629"
   },
   {
-   "rank": 67,
+   "rank": 66,
    "wallet_address": "0xc800e3fb25c30270da27f1ff9e75f7b33c7760b6",
    "composite_score": 55.27,
    "metrics": {
@@ -3020,10 +2975,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670731"
+   "computed_at": "2026-12-27 13:04:57.475630"
   },
   {
-   "rank": 68,
+   "rank": 67,
    "wallet_address": "0x3f2875a7602a8861fdcb2e7cc72e624c46ddf452",
    "composite_score": 55.24,
    "metrics": {
@@ -3065,10 +3020,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670733"
+   "computed_at": "2026-12-27 13:04:57.475632"
   },
   {
-   "rank": 69,
+   "rank": 68,
    "wallet_address": "0xf9affa2d946c3df3f5509597291d2ed41684c727",
    "composite_score": 55.14,
    "metrics": {
@@ -3110,10 +3065,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8671b982",
-   "computed_at": "2026-12-20 08:30:38.670734"
+   "computed_at": "2026-12-27 13:04:57.475633"
   },
   {
-   "rank": 70,
+   "rank": 69,
    "wallet_address": "0x23ada419ecaed72735f77855945a1306a010c574",
    "composite_score": 54.98,
    "metrics": {
@@ -3155,10 +3110,10 @@
    "trading_style": "dip_buyer_diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670526"
+   "computed_at": "2026-12-27 13:04:57.475489"
   },
   {
-   "rank": 71,
+   "rank": 70,
    "wallet_address": "0x09c9c79b6674599845a45c767fba0e36fc8cc9f4",
    "composite_score": 54.79,
    "metrics": {
@@ -3200,10 +3155,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-20 08:30:38.670737"
+   "computed_at": "2026-12-27 13:04:57.475635"
   },
   {
-   "rank": 72,
+   "rank": 71,
    "wallet_address": "0x2d8ee50b832e4692ba03537e7766d18e81915c18",
    "composite_score": 54.56,
    "metrics": {
@@ -3245,10 +3200,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670738"
+   "computed_at": "2026-12-27 13:04:57.475636"
   },
   {
-   "rank": 73,
+   "rank": 72,
    "wallet_address": "0x452369913bdc813bfbe52f4c8076d6a901218a11",
    "composite_score": 54.54,
    "metrics": {
@@ -3290,57 +3245,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670741"
+   "computed_at": "2026-12-27 13:04:57.475637"
   },
   {
-   "rank": 74,
-   "wallet_address": "0xbdb1403883465987b1e985a179cc008e768bd907",
-   "composite_score": 54.53,
-   "metrics": {
-    "total_positions": 29,
-    "closed_positions": 23,
-    "open_positions": 6,
-    "winning_positions": 18,
-    "win_rate": 0.7826,
-    "median_return_multiple": 1.9115,
-    "max_return_multiple": 8.0985,
-    "total_realized_pnl_usd": 307.89,
-    "total_unrealized_pnl_usd": 20509.6,
-    "avg_hold_duration_hours": 71.63,
-    "consistency_score": 0.6887,
-    "dip_buying_accuracy": 0.5862,
-    "top_selling_accuracy": 0.3913,
-    "distinct_tokens": 12,
-    "big_wins": 0,
-    "recent_win_rate": 0.7018,
-    "active_months": 4,
-    "last_active": "2026-12-20T02:11:22+00:00",
-    "median_position_size_usd": 156.73,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.6158,
-    "profit_factor": 1.1153,
-    "no_top1_pnl_usd": -87.11,
-    "lat30_pnl_usd": -795.81,
-    "lat30_no_top1_pnl_usd": -1167.8,
-    "buy_vol_usd": 18122.36,
-    "unmatched_sell_usd": 1748.41,
-    "same_block_rts": 0,
-    "median_hold_hours": 27.02,
-    "horizon_style": "MOONBAG_DIAMOND",
-    "capital_tier": "WHALE_ASLI",
-    "elite_edge": false
-   },
-   "trading_style": "generalist",
-   "risk_flags": [
-    "WASH_PAIR"
-   ],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670742"
-  },
-  {
-   "rank": 75,
+   "rank": 73,
    "wallet_address": "0xbf004bff64725914ee36d03b87d6965b0ced4903",
    "composite_score": 54.41,
    "metrics": {
@@ -3369,8 +3277,8 @@
     "wilson_lcb": 0.5888,
     "profit_factor": 4.3493,
     "no_top1_pnl_usd": 888.54,
-    "lat30_pnl_usd": 1306.97,
-    "lat30_no_top1_pnl_usd": 215.15,
+    "lat30_pnl_usd": 1338.04,
+    "lat30_no_top1_pnl_usd": 244.17,
     "buy_vol_usd": 9346.8,
     "unmatched_sell_usd": 1948.42,
     "same_block_rts": 0,
@@ -3382,10 +3290,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670745"
+   "computed_at": "2026-12-27 13:04:57.475639"
   },
   {
-   "rank": 76,
+   "rank": 74,
    "wallet_address": "0x12dc6a7126ecd22b3eedf66a825094d176c84f5e",
    "composite_score": 54.19,
    "metrics": {
@@ -3427,10 +3335,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_09c895c9",
-   "computed_at": "2026-12-20 08:30:38.670747"
+   "computed_at": "2026-12-27 13:04:57.475640"
   },
   {
-   "rank": 77,
+   "rank": 75,
    "wallet_address": "0xbef6f78acab89f2c120edbfb28b7f28175a1af01",
    "composite_score": 54.16,
    "metrics": {
@@ -3472,10 +3380,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670748"
+   "computed_at": "2026-12-27 13:04:57.475642"
   },
   {
-   "rank": 78,
+   "rank": 76,
    "wallet_address": "0x116b89451093469f41878c633fa61ce475d49dfc",
    "composite_score": 54.14,
    "metrics": {
@@ -3517,10 +3425,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670751"
+   "computed_at": "2026-12-27 13:04:57.475643"
   },
   {
-   "rank": 79,
+   "rank": 77,
    "wallet_address": "0xed39b6c67d05a5747e244bb8f938efd946559c27",
    "composite_score": 54.06,
    "metrics": {
@@ -3562,10 +3470,57 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670753"
+   "computed_at": "2026-12-27 13:04:57.475645"
   },
   {
-   "rank": 80,
+   "rank": 78,
+   "wallet_address": "0xbdb1403883465987b1e985a179cc008e768bd907",
+   "composite_score": 54.01,
+   "metrics": {
+    "total_positions": 29,
+    "closed_positions": 23,
+    "open_positions": 6,
+    "winning_positions": 18,
+    "win_rate": 0.7826,
+    "median_return_multiple": 1.9115,
+    "max_return_multiple": 8.0985,
+    "total_realized_pnl_usd": 307.89,
+    "total_unrealized_pnl_usd": 20509.6,
+    "avg_hold_duration_hours": 71.63,
+    "consistency_score": 0.6887,
+    "dip_buying_accuracy": 0.5517,
+    "top_selling_accuracy": 0.3913,
+    "distinct_tokens": 12,
+    "big_wins": 0,
+    "recent_win_rate": 0.7018,
+    "active_months": 4,
+    "last_active": "2026-12-20T02:11:22+00:00",
+    "median_position_size_usd": 156.73,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.6158,
+    "profit_factor": 1.1153,
+    "no_top1_pnl_usd": -87.11,
+    "lat30_pnl_usd": -795.81,
+    "lat30_no_top1_pnl_usd": -1167.8,
+    "buy_vol_usd": 18122.36,
+    "unmatched_sell_usd": 1748.41,
+    "same_block_rts": 0,
+    "median_hold_hours": 27.02,
+    "horizon_style": "MOONBAG_DIAMOND",
+    "capital_tier": "WHALE_ASLI",
+    "elite_edge": false
+   },
+   "trading_style": "generalist",
+   "risk_flags": [
+    "WASH_PAIR"
+   ],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475646"
+  },
+  {
+   "rank": 79,
    "wallet_address": "0xffe55d878f234a89755fc0fcb6a9651b1d814c27",
    "composite_score": 53.63,
    "metrics": {
@@ -3607,10 +3562,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670755"
+   "computed_at": "2026-12-27 13:04:57.475648"
   },
   {
-   "rank": 81,
+   "rank": 80,
    "wallet_address": "0xf3fec3e448b505553f176b280db4584cc075c7e6",
    "composite_score": 53.38,
    "metrics": {
@@ -3652,10 +3607,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f3fec3e4",
-   "computed_at": "2026-12-20 08:30:38.670757"
+   "computed_at": "2026-12-27 13:04:57.475649"
   },
   {
-   "rank": 82,
+   "rank": 81,
    "wallet_address": "0x31896ea76bfa34bd45bacd3a1c8e77071f3c40c0",
    "composite_score": 53.38,
    "metrics": {
@@ -3697,10 +3652,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e592a6cf",
-   "computed_at": "2026-12-20 08:30:38.670760"
+   "computed_at": "2026-12-27 13:04:57.475650"
   },
   {
-   "rank": 83,
+   "rank": 82,
    "wallet_address": "0xa0686afb77ed32fbb402a39642d05158b9fa4c96",
    "composite_score": 53.22,
    "metrics": {
@@ -3742,10 +3697,10 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670762"
+   "computed_at": "2026-12-27 13:04:57.475652"
   },
   {
-   "rank": 84,
+   "rank": 83,
    "wallet_address": "0x0a70fea3ee47c8e64ea960135cb469afaab4fb49",
    "composite_score": 53.22,
    "metrics": {
@@ -3787,10 +3742,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670765"
+   "computed_at": "2026-12-27 13:04:57.475653"
   },
   {
-   "rank": 85,
+   "rank": 84,
    "wallet_address": "0x20410717209432f1f666993158e8589c00fa6ce8",
    "composite_score": 53.2,
    "metrics": {
@@ -3832,10 +3787,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-20 08:30:38.670767"
+   "computed_at": "2026-12-27 13:04:57.475655"
   },
   {
-   "rank": 86,
+   "rank": 85,
    "wallet_address": "0xaad6ee655c4349dde4298f850a97ccb91314046d",
    "composite_score": 53.11,
    "metrics": {
@@ -3879,55 +3834,55 @@
     "WASH_PAIR"
    ],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670769"
+   "computed_at": "2026-12-27 13:04:57.475656"
   },
   {
-   "rank": 87,
-   "wallet_address": "0x4b0ca5c12effab1ee9329efdadbbd1c03d2198e1",
-   "composite_score": 52.85,
+   "rank": 86,
+   "wallet_address": "0x13c8e3d67438e804559aac43698ea25d959d8529",
+   "composite_score": 53.07,
    "metrics": {
-    "total_positions": 9,
-    "closed_positions": 9,
-    "open_positions": 0,
-    "winning_positions": 8,
-    "win_rate": 0.8889,
-    "median_return_multiple": 1.2584,
-    "max_return_multiple": 2.2717,
-    "total_realized_pnl_usd": 178.03,
-    "total_unrealized_pnl_usd": 0,
-    "avg_hold_duration_hours": 0.37,
-    "consistency_score": 0.5333,
-    "dip_buying_accuracy": 0.7778,
-    "top_selling_accuracy": 0.2222,
-    "distinct_tokens": 5,
+    "total_positions": 19,
+    "closed_positions": 15,
+    "open_positions": 4,
+    "winning_positions": 12,
+    "win_rate": 0.8,
+    "median_return_multiple": 1.2226,
+    "max_return_multiple": 3.8874,
+    "total_realized_pnl_usd": 256.73,
+    "total_unrealized_pnl_usd": 540.51,
+    "avg_hold_duration_hours": 2.18,
+    "consistency_score": 0.736,
+    "dip_buying_accuracy": 0.6842,
+    "top_selling_accuracy": 0.2667,
+    "distinct_tokens": 13,
     "big_wins": 0,
-    "recent_win_rate": 0.8707,
+    "recent_win_rate": 0.8106,
     "active_months": 2,
-    "last_active": "2026-12-19T14:02:19+00:00",
-    "median_position_size_usd": 62.87,
-    "unrealized_pnl_usd": 0,
+    "last_active": "2026-12-22T16:53:13+00:00",
+    "median_position_size_usd": 46.04,
+    "unrealized_pnl_usd": 0.0,
     "unrealized_ratio": 0.0,
     "bags_count": 0,
-    "wilson_lcb": 0.6232,
-    "profit_factor": 999.0,
-    "no_top1_pnl_usd": 137.02,
-    "lat30_pnl_usd": -3.35,
-    "lat30_no_top1_pnl_usd": -14.42,
-    "buy_vol_usd": 521.75,
-    "unmatched_sell_usd": 0.0,
+    "wilson_lcb": 0.5912,
+    "profit_factor": 12.1659,
+    "no_top1_pnl_usd": 198.62,
+    "lat30_pnl_usd": 92.51,
+    "lat30_no_top1_pnl_usd": 52.46,
+    "buy_vol_usd": 1025.88,
+    "unmatched_sell_usd": 171.93,
     "same_block_rts": 0,
-    "median_hold_hours": 0.2111,
+    "median_hold_hours": 0.1931,
     "horizon_style": "HUMAN_SCALPER",
-    "capital_tier": "MICRO",
-    "elite_edge": false
+    "capital_tier": "MID",
+    "elite_edge": true
    },
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670772"
+   "computed_at": "2026-12-27 13:04:57.475491"
   },
   {
-   "rank": 88,
+   "rank": 87,
    "wallet_address": "0x1b45e6a46c94ba8051718083f2f9ccde41a81527",
    "composite_score": 52.72,
    "metrics": {
@@ -3969,10 +3924,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-20 08:30:38.670774"
+   "computed_at": "2026-12-27 13:04:57.475657"
   },
   {
-   "rank": 89,
+   "rank": 88,
    "wallet_address": "0xb970e4913f5b6e32a72d841dfd2450057e30b914",
    "composite_score": 52.69,
    "metrics": {
@@ -4014,10 +3969,10 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_c9c0b0f1",
-   "computed_at": "2026-12-20 08:30:38.670776"
+   "computed_at": "2026-12-27 13:04:57.475659"
   },
   {
-   "rank": 90,
+   "rank": 89,
    "wallet_address": "0x20020fe68cc6473491981c86506fabd394c1c2d4",
    "composite_score": 52.67,
    "metrics": {
@@ -4059,10 +4014,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f94016b0",
-   "computed_at": "2026-12-20 08:30:38.670778"
+   "computed_at": "2026-12-27 13:04:57.475660"
   },
   {
-   "rank": 91,
+   "rank": 90,
    "wallet_address": "0x82bb8a0b77fb370995475475d5ff69e103c5e1ae",
    "composite_score": 52.62,
    "metrics": {
@@ -4104,10 +4059,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8671b982",
-   "computed_at": "2026-12-20 08:30:38.670780"
+   "computed_at": "2026-12-27 13:04:57.475662"
   },
   {
-   "rank": 92,
+   "rank": 91,
    "wallet_address": "0x15a3d0fb5d1780d47984df031fd4e21013c93964",
    "composite_score": 52.58,
    "metrics": {
@@ -4149,10 +4104,10 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670782"
+   "computed_at": "2026-12-27 13:04:57.475663"
   },
   {
-   "rank": 93,
+   "rank": 92,
    "wallet_address": "0x5882cb05b04d996a07642ed172a30b0c2aa03f57",
    "composite_score": 52.54,
    "metrics": {
@@ -4194,10 +4149,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-20 08:30:38.670783"
+   "computed_at": "2026-12-27 13:04:57.475665"
   },
   {
-   "rank": 94,
+   "rank": 93,
    "wallet_address": "0xe0b167a748b34198e3cc0f4fe78c4f65ce7ce3c2",
    "composite_score": 52.18,
    "metrics": {
@@ -4239,10 +4194,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-20 08:30:38.670528"
+   "computed_at": "2026-12-27 13:04:57.475492"
   },
   {
-   "rank": 95,
+   "rank": 94,
    "wallet_address": "0xde7135ccdb01c16ee9e3b9ae4faa0617d734616c",
    "composite_score": 51.96,
    "metrics": {
@@ -4284,10 +4239,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_17bbb363",
-   "computed_at": "2026-12-20 08:30:38.670785"
+   "computed_at": "2026-12-27 13:04:57.475666"
   },
   {
-   "rank": 96,
+   "rank": 95,
    "wallet_address": "0xa715da1765f889d716a5e56313fcba3097f51002",
    "composite_score": 51.88,
    "metrics": {
@@ -4329,7 +4284,52 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_6b438f4f",
-   "computed_at": "2026-12-20 08:30:38.670787"
+   "computed_at": "2026-12-27 13:04:57.475667"
+  },
+  {
+   "rank": 96,
+   "wallet_address": "0x6c39d7e6d7689b7a0d81aff7cc8a346fe054ff13",
+   "composite_score": 51.8,
+   "metrics": {
+    "total_positions": 21,
+    "closed_positions": 19,
+    "open_positions": 2,
+    "winning_positions": 14,
+    "win_rate": 0.7368,
+    "median_return_multiple": 3.1744,
+    "max_return_multiple": 10.3224,
+    "total_realized_pnl_usd": 1332.5,
+    "total_unrealized_pnl_usd": 361.62,
+    "avg_hold_duration_hours": 0.32,
+    "consistency_score": 0.56,
+    "dip_buying_accuracy": 0.619,
+    "top_selling_accuracy": 0.0526,
+    "distinct_tokens": 9,
+    "big_wins": 1,
+    "recent_win_rate": 0.668,
+    "active_months": 2,
+    "last_active": "2026-12-22T13:02:48+00:00",
+    "median_position_size_usd": 60.56,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.5491,
+    "profit_factor": 11.5869,
+    "no_top1_pnl_usd": 1140.42,
+    "lat30_pnl_usd": 119.62,
+    "lat30_no_top1_pnl_usd": 8.8,
+    "buy_vol_usd": 2455.31,
+    "unmatched_sell_usd": 527.56,
+    "same_block_rts": 0,
+    "median_hold_hours": 0.2097,
+    "horizon_style": "HUMAN_SCALPER",
+    "capital_tier": "MID",
+    "elite_edge": true
+   },
+   "trading_style": "dip_buyer_diamond_hands_scalper",
+   "risk_flags": [],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475494"
   },
   {
    "rank": 97,
@@ -4374,7 +4374,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670788"
+   "computed_at": "2026-12-27 13:04:57.475669"
   },
   {
    "rank": 98,
@@ -4419,7 +4419,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_61f8cc88",
-   "computed_at": "2026-12-20 08:30:38.670791"
+   "computed_at": "2026-12-27 13:04:57.475670"
   },
   {
    "rank": 99,
@@ -4464,7 +4464,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_00e3b663",
-   "computed_at": "2026-12-20 08:30:38.670793"
+   "computed_at": "2026-12-27 13:04:57.475672"
   },
   {
    "rank": 100,
@@ -4509,7 +4509,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e111c5e3",
-   "computed_at": "2026-12-20 08:30:38.670795"
+   "computed_at": "2026-12-27 13:04:57.475673"
   },
   {
    "rank": 101,
@@ -4541,7 +4541,7 @@
     "wilson_lcb": 0.6523,
     "profit_factor": 34.1194,
     "no_top1_pnl_usd": 76.36,
-    "lat30_pnl_usd": 95.77,
+    "lat30_pnl_usd": 96.1,
     "lat30_no_top1_pnl_usd": 60.23,
     "buy_vol_usd": 756.54,
     "unmatched_sell_usd": 0.98,
@@ -4554,7 +4554,7 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670796"
+   "computed_at": "2026-12-27 13:04:57.475675"
   },
   {
    "rank": 102,
@@ -4599,7 +4599,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670797"
+   "computed_at": "2026-12-27 13:04:57.475676"
   },
   {
    "rank": 103,
@@ -4644,7 +4644,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f3fec3e4",
-   "computed_at": "2026-12-20 08:30:38.670799"
+   "computed_at": "2026-12-27 13:04:57.475677"
   },
   {
    "rank": 104,
@@ -4689,7 +4689,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670530"
+   "computed_at": "2026-12-27 13:04:57.475495"
   },
   {
    "rank": 105,
@@ -4734,7 +4734,7 @@
    "trading_style": "dip_buyer_diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670811"
+   "computed_at": "2026-12-27 13:04:57.475679"
   },
   {
    "rank": 106,
@@ -4779,7 +4779,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-20 08:30:38.670813"
+   "computed_at": "2026-12-27 13:04:57.475680"
   },
   {
    "rank": 107,
@@ -4824,7 +4824,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670533"
+   "computed_at": "2026-12-27 13:04:57.475496"
   },
   {
    "rank": 108,
@@ -4869,7 +4869,7 @@
    "trading_style": "diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670535"
+   "computed_at": "2026-12-27 13:04:57.475498"
   },
   {
    "rank": 109,
@@ -4916,145 +4916,55 @@
     "WASH_PAIR"
    ],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670816"
+   "computed_at": "2026-12-27 13:04:57.475682"
   },
   {
    "rank": 110,
-   "wallet_address": "0x5fb9060315de26d8f89c6bbbd61f6410ed0ff901",
-   "composite_score": 50.92,
+   "wallet_address": "0x7d9d3df34ece61eaa5dda6ffbbcbecdb062c8de8",
+   "composite_score": 50.57,
    "metrics": {
-    "total_positions": 17,
-    "closed_positions": 14,
-    "open_positions": 3,
-    "winning_positions": 13,
-    "win_rate": 0.9286,
-    "median_return_multiple": 1.5932,
-    "max_return_multiple": 3.2504,
-    "total_realized_pnl_usd": 235.97,
-    "total_unrealized_pnl_usd": -320.72,
-    "avg_hold_duration_hours": 186.61,
+    "total_positions": 7,
+    "closed_positions": 6,
+    "open_positions": 1,
+    "winning_positions": 6,
+    "win_rate": 1.0,
+    "median_return_multiple": 1.8072,
+    "max_return_multiple": 2.1914,
+    "total_realized_pnl_usd": 256.38,
+    "total_unrealized_pnl_usd": -103.68,
+    "avg_hold_duration_hours": 0.41,
     "consistency_score": 0.52,
-    "dip_buying_accuracy": 0.2941,
-    "top_selling_accuracy": 0.4286,
-    "distinct_tokens": 4,
-    "big_wins": 0,
-    "recent_win_rate": 0.9296,
-    "active_months": 1,
-    "last_active": "2026-10-13T17:27:34+00:00",
-    "median_position_size_usd": 28.87,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.7344,
-    "profit_factor": 48.2854,
-    "no_top1_pnl_usd": 201.4,
-    "lat30_pnl_usd": 212.75,
-    "lat30_no_top1_pnl_usd": 179.49,
-    "buy_vol_usd": 1728.57,
-    "unmatched_sell_usd": 17.8,
-    "same_block_rts": 0,
-    "median_hold_hours": 139.767,
-    "horizon_style": "MOONBAG_DIAMOND",
-    "capital_tier": "MID",
-    "elite_edge": false
-   },
-   "trading_style": "diamond_hands",
-   "risk_flags": [],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670818"
-  },
-  {
-   "rank": 111,
-   "wallet_address": "0x8664be7d6749a7098b7e7fa6d039fde735956375",
-   "composite_score": 50.92,
-   "metrics": {
-    "total_positions": 6,
-    "closed_positions": 4,
-    "open_positions": 2,
-    "winning_positions": 3,
-    "win_rate": 0.75,
-    "median_return_multiple": 2.5113,
-    "max_return_multiple": 6.5663,
-    "total_realized_pnl_usd": 476.54,
-    "total_unrealized_pnl_usd": 16.58,
-    "avg_hold_duration_hours": 0.25,
-    "consistency_score": 0.39,
-    "dip_buying_accuracy": 0.3333,
-    "top_selling_accuracy": 0.75,
+    "dip_buying_accuracy": 0.2857,
+    "top_selling_accuracy": 0.1667,
     "distinct_tokens": 3,
     "big_wins": 0,
-    "recent_win_rate": 0.7514,
+    "recent_win_rate": 1.0,
     "active_months": 1,
-    "last_active": "2026-10-30T22:26:05+00:00",
-    "median_position_size_usd": 161.29,
+    "last_active": "2026-12-25T13:23:21+00:00",
+    "median_position_size_usd": 46.74,
     "unrealized_pnl_usd": 0.0,
     "unrealized_ratio": 0.0,
     "bags_count": 0,
-    "wilson_lcb": 0.3561,
-    "profit_factor": 9.1227,
-    "no_top1_pnl_usd": 198.12,
-    "lat30_pnl_usd": 409.68,
-    "lat30_no_top1_pnl_usd": 167.02,
-    "buy_vol_usd": 963.88,
+    "wilson_lcb": 0.6892,
+    "profit_factor": 999.0,
+    "no_top1_pnl_usd": 164.54,
+    "lat30_pnl_usd": 76.69,
+    "lat30_no_top1_pnl_usd": 36.2,
+    "buy_vol_usd": 589.66,
     "unmatched_sell_usd": 0.0,
     "same_block_rts": 0,
-    "median_hold_hours": 0.0797,
-    "horizon_style": "MICRO_SCALPER_BOT",
-    "capital_tier": "MICRO",
-    "elite_edge": false
-   },
-   "trading_style": "top_seller_scalper",
-   "risk_flags": [],
-   "cluster_id": "cluster_f94016b0",
-   "computed_at": "2026-12-20 08:30:38.670819"
-  },
-  {
-   "rank": 112,
-   "wallet_address": "0xb0b9aa7d34191c06e404d5968f4432b7e02b2c1c",
-   "composite_score": 50.7,
-   "metrics": {
-    "total_positions": 8,
-    "closed_positions": 8,
-    "open_positions": 0,
-    "winning_positions": 7,
-    "win_rate": 0.875,
-    "median_return_multiple": 1.5825,
-    "max_return_multiple": 3.4007,
-    "total_realized_pnl_usd": 101.48,
-    "total_unrealized_pnl_usd": 0,
-    "avg_hold_duration_hours": 0.13,
-    "consistency_score": 0.49,
-    "dip_buying_accuracy": 0.375,
-    "top_selling_accuracy": 0.5,
-    "distinct_tokens": 4,
-    "big_wins": 0,
-    "recent_win_rate": 0.8746,
-    "active_months": 1,
-    "last_active": "2026-11-03T11:36:32+00:00",
-    "median_position_size_usd": 16.52,
-    "unrealized_pnl_usd": 0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.5888,
-    "profit_factor": 3062.3153,
-    "no_top1_pnl_usd": 62.89,
-    "lat30_pnl_usd": 64.51,
-    "lat30_no_top1_pnl_usd": 37.4,
-    "buy_vol_usd": 146.05,
-    "unmatched_sell_usd": 28.0,
-    "same_block_rts": 0,
-    "median_hold_hours": 0.1474,
+    "median_hold_hours": 0.2867,
     "horizon_style": "HUMAN_SCALPER",
     "capital_tier": "MICRO",
-    "elite_edge": false
+    "elite_edge": true
    },
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670820"
+   "computed_at": "2026-12-27 13:04:57.475499"
   },
   {
-   "rank": 113,
+   "rank": 111,
    "wallet_address": "0x2c81b50525d5e152c0fbe9f9d6b1ee3c5594c797",
    "composite_score": 50.1,
    "metrics": {
@@ -5096,10 +5006,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-20 08:30:38.670538"
+   "computed_at": "2026-12-27 13:04:57.475501"
   },
   {
-   "rank": 114,
+   "rank": 112,
    "wallet_address": "0x3990aa789972d725e976b362165ebf752e79ea06",
    "composite_score": 50.04,
    "metrics": {
@@ -5141,78 +5051,33 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670540"
+   "computed_at": "2026-12-27 13:04:57.475502"
   },
   {
-   "rank": 115,
-   "wallet_address": "0x13c8e3d67438e804559aac43698ea25d959d8529",
-   "composite_score": 49.53,
-   "metrics": {
-    "total_positions": 16,
-    "closed_positions": 12,
-    "open_positions": 4,
-    "winning_positions": 9,
-    "win_rate": 0.75,
-    "median_return_multiple": 1.1939,
-    "max_return_multiple": 3.8874,
-    "total_realized_pnl_usd": 152.79,
-    "total_unrealized_pnl_usd": 540.51,
-    "avg_hold_duration_hours": 0.3,
-    "consistency_score": 0.63,
-    "dip_buying_accuracy": 0.6875,
-    "top_selling_accuracy": 0.25,
-    "distinct_tokens": 11,
-    "big_wins": 0,
-    "recent_win_rate": 0.7517,
-    "active_months": 2,
-    "last_active": "2026-12-16T19:10:46+00:00",
-    "median_position_size_usd": 49.59,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.5126,
-    "profit_factor": 7.6452,
-    "no_top1_pnl_usd": 95.81,
-    "lat30_pnl_usd": 61.58,
-    "lat30_no_top1_pnl_usd": 21.53,
-    "buy_vol_usd": 905.67,
-    "unmatched_sell_usd": 171.93,
-    "same_block_rts": 0,
-    "median_hold_hours": 0.1496,
-    "horizon_style": "HUMAN_SCALPER",
-    "capital_tier": "MICRO",
-    "elite_edge": true
-   },
-   "trading_style": "dip_buyer_scalper",
-   "risk_flags": [],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670543"
-  },
-  {
-   "rank": 116,
+   "rank": 113,
    "wallet_address": "0x4dc5f7a80a7e4044c852a8f44aa7a687faa66a29",
-   "composite_score": 48.17,
+   "composite_score": 48.41,
    "metrics": {
-    "total_positions": 6,
+    "total_positions": 7,
     "closed_positions": 6,
-    "open_positions": 0,
+    "open_positions": 1,
     "winning_positions": 6,
     "win_rate": 1.0,
     "median_return_multiple": 1.6941,
     "max_return_multiple": 1.8985,
     "total_realized_pnl_usd": 162.93,
-    "total_unrealized_pnl_usd": 0,
+    "total_unrealized_pnl_usd": -42.28,
     "avg_hold_duration_hours": 0.4,
-    "consistency_score": 0.52,
-    "dip_buying_accuracy": 0.1667,
+    "consistency_score": 0.56,
+    "dip_buying_accuracy": 0.1429,
     "top_selling_accuracy": 0.1667,
-    "distinct_tokens": 3,
+    "distinct_tokens": 4,
     "big_wins": 0,
     "recent_win_rate": 1.0,
     "active_months": 1,
-    "last_active": "2026-12-18T17:34:22+00:00",
+    "last_active": "2026-12-25T13:23:21+00:00",
     "median_position_size_usd": 40.88,
-    "unrealized_pnl_usd": 0,
+    "unrealized_pnl_usd": 0.0,
     "unrealized_ratio": 0.0,
     "bags_count": 0,
     "wilson_lcb": 0.6892,
@@ -5220,7 +5085,7 @@
     "no_top1_pnl_usd": 101.62,
     "lat30_pnl_usd": 62.12,
     "lat30_no_top1_pnl_usd": 40.93,
-    "buy_vol_usd": 376.05,
+    "buy_vol_usd": 475.09,
     "unmatched_sell_usd": 8.91,
     "same_block_rts": 0,
     "median_hold_hours": 0.2867,
@@ -5231,10 +5096,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670545"
+   "computed_at": "2026-12-27 13:04:57.475503"
   },
   {
-   "rank": 117,
+   "rank": 114,
    "wallet_address": "0x53faf055b37c835b08fc82d9c942dcbe07420420",
    "composite_score": 47.42,
    "metrics": {
@@ -5276,55 +5141,10 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670547"
+   "computed_at": "2026-12-27 13:04:57.475505"
   },
   {
-   "rank": 118,
-   "wallet_address": "0xc7170e21bc2ae8d11df525d9ec9612291a566d94",
-   "composite_score": 46.59,
-   "metrics": {
-    "total_positions": 13,
-    "closed_positions": 9,
-    "open_positions": 4,
-    "winning_positions": 7,
-    "win_rate": 0.7778,
-    "median_return_multiple": 1.7492,
-    "max_return_multiple": 4.5864,
-    "total_realized_pnl_usd": 91.05,
-    "total_unrealized_pnl_usd": -216.22,
-    "avg_hold_duration_hours": 29.47,
-    "consistency_score": 0.4667,
-    "dip_buying_accuracy": 0.5385,
-    "top_selling_accuracy": 0.1111,
-    "distinct_tokens": 5,
-    "big_wins": 0,
-    "recent_win_rate": 0.7479,
-    "active_months": 2,
-    "last_active": "2026-11-21T13:47:18+00:00",
-    "median_position_size_usd": 16.53,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.5036,
-    "profit_factor": 7.0181,
-    "no_top1_pnl_usd": 49.49,
-    "lat30_pnl_usd": 67.72,
-    "lat30_no_top1_pnl_usd": 27.45,
-    "buy_vol_usd": 893.8,
-    "unmatched_sell_usd": 37.83,
-    "same_block_rts": 0,
-    "median_hold_hours": 11.7633,
-    "horizon_style": "SWING_TRADER",
-    "capital_tier": "MICRO",
-    "elite_edge": true
-   },
-   "trading_style": "generalist",
-   "risk_flags": [],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670549"
-  },
-  {
-   "rank": 119,
+   "rank": 115,
    "wallet_address": "0xa86a9122b74f11ecf1cac136fd74b49746ab4e39",
    "composite_score": 46.57,
    "metrics": {
@@ -5366,10 +5186,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670552"
+   "computed_at": "2026-12-27 13:04:57.475506"
   },
   {
-   "rank": 120,
+   "rank": 116,
    "wallet_address": "0x4813a4eb3f5beb4cb940deee2f81471ffdd132bd",
    "composite_score": 46.54,
    "metrics": {
@@ -5413,10 +5233,10 @@
     "WASH_PAIR"
    ],
    "cluster_id": "cluster_4502ec58",
-   "computed_at": "2026-12-20 08:30:38.670554"
+   "computed_at": "2026-12-27 13:04:57.475508"
   },
   {
-   "rank": 121,
+   "rank": 117,
    "wallet_address": "0xa9788b84c5ffa8d4be88e05cfa54cfeda711727d",
    "composite_score": 46.5,
    "metrics": {
@@ -5458,10 +5278,10 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670556"
+   "computed_at": "2026-12-27 13:04:57.475509"
   },
   {
-   "rank": 122,
+   "rank": 118,
    "wallet_address": "0x4502ec588b498f99ed6124fb16d45c4362521b9b",
    "composite_score": 46.5,
    "metrics": {
@@ -5505,10 +5325,10 @@
     "WASH_PAIR"
    ],
    "cluster_id": "cluster_4502ec58",
-   "computed_at": "2026-12-20 08:30:38.670559"
+   "computed_at": "2026-12-27 13:04:57.475511"
   },
   {
-   "rank": 123,
+   "rank": 119,
    "wallet_address": "0xbfb7770b543fe0efc0fc4f31f43c72eb1becb827",
    "composite_score": 46.14,
    "metrics": {
@@ -5550,10 +5370,10 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670561"
+   "computed_at": "2026-12-27 13:04:57.475512"
   },
   {
-   "rank": 124,
+   "rank": 120,
    "wallet_address": "0x7e9fb492fc12e2d9550e706f8af0edf069252125",
    "composite_score": 45.82,
    "metrics": {
@@ -5595,10 +5415,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670563"
+   "computed_at": "2026-12-27 13:04:57.475514"
   },
   {
-   "rank": 125,
+   "rank": 121,
    "wallet_address": "0x929b215197d7bc3730d45c49c4788dd02ea92de5",
    "composite_score": 45.55,
    "metrics": {
@@ -5640,10 +5460,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670566"
+   "computed_at": "2026-12-27 13:04:57.475515"
   },
   {
-   "rank": 126,
+   "rank": 122,
    "wallet_address": "0xbbd9b986c33ff7ac1b3b4964132adc93ed3545c6",
    "composite_score": 44.28,
    "metrics": {
@@ -5685,10 +5505,55 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_17bbb363",
-   "computed_at": "2026-12-20 08:30:38.670568"
+   "computed_at": "2026-12-27 13:04:57.475517"
   },
   {
-   "rank": 127,
+   "rank": 123,
+   "wallet_address": "0xdba430f09eaad803bfd365446c1e6ba0f75d4a16",
+   "composite_score": 43.99,
+   "metrics": {
+    "total_positions": 8,
+    "closed_positions": 6,
+    "open_positions": 2,
+    "winning_positions": 5,
+    "win_rate": 0.8333,
+    "median_return_multiple": 1.2024,
+    "max_return_multiple": 1.6981,
+    "total_realized_pnl_usd": 51.32,
+    "total_unrealized_pnl_usd": -39.46,
+    "avg_hold_duration_hours": 10.15,
+    "consistency_score": 0.4333,
+    "dip_buying_accuracy": 0.25,
+    "top_selling_accuracy": 0.5,
+    "distinct_tokens": 3,
+    "big_wins": 0,
+    "recent_win_rate": 0.8446,
+    "active_months": 1,
+    "last_active": "2026-12-24T15:54:44+00:00",
+    "median_position_size_usd": 54.42,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.4976,
+    "profit_factor": 62.1443,
+    "no_top1_pnl_usd": 21.79,
+    "lat30_pnl_usd": 11.04,
+    "lat30_no_top1_pnl_usd": 2.39,
+    "buy_vol_usd": 566.33,
+    "unmatched_sell_usd": 119.01,
+    "same_block_rts": 0,
+    "median_hold_hours": 7.9222,
+    "horizon_style": "SWING_TRADER",
+    "capital_tier": "MICRO",
+    "elite_edge": true
+   },
+   "trading_style": "generalist",
+   "risk_flags": [],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475518"
+  },
+  {
+   "rank": 124,
    "wallet_address": "0x3d6217bfd1a37a239e83b5519b52f71e940d8bc0",
    "composite_score": 43.71,
    "metrics": {
@@ -5730,10 +5595,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670571"
+   "computed_at": "2026-12-27 13:04:57.475519"
   },
   {
-   "rank": 128,
+   "rank": 125,
    "wallet_address": "0x37f2950ad4a35177635a45a2892618121a173ec8",
    "composite_score": 43.38,
    "metrics": {
@@ -5775,10 +5640,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670573"
+   "computed_at": "2026-12-27 13:04:57.475521"
   },
   {
-   "rank": 129,
+   "rank": 126,
    "wallet_address": "0x81d6005dece5d3317081fcadad7ca5d4bdbe810b",
    "composite_score": 43.3,
    "metrics": {
@@ -5820,10 +5685,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670576"
+   "computed_at": "2026-12-27 13:04:57.475523"
   },
   {
-   "rank": 130,
+   "rank": 127,
    "wallet_address": "0x781d57c301786b7ddb82e2895b88c7a1f32066ee",
    "composite_score": 43.24,
    "metrics": {
@@ -5865,12 +5730,104 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670578"
+   "computed_at": "2026-12-27 13:04:57.475524"
   },
   {
-   "rank": 131,
+   "rank": 128,
+   "wallet_address": "0xbe7b94b6d9c604d3fb4dd114b6788cd2687ee23f",
+   "composite_score": 41.75,
+   "metrics": {
+    "total_positions": 38,
+    "closed_positions": 26,
+    "open_positions": 12,
+    "winning_positions": 16,
+    "win_rate": 0.6154,
+    "median_return_multiple": 1.5759,
+    "max_return_multiple": 6.7992,
+    "total_realized_pnl_usd": 1048.36,
+    "total_unrealized_pnl_usd": 1492.33,
+    "avg_hold_duration_hours": 48.49,
+    "consistency_score": 0.6154,
+    "dip_buying_accuracy": 0.2632,
+    "top_selling_accuracy": 0.3077,
+    "distinct_tokens": 20,
+    "big_wins": 0,
+    "recent_win_rate": 0.6141,
+    "active_months": 1,
+    "last_active": "2026-12-27T02:55:50+00:00",
+    "median_position_size_usd": 93.88,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.4547,
+    "profit_factor": 4.6227,
+    "no_top1_pnl_usd": 831.74,
+    "lat30_pnl_usd": 822.58,
+    "lat30_no_top1_pnl_usd": 612.25,
+    "buy_vol_usd": 5720.58,
+    "unmatched_sell_usd": 1729.63,
+    "same_block_rts": 0,
+    "median_hold_hours": 17.3788,
+    "horizon_style": "SWING_TRADER",
+    "capital_tier": "MID",
+    "elite_edge": true
+   },
+   "trading_style": "generalist",
+   "risk_flags": [],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475525"
+  },
+  {
+   "rank": 129,
+   "wallet_address": "0x999557b4702cabc012526728a5d56f1b70199999",
+   "composite_score": 41.39,
+   "metrics": {
+    "total_positions": 106,
+    "closed_positions": 90,
+    "open_positions": 16,
+    "winning_positions": 59,
+    "win_rate": 0.6556,
+    "median_return_multiple": 1.1559,
+    "max_return_multiple": 3.5573,
+    "total_realized_pnl_usd": 706.21,
+    "total_unrealized_pnl_usd": 79.26,
+    "avg_hold_duration_hours": 26.43,
+    "consistency_score": 0.6556,
+    "dip_buying_accuracy": 0.2736,
+    "top_selling_accuracy": 0.3556,
+    "distinct_tokens": 41,
+    "big_wins": 0,
+    "recent_win_rate": 0.6563,
+    "active_months": 3,
+    "last_active": "2026-12-26T16:45:52+00:00",
+    "median_position_size_usd": 38.8,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.5697,
+    "profit_factor": 2.5699,
+    "no_top1_pnl_usd": 639.59,
+    "lat30_pnl_usd": 100.4,
+    "lat30_no_top1_pnl_usd": 37.0,
+    "buy_vol_usd": 5623.82,
+    "unmatched_sell_usd": 1593.52,
+    "same_block_rts": 0,
+    "median_hold_hours": 0.5491,
+    "horizon_style": "HUMAN_SCALPER",
+    "capital_tier": "MID",
+    "elite_edge": true
+   },
+   "trading_style": "generalist",
+   "risk_flags": [
+    "WASH_PAIR"
+   ],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475527"
+  },
+  {
+   "rank": 130,
    "wallet_address": "0x1ad70bc7ac98539dada8f97360d353687f6c29d6",
-   "composite_score": 41.56,
+   "composite_score": 41.36,
    "metrics": {
     "total_positions": 76,
     "closed_positions": 40,
@@ -5883,7 +5840,7 @@
     "total_unrealized_pnl_usd": 7091.53,
     "avg_hold_duration_hours": 35.05,
     "consistency_score": 0.65,
-    "dip_buying_accuracy": 0.1842,
+    "dip_buying_accuracy": 0.1711,
     "top_selling_accuracy": 0.35,
     "distinct_tokens": 40,
     "big_wins": 4,
@@ -5910,10 +5867,10 @@
    "trading_style": "diamond_hands_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670581"
+   "computed_at": "2026-12-27 13:04:57.475528"
   },
   {
-   "rank": 132,
+   "rank": 131,
    "wallet_address": "0x92a8d5ce2ecc201be0d707f4922ab6484bb50d61",
    "composite_score": 40.91,
    "metrics": {
@@ -5955,10 +5912,10 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670583"
+   "computed_at": "2026-12-27 13:04:57.475530"
   },
   {
-   "rank": 133,
+   "rank": 132,
    "wallet_address": "0x2d715c5829fb49e3a33a86064cc16dcc8f58e4b0",
    "composite_score": 40.89,
    "metrics": {
@@ -6000,10 +5957,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670586"
+   "computed_at": "2026-12-27 13:04:57.475531"
   },
   {
-   "rank": 134,
+   "rank": 133,
    "wallet_address": "0x7021a929883a9b2d8be8f30920dd02baee905730",
    "composite_score": 40.49,
    "metrics": {
@@ -6045,10 +6002,10 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670588"
+   "computed_at": "2026-12-27 13:04:57.475533"
   },
   {
-   "rank": 135,
+   "rank": 134,
    "wallet_address": "0xe636436aed98d49274aeb658444507029371e750",
    "composite_score": 40.18,
    "metrics": {
@@ -6090,10 +6047,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670591"
+   "computed_at": "2026-12-27 13:04:57.475534"
   },
   {
-   "rank": 136,
+   "rank": 135,
    "wallet_address": "0x749614cc2f36312ccee99fd4b3a37a2bed33aa44",
    "composite_score": 39.91,
    "metrics": {
@@ -6135,10 +6092,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670593"
+   "computed_at": "2026-12-27 13:04:57.475536"
   },
   {
-   "rank": 137,
+   "rank": 136,
    "wallet_address": "0xfe0ea6e74a3107cf67b00ee8b00a13107bbbb938",
    "composite_score": 39.59,
    "metrics": {
@@ -6180,10 +6137,10 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670596"
+   "computed_at": "2026-12-27 13:04:57.475537"
   },
   {
-   "rank": 138,
+   "rank": 137,
    "wallet_address": "0x82def7480538bb72e2b5dfffb4a897ea74b92142",
    "composite_score": 38.9,
    "metrics": {
@@ -6225,10 +6182,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670598"
+   "computed_at": "2026-12-27 13:04:57.475539"
   },
   {
-   "rank": 139,
+   "rank": 138,
    "wallet_address": "0x190824d4e4011e6923268ad3665898bcd690fa0f",
    "composite_score": 38.09,
    "metrics": {
@@ -6270,7 +6227,52 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670600"
+   "computed_at": "2026-12-27 13:04:57.475540"
+  },
+  {
+   "rank": 139,
+   "wallet_address": "0x3015f60f0bdf43652e76dc5b8b45adb0f18b706c",
+   "composite_score": 37.82,
+   "metrics": {
+    "total_positions": 13,
+    "closed_positions": 11,
+    "open_positions": 2,
+    "winning_positions": 8,
+    "win_rate": 0.7273,
+    "median_return_multiple": 1.6876,
+    "max_return_multiple": 4.4153,
+    "total_realized_pnl_usd": 151.23,
+    "total_unrealized_pnl_usd": -92.74,
+    "avg_hold_duration_hours": 34.32,
+    "consistency_score": 0.3782,
+    "dip_buying_accuracy": 0.1538,
+    "top_selling_accuracy": 0.1818,
+    "distinct_tokens": 3,
+    "big_wins": 0,
+    "recent_win_rate": 0.6484,
+    "active_months": 3,
+    "last_active": "2026-12-25T14:30:14+00:00",
+    "median_position_size_usd": 16.88,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.4795,
+    "profit_factor": 8.6106,
+    "no_top1_pnl_usd": 79.19,
+    "lat30_pnl_usd": 112.0,
+    "lat30_no_top1_pnl_usd": 42.47,
+    "buy_vol_usd": 563.32,
+    "unmatched_sell_usd": 83.72,
+    "same_block_rts": 0,
+    "median_hold_hours": 23.3656,
+    "horizon_style": "SWING_TRADER",
+    "capital_tier": "MICRO",
+    "elite_edge": true
+   },
+   "trading_style": "generalist",
+   "risk_flags": [],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475542"
   },
   {
    "rank": 140,
@@ -6315,7 +6317,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670603"
+   "computed_at": "2026-12-27 13:04:57.475543"
   },
   {
    "rank": 141,
@@ -6360,7 +6362,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670605"
+   "computed_at": "2026-12-27 13:04:57.475545"
   },
   {
    "rank": 142,
@@ -6405,7 +6407,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670608"
+   "computed_at": "2026-12-27 13:04:57.475546"
   },
   {
    "rank": 143,
@@ -6450,7 +6452,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_145f7950",
-   "computed_at": "2026-12-20 08:30:38.670610"
+   "computed_at": "2026-12-27 13:04:57.475547"
   },
   {
    "rank": 144,
@@ -6495,10 +6497,57 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670613"
+   "computed_at": "2026-12-27 13:04:57.475549"
   },
   {
    "rank": 145,
+   "wallet_address": "0x2186ea091e57db12f398199c2cf2ef4f91ddc578",
+   "composite_score": 36.59,
+   "metrics": {
+    "total_positions": 128,
+    "closed_positions": 112,
+    "open_positions": 16,
+    "winning_positions": 67,
+    "win_rate": 0.5982,
+    "median_return_multiple": 1.1629,
+    "max_return_multiple": 2.5896,
+    "total_realized_pnl_usd": 604.01,
+    "total_unrealized_pnl_usd": 519.63,
+    "avg_hold_duration_hours": 3.02,
+    "consistency_score": 0.5982,
+    "dip_buying_accuracy": 0.2344,
+    "top_selling_accuracy": 0.25,
+    "distinct_tokens": 47,
+    "big_wins": 0,
+    "recent_win_rate": 0.6002,
+    "active_months": 2,
+    "last_active": "2026-12-26T16:43:13+00:00",
+    "median_position_size_usd": 33.39,
+    "unrealized_pnl_usd": 0.0,
+    "unrealized_ratio": 0.0,
+    "bags_count": 0,
+    "wilson_lcb": 0.5206,
+    "profit_factor": 3.1182,
+    "no_top1_pnl_usd": 571.68,
+    "lat30_pnl_usd": 50.54,
+    "lat30_no_top1_pnl_usd": 20.1,
+    "buy_vol_usd": 5009.97,
+    "unmatched_sell_usd": 632.23,
+    "same_block_rts": 0,
+    "median_hold_hours": 0.2397,
+    "horizon_style": "HUMAN_SCALPER",
+    "capital_tier": "MID",
+    "elite_edge": true
+   },
+   "trading_style": "scalper",
+   "risk_flags": [
+    "WASH_PAIR"
+   ],
+   "cluster_id": null,
+   "computed_at": "2026-12-27 13:04:57.475550"
+  },
+  {
+   "rank": 146,
    "wallet_address": "0x65021fced7c61df389f298307007cba1b096c659",
    "composite_score": 36.47,
    "metrics": {
@@ -6540,10 +6589,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670615"
+   "computed_at": "2026-12-27 13:04:57.475552"
   },
   {
-   "rank": 146,
+   "rank": 147,
    "wallet_address": "0x5905e8b5ed820fad7e2dcbe6846136df0bef39fa",
    "composite_score": 36.46,
    "metrics": {
@@ -6585,10 +6634,10 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670618"
+   "computed_at": "2026-12-27 13:04:57.475553"
   },
   {
-   "rank": 147,
+   "rank": 148,
    "wallet_address": "0x85a2cbad36541c32b65026ee922d4b5fd2edca86",
    "composite_score": 36.09,
    "metrics": {
@@ -6630,54 +6679,7 @@
    "trading_style": "diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670620"
-  },
-  {
-   "rank": 148,
-   "wallet_address": "0x2186ea091e57db12f398199c2cf2ef4f91ddc578",
-   "composite_score": 36.04,
-   "metrics": {
-    "total_positions": 98,
-    "closed_positions": 90,
-    "open_positions": 8,
-    "winning_positions": 53,
-    "win_rate": 0.5889,
-    "median_return_multiple": 1.1629,
-    "max_return_multiple": 2.5896,
-    "total_realized_pnl_usd": 496.33,
-    "total_unrealized_pnl_usd": 76.23,
-    "avg_hold_duration_hours": 1.56,
-    "consistency_score": 0.5889,
-    "dip_buying_accuracy": 0.2449,
-    "top_selling_accuracy": 0.2222,
-    "distinct_tokens": 34,
-    "big_wins": 0,
-    "recent_win_rate": 0.5913,
-    "active_months": 2,
-    "last_active": "2026-12-17T17:35:20+00:00",
-    "median_position_size_usd": 35.87,
-    "unrealized_pnl_usd": 0.0,
-    "unrealized_ratio": 0.0,
-    "bags_count": 0,
-    "wilson_lcb": 0.5022,
-    "profit_factor": 2.9419,
-    "no_top1_pnl_usd": 464.0,
-    "lat30_pnl_usd": 42.97,
-    "lat30_no_top1_pnl_usd": 12.53,
-    "buy_vol_usd": 3901.68,
-    "unmatched_sell_usd": 580.18,
-    "same_block_rts": 0,
-    "median_hold_hours": 0.2376,
-    "horizon_style": "HUMAN_SCALPER",
-    "capital_tier": "MID",
-    "elite_edge": true
-   },
-   "trading_style": "scalper",
-   "risk_flags": [
-    "WASH_PAIR"
-   ],
-   "cluster_id": null,
-   "computed_at": "2026-12-20 08:30:38.670623"
+   "computed_at": "2026-12-27 13:04:57.475555"
   },
   {
    "rank": 149,
@@ -6722,7 +6724,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-20 08:30:38.670625"
+   "computed_at": "2026-12-27 13:04:57.475556"
   }
  ]
 }

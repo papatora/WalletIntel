@@ -7,7 +7,7 @@
   "top_block": 57775827,
   "bottom_price": 8.639252898189759e-06,
   "top_price": 0.0054266160986498,
-  "n_points": 18314
+  "n_points": 18572
  },
  {
   "token": "0x6a1c6e3c794cbd2125ad7d95307495174b1409a7",
@@ -47,7 +47,7 @@
   "top_block": 85945378,
   "bottom_price": 4.444727637357173e-06,
   "top_price": 0.001237399278906494,
-  "n_points": 2532
+  "n_points": 2546
  },
  {
   "token": "0xe3c9982b169420747826d9ddf72264284437d6c5",
@@ -57,7 +57,7 @@
   "top_block": 132568841,
   "bottom_price": 0.01661159486122571,
   "top_price": 4.3276958273594435,
-  "n_points": 9546
+  "n_points": 9603
  },
  {
   "token": "0x9aa0c0ca88e6ae43a3d229afc373c0b9f2b53521",
@@ -190,6 +190,16 @@
   "n_points": 6028
  },
  {
+  "token": "0x100765a16f42636bd84ee1e86bc5107b84bcdba3",
+  "pool": "0x8111082d181841cbd123e82bced032b1331140332b6ce3da37f53a6b24ed736c",
+  "x": 163.5217728037003,
+  "bottom_block": 82497432,
+  "top_block": 103137993,
+  "bottom_price": 1.0657422083814614e-07,
+  "top_price": 1.7427205526626714e-05,
+  "n_points": 2899
+ },
+ {
   "token": "0xc6132fdc41433b46cdf0374a7fb9a105752bb148",
   "pool": "0x5171a62abf9131d4e1dbc3725b04e38feb91f59321f00815d1f3e30fefa51317",
   "x": 163.27526440867356,
@@ -267,7 +277,7 @@
   "top_block": 135960342,
   "bottom_price": 1.3192386953234783e-05,
   "top_price": 0.0019097624215851546,
-  "n_points": 6079
+  "n_points": 6383
  },
  {
   "token": "0x7664c2b8e61425c7644a92d93e0c9eeb557af201",
@@ -337,7 +347,7 @@
   "top_block": 113078998,
   "bottom_price": 7.522841766572032e-06,
   "top_price": 0.0009957992316583554,
-  "n_points": 4285
+  "n_points": 4360
  },
  {
   "token": "0x086a4ce508debe170331693254143f3da1190a7d",
@@ -507,7 +517,7 @@
   "top_block": 128084528,
   "bottom_price": 0.00016729338624173456,
   "top_price": 0.018914389549241253,
-  "n_points": 2064
+  "n_points": 2070
  },
  {
   "token": "0xb6039ac45d5d355dd98f318dfa622d699e9556e8",
@@ -540,14 +550,14 @@
   "n_points": 9239
  },
  {
-  "token": "0xb8cf4ad387cfd607c66a207cfffc46498aacd9d6",
-  "pool": "0xf28a04eb457c1118e448d3ac7c4cb25768307db91920ba5d087c3db0da1720d4",
-  "x": 111.23067042172543,
-  "bottom_block": 60879605,
-  "top_block": 61133526,
-  "bottom_price": 2.67770368157495e-05,
-  "top_price": 0.002978427756923041,
-  "n_points": 10164
+  "token": "0x157b5eccb3708cdce81b2b9c08dcc480170e7a91",
+  "pool": "0x5406a612db5cb20780a4de5ca1b1a68697f1270b657511d20337250aced5139f",
+  "x": 111.07961626224062,
+  "bottom_block": 142120958,
+  "top_block": 142772872,
+  "bottom_price": 4.8243223498885385e-08,
+  "top_price": 5.3588387535096975e-06,
+  "n_points": 4751
  },
  {
   "token": "0x28f4d51a1627ddfd52ce5c14775f22b55156d7bc",
@@ -627,7 +637,7 @@
   "top_block": 111259200,
   "bottom_price": 2.4776246842692402e-08,
   "top_price": 2.6115889391760947e-06,
-  "n_points": 467
+  "n_points": 472
  },
  {
   "token": "0x3544df7295e5fbb3c5e9603972db4a27fb821ee8",
@@ -837,7 +847,7 @@
   "top_block": 110340789,
   "bottom_price": 2.999650949199026e-06,
   "top_price": 0.00028168041067616606,
-  "n_points": 15715
+  "n_points": 15945
  },
  {
   "token": "0xb898f3b307ad2641172856a624eb3f4af0f1ff28",
@@ -940,6 +950,16 @@
   "n_points": 7498
  },
  {
+  "token": "0x7ec2f47dee7188d3344d44c306d55148c5232bee",
+  "pool": "0x40a7fac977781350a1491915de26ce3d3d8de50f",
+  "x": 89.42466066113606,
+  "bottom_block": 142159299,
+  "top_block": 142339940,
+  "bottom_price": 6.1968638117740755e-06,
+  "top_price": 0.0005541524435311708,
+  "n_points": 1441
+ },
+ {
   "token": "0xb6b0ad4345b2a4ac5d2365ee46ac2a5d284393bc",
   "pool": "0x72b7dc8e6177da2e02e75428c8ec2c69d47825d1",
   "x": 88.0649188877989,
@@ -957,7 +977,7 @@
   "top_block": 93603387,
   "bottom_price": 6.926233439540784e-06,
   "top_price": 0.0006074645968555219,
-  "n_points": 6744
+  "n_points": 6746
  },
  {
   "token": "0xe3e3df8bfb891d269a78ee33a456d36fb7344ec1",
@@ -980,16 +1000,6 @@
   "n_points": 7408
  },
  {
-  "token": "0xab35d04e1ee39c789c4a65d522417b3c7f2e4723",
-  "pool": "0x59a626b46f61a117f13a4f3d31264dc9afcafff4c95c3e79d094f07cc050a3f0",
-  "x": 86.63704316777542,
-  "bottom_block": 56945662,
-  "top_block": 57188140,
-  "bottom_price": 1.3646185819869674e-05,
-  "top_price": 0.0011822651899515337,
-  "n_points": 6402
- },
- {
   "token": "0x5bc38816e5513d916da8ec65f6f377681f932a40",
   "pool": "0x55af21410a7993ace35eef844120f3e166e1e26a78035225b1d2bbae6111213b",
   "x": 86.18000850308245,
@@ -1007,7 +1017,7 @@
   "top_block": 138434523,
   "bottom_price": 3.0322475487897715e-06,
   "top_price": 0.0002572786321626761,
-  "n_points": 2557
+  "n_points": 2642
  },
  {
   "token": "0xec1493a171fdab7cec3056e37c6af39a7e7c1cb6",
@@ -1067,7 +1077,7 @@
   "top_block": 67348828,
   "bottom_price": 5.108383569597177e-05,
   "top_price": 0.0041650756392161556,
-  "n_points": 16797
+  "n_points": 16825
  },
  {
   "token": "0x06d2d9229a9491969ecfb4c94d2e45c31b463f59",
@@ -1118,6 +1128,16 @@
   "bottom_price": 5.490831120448245e-06,
   "top_price": 0.0004336430749490861,
   "n_points": 11847
+ },
+ {
+  "token": "0xc838bc36e541664d2e8f21bd8c59c4eb38ef9adf",
+  "pool": "0x5e81f71ad59cf63bcbe310ad2a32e8b14806bd014e3f5e1c40e2c0baac59a619",
+  "x": 78.60664497095587,
+  "bottom_block": 90479972,
+  "top_block": 90509752,
+  "bottom_price": 3.3659032443546514e-08,
+  "top_price": 2.645823613355746e-06,
+  "n_points": 202
  },
  {
   "token": "0x7a75bae321a76acf5570a10ded9d590c082488b4",
@@ -1197,7 +1217,7 @@
   "top_block": 112237474,
   "bottom_price": 3.8740796307218426e-05,
   "top_price": 0.002853804566534611,
-  "n_points": 4922
+  "n_points": 5071
  },
  {
   "token": "0xe76751e34bfde76d5d4cc16a49695ce7ddb251f2",
@@ -1237,7 +1257,7 @@
   "top_block": 53908775,
   "bottom_price": 0.0004171561480249332,
   "top_price": 0.030127462070440165,
-  "n_points": 27651
+  "n_points": 28360
  },
  {
   "token": "0xe90c71304835241a06f88e4ffe6218fc26573b3a",
@@ -1250,16 +1270,6 @@
   "n_points": 1756
  },
  {
-  "token": "0x1cdb289befdfac8af945a288bcdccc382cb34d32",
-  "pool": "0x713aba0fa3f49c07d2f60c064464868ac7798f57c3cd3298f784db8b4054d503",
-  "x": 72.0460877216212,
-  "bottom_block": 62153410,
-  "top_block": 64089792,
-  "bottom_price": 3.4901092571418064e-05,
-  "top_price": 0.002514487176980808,
-  "n_points": 16485
- },
- {
   "token": "0x9b0e4762b4cc7c05331b561032f1cb4c37607543",
   "pool": "0xd3d49cb54835a489d5ea457e89541e450986a15c7c230af49ab8ff1ca1dbfeae",
   "x": 71.7344560589377,
@@ -1267,7 +1277,7 @@
   "top_block": 128276222,
   "bottom_price": 1.154019087999089e-05,
   "top_price": 0.00082782931559246,
-  "n_points": 361
+  "n_points": 369
  },
  {
   "token": "0xd58387abfe21c72203cbed48e4409bbb34571326",
@@ -1287,7 +1297,7 @@
   "top_block": 106953938,
   "bottom_price": 1.0800260888031347e-05,
   "top_price": 0.0007652242667570905,
-  "n_points": 30667
+  "n_points": 30673
  },
  {
   "token": "0x73077e4565de77a6006039f6166fe4e0ed40b16d",
@@ -1367,7 +1377,7 @@
   "top_block": 89366196,
   "bottom_price": 0.00015833016923507217,
   "top_price": 0.010715915373290422,
-  "n_points": 62329
+  "n_points": 62983
  },
  {
   "token": "0x52c4c365cf5317c89c817cf2516141613d38d08c",
@@ -1430,16 +1440,6 @@
   "n_points": 4254
  },
  {
-  "token": "0xba1a2d9783ebe2b76493c5c12eb9813a0e062843",
-  "pool": "0x6e8a6a1af8ec53f3f09c7303e5403558dee42d0a",
-  "x": 65.96746653180803,
-  "bottom_block": 78394445,
-  "top_block": 78465962,
-  "bottom_price": 0.0003277750147784277,
-  "top_price": 0.021622487317358812,
-  "n_points": 29636
- },
- {
   "token": "0x430f24c07c771ab4671ba5aa528d830af83fbc56",
   "pool": "0xba8d58087638bad5337a11260853b7c7a8b96c7e15a2f4f9b937a25869e0ce81",
   "x": 65.83104541731645,
@@ -1478,16 +1478,6 @@
   "bottom_price": 2.483143278174869e-07,
   "top_price": 1.6187149763858283e-05,
   "n_points": 1965
- },
- {
-  "token": "0xb862389bf1ad271c70edbc2249bf1b0a6cd8783b",
-  "pool": "0x89f229f58fdf13c74091675e742ac078de909ade",
-  "x": 64.76890746635034,
-  "bottom_block": 84137007,
-  "top_block": 85966208,
-  "bottom_price": 0.00044421292478208515,
-  "top_price": 0.028771185820567716,
-  "n_points": 64227
  },
  {
   "token": "0x0521c5d59aac8c063224525bc44a0d38f02275c8",
@@ -1740,16 +1730,6 @@
   "n_points": 2524
  },
  {
-  "token": "0x724a163f0081fa1771590dda9b55edde2c5b823a",
-  "pool": "0x4c25338827fb1227ee9d021320f8c282d613ecf8180cbfdf3e27e5a764c978ff",
-  "x": 57.54849012043711,
-  "bottom_block": 61712745,
-  "top_block": 62516029,
-  "bottom_price": 3.4952741177012715e-05,
-  "top_price": 0.0020114774803075114,
-  "n_points": 8331
- },
- {
   "token": "0x47c58ffe1390801165acd5b5c36b07c2240690e1",
   "pool": "0xc09aaf908934bde08600232e8d88198acc989ac4ba126265b4578b22d30b18c3",
   "x": 57.1948629119745,
@@ -1778,16 +1758,6 @@
   "bottom_price": 5.160468535091169e-06,
   "top_price": 0.00029272865605282564,
   "n_points": 4654
- },
- {
-  "token": "0xd25efceb9d690e2a75a8b75e52a7c63cb9a214e0",
-  "pool": "0xd0b67281198cd3bf9afcf23d29732813fdf65c6b33eecc0bc8e5dfdb8cbe9c00",
-  "x": 56.56735105770115,
-  "bottom_block": 61272336,
-  "top_block": 62089241,
-  "bottom_price": 5.159757392023784e-05,
-  "top_price": 0.0029187380776717793,
-  "n_points": 14742
  },
  {
   "token": "0x84c3eb3befb889debe99192c42dcbbfbd7da761f",
@@ -1907,7 +1877,7 @@
   "top_block": 62950517,
   "bottom_price": 5.689714322274321e-05,
   "top_price": 0.0030854564146732587,
-  "n_points": 2228
+  "n_points": 2280
  },
  {
   "token": "0xacbe4ba8603a74562fc5cf233ae2f1b9856e496d",
@@ -1918,16 +1888,6 @@
   "bottom_price": 1.0024315450440116e-05,
   "top_price": 0.0005380370067225291,
   "n_points": 2945
- },
- {
-  "token": "0xd71b7b4e1dc16bd6938d3f235a68aa8ab1cf4f0e",
-  "pool": "0x2bb787a885bee4c1e61e2525aec976e1f8ec255976f7c64e7955c1f0d787d7d8",
-  "x": 53.172008349590065,
-  "bottom_block": 41655776,
-  "top_block": 49907666,
-  "bottom_price": 2.5863571642946316e-05,
-  "top_price": 0.0013752180473489623,
-  "n_points": 710
  },
  {
   "token": "0xa910e9cda4ca211e1fd7065120c9bf0a4bdd9230",
@@ -1988,16 +1948,6 @@
   "bottom_price": 8.94767535633757e-06,
   "top_price": 0.00045686987896567725,
   "n_points": 5652
- },
- {
-  "token": "0x4b7d1e5ec6889e63e70d39561edf925095dbed88",
-  "pool": "0xd4948bc5cba2766bf51b669a8b27bd66e108d69fc8e19a43cc44db8336742dc4",
-  "x": 50.9480891200448,
-  "bottom_block": 62167937,
-  "top_block": 62576972,
-  "bottom_price": 2.608071220717631e-05,
-  "top_price": 0.0013287624498454589,
-  "n_points": 7618
  },
  {
   "token": "0x46014395e53c4ba9e1a1ed9931d022c4b189582c",
@@ -2077,7 +2027,7 @@
   "top_block": 123680270,
   "bottom_price": 6.2134468737411595e-06,
   "top_price": 0.00030612933612003923,
-  "n_points": 2984
+  "n_points": 3077
  },
  {
   "token": "0xcb75e4fd7f23f6863e0efb0950214ec758377b8f",
@@ -2170,16 +2120,6 @@
   "n_points": 497
  },
  {
-  "token": "0x10b409f69989bc34e36a5105874f6d64e3eb0bff",
-  "pool": "0xe0ed68ab7762d80eb45cc43d07f10be342b72554c06fa59e6335706a067081eb",
-  "x": 48.1967288209779,
-  "bottom_block": 61005453,
-  "top_block": 61108462,
-  "bottom_price": 3.651751320163655e-05,
-  "top_price": 0.0017600246809957574,
-  "n_points": 19501
- },
- {
   "token": "0x5a7206160dc823642721927aaed415a933420d53",
   "pool": "0xc0b07eee6695a88be5e2b2f85abfc8a3d8e521dbc1987f93a176e8dea3bab52f",
   "x": 48.10636400658194,
@@ -2188,6 +2128,16 @@
   "bottom_price": 2.2668673032708918e-07,
   "top_price": 1.090507436457683e-05,
   "n_points": 2718
+ },
+ {
+  "token": "0x07858e6fabf3c22e5e677dfe0ec51d3fb3b180f3",
+  "pool": "0xaf4c5c42ee6cd7c715e1f8e42879f7cce1c3183b",
+  "x": 48.048107090168706,
+  "bottom_block": 117855372,
+  "top_block": 117942530,
+  "bottom_price": 6.188547626256035e-06,
+  "top_price": 0.0002973479990789593,
+  "n_points": 206
  },
  {
   "token": "0xf87698928aec39ce9b86ff386c6bd81eedceacfe",
@@ -2397,7 +2347,7 @@
   "top_block": 56977312,
   "bottom_price": 3.5653527851520325e-05,
   "top_price": 0.0016098934918708013,
-  "n_points": 531
+  "n_points": 534
  },
  {
   "token": "0xc388304b9cfc22ff8ebfa4528f59b4f5c9952515",
@@ -2560,6 +2510,16 @@
   "n_points": 472
  },
  {
+  "token": "0xe6b21dacb1c45fd47f27cd723b13aad9aeb17fca",
+  "pool": "0x713aa0b0e034bdce68c05ac31d851d7817ceddd8",
+  "x": 43.49909996953661,
+  "bottom_block": 146119362,
+  "top_block": 146151554,
+  "bottom_price": 9.091266920336572e-06,
+  "top_price": 0.00039546192861746174,
+  "n_points": 1983
+ },
+ {
   "token": "0x9cc234baa4341783f508121b1681d3680bddb0dc",
   "pool": "0x657f093f02fba51a9a610f9bfd1d2d85b339c4ab84479fa6fd870a7518ed5199",
   "x": 43.341663846595196,
@@ -2587,7 +2547,7 @@
   "top_block": 109447879,
   "bottom_price": 3.004957663876855e-05,
   "top_price": 0.001294885266507636,
-  "n_points": 12745
+  "n_points": 12977
  },
  {
   "token": "0x75d08021f1a22ed2e7ade7fe391144f354162158",
@@ -2647,7 +2607,7 @@
   "top_block": 106064062,
   "bottom_price": 5.645131270172712e-05,
   "top_price": 0.002395267258099911,
-  "n_points": 744
+  "n_points": 759
  },
  {
   "token": "0x4d10accb383ab2e1e138a88ce385eda7ded9c55f",
@@ -2667,7 +2627,7 @@
   "top_block": 83742812,
   "bottom_price": 5.234831859175958e-05,
   "top_price": 0.002205346537315373,
-  "n_points": 1739
+  "n_points": 1747
  },
  {
   "token": "0x98dd1488e28ef5f7b2725322afb9609cd8161916",
@@ -2677,7 +2637,7 @@
   "top_block": 141666635,
   "bottom_price": 7.014406933472512e-06,
   "top_price": 0.0002954833720040855,
-  "n_points": 988
+  "n_points": 989
  },
  {
   "token": "0x622baa89260a6c4a76f77a82e33bea427c3dfe46",
@@ -2697,7 +2657,7 @@
   "top_block": 57067640,
   "bottom_price": 3.4505535909386375e-06,
   "top_price": 0.0001450525206244644,
-  "n_points": 871
+  "n_points": 875
  },
  {
   "token": "0xfdbe4ba7060d85b71a1eca33011e0cfd0723e103",
@@ -2768,6 +2728,16 @@
   "bottom_price": 8.491945464790228e-06,
   "top_price": 0.0003538814425760886,
   "n_points": 3113
+ },
+ {
+  "token": "0xc894ba13743701fcfcb17e52993415e1b65ec5ae",
+  "pool": "0xc26e3a72adca92742bf6438c8cd1717ece2ac8bc",
+  "x": 41.48969891327071,
+  "bottom_block": 147313186,
+  "top_block": 147365028,
+  "bottom_price": 5.748482902518194e-06,
+  "top_price": 0.00023850282483356433,
+  "n_points": 2954
  },
  {
   "token": "0x4e5b4605fb9700b83951f6cb01aab27af799fde6",
@@ -2858,6 +2828,16 @@
   "bottom_price": 2.356660512713767e-05,
   "top_price": 0.0009554552334952178,
   "n_points": 3735
+ },
+ {
+  "token": "0x1ea6c02bdec7c08658b9b5331ca11421341bd993",
+  "pool": "0xe63fb6589068a9b0bba65aba1aae1efc48259f68",
+  "x": 40.30393435325352,
+  "bottom_block": 145929820,
+  "top_block": 145977061,
+  "bottom_price": 6.1833122049405144e-06,
+  "top_price": 0.00024921180919359375,
+  "n_points": 1897
  },
  {
   "token": "0x493f2e7bf5c2b73ae5b183fc320a9165b54f2fee",
@@ -2957,7 +2937,7 @@
   "top_block": 137907722,
   "bottom_price": 2.6598501015517516e-06,
   "top_price": 0.00010307231964018824,
-  "n_points": 8990
+  "n_points": 9099
  },
  {
   "token": "0xd1aaf85e66a9ff756f3b7e2179ecc1c7747b6293",
@@ -3067,7 +3047,7 @@
   "top_block": 109946755,
   "bottom_price": 1.006401409509949e-05,
   "top_price": 0.0003816126832180521,
-  "n_points": 2174
+  "n_points": 2178
  },
  {
   "token": "0x98f84d923542e7469aefd4c3ce269a7084b635f4",
@@ -3137,7 +3117,7 @@
   "top_block": 75423290,
   "bottom_price": 1.785251512752458e-05,
   "top_price": 0.0006661456838837987,
-  "n_points": 223
+  "n_points": 227
  },
  {
   "token": "0x0f238c10dc0fe40915ea63b9fc3f3ca2d81b84c4",
@@ -3257,7 +3237,7 @@
   "top_block": 100970562,
   "bottom_price": 2.5958451694243835e-06,
   "top_price": 9.38486162418433e-05,
-  "n_points": 1210
+  "n_points": 1211
  },
  {
   "token": "0x89900ccefa8aaec3cef7cff7f414cc3fe6f124a5",
@@ -3460,16 +3440,6 @@
   "n_points": 513
  },
  {
-  "token": "0x9a95957b506185a0f678928a6be63b7d55bf198e",
-  "pool": "0x3635abf0d047b848504e790e09bc3153f600e1b5a35cf5fb62216c61ad88129b",
-  "x": 34.17692083659565,
-  "bottom_block": 54774678,
-  "top_block": 56671431,
-  "bottom_price": 2.172673557271976e-05,
-  "top_price": 0.0007425529217064899,
-  "n_points": 5316
- },
- {
   "token": "0x4b45c6fb50c742ac8ea413e80a473cf3375998bb",
   "pool": "0xaf67bbc7b2236de78089a9a670069a6c467494a8",
   "x": 33.9544596171562,
@@ -3507,7 +3477,7 @@
   "top_block": 139719739,
   "bottom_price": 2.526321823687994e-06,
   "top_price": 8.540344294706312e-05,
-  "n_points": 1922
+  "n_points": 2181
  },
  {
   "token": "0xd0f3d35c82f0e773c74e002cc12b45da5b402d7f",
@@ -3557,7 +3527,7 @@
   "top_block": 135583864,
   "bottom_price": 2.5093446299887706e-06,
   "top_price": 8.373436348613126e-05,
-  "n_points": 920
+  "n_points": 938
  },
  {
   "token": "0xb25faf8c0cb1f7c54f41ea2d5a52d11fb82cb6a0",
@@ -3587,7 +3557,7 @@
   "top_block": 137476110,
   "bottom_price": 2.601988125477393e-06,
   "top_price": 8.651775977535684e-05,
-  "n_points": 2375
+  "n_points": 2398
  },
  {
   "token": "0x39594af09ec6bd85c0494c62eea6c59c15cfac97",
@@ -3787,7 +3757,7 @@
   "top_block": 140365197,
   "bottom_price": 2.273630574424731e-06,
   "top_price": 7.198050429195796e-05,
-  "n_points": 958
+  "n_points": 1010
  },
  {
   "token": "0x6aee2d2ac4c8e2a78d6b1fc6d7330d137ef6fbc2",
@@ -3858,16 +3828,6 @@
   "bottom_price": 3.3313512352952145e-07,
   "top_price": 1.03165389130725e-05,
   "n_points": 3603
- },
- {
-  "token": "0xe96184c99b3a3b89c907ea0753c5fde9e3c572ab",
-  "pool": "0x97a2b53cb6352e5254f4ef3391d57215613e67096fc3386aa0ad962aa2334697",
-  "x": 30.88735736949272,
-  "bottom_block": 62514255,
-  "top_block": 62538801,
-  "bottom_price": 3.022524022618051e-05,
-  "top_price": 0.0009335777964448043,
-  "n_points": 11481
  },
  {
   "token": "0xfaf2962164ef20569a62e15dd62a93c0aaa187e6",
@@ -4047,7 +4007,7 @@
   "top_block": 140241261,
   "bottom_price": 2.756876042205304e-06,
   "top_price": 8.243974579452412e-05,
-  "n_points": 609
+  "n_points": 713
  },
  {
   "token": "0xbe47487792a49ea724de8c178757cf2ad30ca666",
@@ -4067,7 +4027,7 @@
   "top_block": 138946839,
   "bottom_price": 2.4345890792571006e-06,
   "top_price": 7.210444533879381e-05,
-  "n_points": 2188
+  "n_points": 2190
  },
  {
   "token": "0x1c5f0a1aaa4f2ee657cbb95312e3b85dd54341d9",
@@ -4207,7 +4167,7 @@
   "top_block": 86133549,
   "bottom_price": 5.044903622823142e-06,
   "top_price": 0.00014664880347176352,
-  "n_points": 1479
+  "n_points": 1482
  },
  {
   "token": "0xad00efa5432313f9fa0ba4405640dbc5b44bd2ae",
@@ -4257,7 +4217,7 @@
   "top_block": 86073061,
   "bottom_price": 1.4251639242992137e-05,
   "top_price": 0.0004062906198923857,
-  "n_points": 1091
+  "n_points": 1144
  },
  {
   "token": "0xe58286a78b5458a8fcc495ae2d54ec8437bed933",
@@ -4268,16 +4228,6 @@
   "bottom_price": 7.380552382385512e-06,
   "top_price": 0.00021006477098944152,
   "n_points": 526
- },
- {
-  "token": "0x0ff26c1b81511eb3fe722f49934ab285884ea9a3",
-  "pool": "0x3c13c005dff4f9fe94991221c53250f35f83c46e43f4e713c67e32f268a60342",
-  "x": 28.460384506312586,
-  "bottom_block": 58001324,
-  "top_block": 60418638,
-  "bottom_price": 4.493068727186877e-05,
-  "top_price": 0.00127874463589027,
-  "n_points": 4444
  },
  {
   "token": "0x35fb99a1134ced9600374e95199dcc9bead0a531",
@@ -4550,16 +4500,6 @@
   "n_points": 994
  },
  {
-  "token": "0x4b455ee2689b7ee65cff13011a33d406c27dcaa3",
-  "pool": "0x74d4410011883ef6cb72c1e1671b8081ead47b294689e8355abe1f01d657e6f6",
-  "x": 26.533212483695678,
-  "bottom_block": 62041045,
-  "top_block": 62077725,
-  "bottom_price": 5.1577505401479853e-05,
-  "top_price": 0.0013685169101964264,
-  "n_points": 403
- },
- {
   "token": "0x5d2f94a1b1260e9e1fb88a21a8c22bc91c094791",
   "pool": "0xc10e9358e7099c549169d91831796286ae5fd574e8d883a1866cd701a555a23d",
   "x": 26.44643419795693,
@@ -4677,7 +4617,7 @@
   "top_block": 133136625,
   "bottom_price": 2.5521509039954024e-06,
   "top_price": 6.575246450180546e-05,
-  "n_points": 653
+  "n_points": 661
  },
  {
   "token": "0x431425c1e0249640c443cd46f3dabd011ea2ec2c",
@@ -4700,6 +4640,16 @@
   "n_points": 1269
  },
  {
+  "token": "0xb08efb3599b2fab3df19cef1009524fd168a8fa4",
+  "pool": "0x6a8df65f0e8d93a9e9f74e08117acf9160712c0de1f33ca38dc9c2ffb3b42a0a",
+  "x": 25.369477994598686,
+  "bottom_block": 141478835,
+  "top_block": 142313833,
+  "bottom_price": 2.7805783456448604e-06,
+  "top_price": 7.05418211520949e-05,
+  "n_points": 1159
+ },
+ {
   "token": "0x91f1072a6c114753bab48432f064074e6f460000",
   "pool": "0xb79755cb5cef164013972d594563090186494b47319a0d2d266b357d8eab45db",
   "x": 25.352037106858376,
@@ -4707,7 +4657,7 @@
   "top_block": 127152756,
   "bottom_price": 2.7016061855570715e-06,
   "top_price": 6.8491220264361e-05,
-  "n_points": 1556
+  "n_points": 1562
  },
  {
   "token": "0x1f596fbd564b11437d0e54da248cd15045c78c08",
@@ -4787,7 +4737,7 @@
   "top_block": 138724058,
   "bottom_price": 2.6215303042423756e-06,
   "top_price": 6.553064306221103e-05,
-  "n_points": 3291
+  "n_points": 3299
  },
  {
   "token": "0xd5ad414684b5130fec8f29558eb59e09557b7c3a",
@@ -4837,7 +4787,7 @@
   "top_block": 58484290,
   "bottom_price": 7.84758928830843e-05,
   "top_price": 0.001929049625485838,
-  "n_points": 11244
+  "n_points": 11333
  },
  {
   "token": "0xb21423ce577819c6974e2d15704d7d385e452fb8",
@@ -4878,6 +4828,16 @@
   "bottom_price": 1.049277612689002e-05,
   "top_price": 0.000256190503877414,
   "n_points": 1816
+ },
+ {
+  "token": "0x48d343cae84ab737c46ce63cb74c926609eb03bb",
+  "pool": "0xedb92ff253076e2adca65b526520ebd465ee84b081021fb312056acb73622d79",
+  "x": 24.383404894207008,
+  "bottom_block": 90457952,
+  "top_block": 90473073,
+  "bottom_price": 7.055761813137639e-05,
+  "top_price": 0.0017204349712681922,
+  "n_points": 221
  },
  {
   "token": "0x96d2b15b35f43e0113a362b6d522a27a6a9d2138",
@@ -5007,7 +4967,7 @@
   "top_block": 138191268,
   "bottom_price": 2.766866055921045e-06,
   "top_price": 6.490001878066477e-05,
-  "n_points": 1717
+  "n_points": 1922
  },
  {
   "token": "0x44e11b5d8f306184b2ec97cc88fe3b8ee77d5a18",
@@ -5018,6 +4978,16 @@
   "bottom_price": 3.935085330420848e-06,
   "top_price": 9.16982057295513e-05,
   "n_points": 1200
+ },
+ {
+  "token": "0x81d6c0d6938937987027001853c74e5d3a60bc51",
+  "pool": "0xede50ec708ce825f5bb867d4b5f9d2e8cf2684af",
+  "x": 23.273912338270744,
+  "bottom_block": 146651581,
+  "top_block": 146666059,
+  "bottom_price": 5.834804762192654e-06,
+  "top_price": 0.0001357987345461965,
+  "n_points": 3483
  },
  {
   "token": "0xbffda41a2713cbf438b3197564f12feaa5ecd82c",
@@ -5038,16 +5008,6 @@
   "bottom_price": 1.4757428951146824e-05,
   "top_price": 0.00034165706723670957,
   "n_points": 1843
- },
- {
-  "token": "0xb08efb3599b2fab3df19cef1009524fd168a8fa4",
-  "pool": "0x6a8df65f0e8d93a9e9f74e08117acf9160712c0de1f33ca38dc9c2ffb3b42a0a",
-  "x": 23.02823365252446,
-  "bottom_block": 141478835,
-  "top_block": 142086853,
-  "bottom_price": 2.7805783456448604e-06,
-  "top_price": 6.403180783265976e-05,
-  "n_points": 813
  },
  {
   "token": "0x0c395ab174044813578d8eb1e21fece9c9696177",
@@ -5157,7 +5117,7 @@
   "top_block": 139231368,
   "bottom_price": 2.5169235445449605e-06,
   "top_price": 5.560678716108676e-05,
-  "n_points": 17601
+  "n_points": 17974
  },
  {
   "token": "0x3f3caef6f6e8cb98f56d5425b68da32529f8b1ce",
@@ -5217,7 +5177,7 @@
   "top_block": 138324481,
   "bottom_price": 2.5570937663619635e-06,
   "top_price": 5.526690296896153e-05,
-  "n_points": 3589
+  "n_points": 4124
  },
  {
   "token": "0x48c42923c4aed77bdabd0e29f4bfaaac29ad9f33",
@@ -5258,6 +5218,16 @@
   "bottom_price": 3.0295027044870504e-05,
   "top_price": 0.0006447310773922667,
   "n_points": 1237
+ },
+ {
+  "token": "0xe8b1f86943313e848cf5b34dfe46f1720541d60d",
+  "pool": "0x1a7bfa31d308f6802912477ec489b00c5a169400",
+  "x": 21.213845893361903,
+  "bottom_block": 145959567,
+  "top_block": 145967336,
+  "bottom_price": 5.696212137097201e-06,
+  "top_price": 0.0001208385664522777,
+  "n_points": 580
  },
  {
   "token": "0xf872aa87bd79267c6b7852e19a9ec3ef493cc8bf",
@@ -5327,7 +5297,7 @@
   "top_block": 131265492,
   "bottom_price": 2.861068044021609e-06,
   "top_price": 6.0168327650790936e-05,
-  "n_points": 1345
+  "n_points": 1365
  },
  {
   "token": "0x4e6f59f8177b48b6d03e48e00c7cfca7455a85b3",
@@ -5347,7 +5317,7 @@
   "top_block": 105518315,
   "bottom_price": 1.934010556175585e-05,
   "top_price": 0.0004044349816241017,
-  "n_points": 2984
+  "n_points": 3053
  },
  {
   "token": "0x434c832e6352bf0cfeadab8e86361a83e6d572e2",
@@ -5387,7 +5357,7 @@
   "top_block": 97859473,
   "bottom_price": 2.241683892097625e-05,
   "top_price": 0.00046756759203214754,
-  "n_points": 1457
+  "n_points": 1479
  },
  {
   "token": "0xed5297e5caf58aaeaa394e01bb997eafc35e4601",
@@ -5417,7 +5387,7 @@
   "top_block": 104422319,
   "bottom_price": 0.0003770423744274703,
   "top_price": 0.007838843821280691,
-  "n_points": 18501
+  "n_points": 18612
  },
  {
   "token": "0x1cb40f12b9a2d9429d613c21ace5ae8b662f7b0e",
@@ -5437,7 +5407,7 @@
   "top_block": 135615057,
   "bottom_price": 2.714640050961797e-06,
   "top_price": 5.6317251968549564e-05,
-  "n_points": 512
+  "n_points": 528
  },
  {
   "token": "0x1500116091eba7b5029f2e8e5eada8733de1d862",
@@ -5520,16 +5490,6 @@
   "n_points": 3872
  },
  {
-  "token": "0x41818c9696a46c4ee4e2b801d28ed98cdb2021aa",
-  "pool": "0xa6c0000c74099131d8cc73e729f988b21292e479bf28ed2c54fdb70f7f07cc2d",
-  "x": 20.542941763411854,
-  "bottom_block": 63825047,
-  "top_block": 69119471,
-  "bottom_price": 8.103569511677792e-06,
-  "top_price": 0.00016647115655415672,
-  "n_points": 517
- },
- {
   "token": "0xf4ba6db45b9720f0369d826d6f0197d9f9e01911",
   "pool": "0xe4f2e4a63fcad4c256bda1139bccdb2cb74808d7",
   "x": 20.489236297395397,
@@ -5597,6 +5557,6 @@
   "top_block": 123322358,
   "bottom_price": 1.2660411588096685e-05,
   "top_price": 0.00025440715612713277,
-  "n_points": 2550
+  "n_points": 2670
  }
 ]

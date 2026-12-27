@@ -2559,6 +2559,29 @@ lain — JANGAN disentuh).
 - Verifikasi startup 25s: `topwallet-supervisor` = **`active`**, **`NRestarts=0`**, RSS **`16 MB`**, `stage_discover` tuntas **5 detik** (`16:36:36 -> 16:36:41`), **`0` error `429`/`403`**, disk **`12G Avail`**, RAM avail `4,561 MB`.
 - **Estimasi kasar pemakaian CU**: dari puluhan juta CU/hari turun menjadi orde ratusan ribu CU/hari (jauh di bawah batas 30M CU/bulan utk 1 key free tier).
 
+## SNAPSHOT S-75 — 2026-12-27 (3 Hari Mode Hemat CU Terbukti: `RPC 8` `200 OK` / 0 Error `429`, Delta 27 Des Tuntas)
+
+### A. Validasi 3 Hari Mode Hemat CU `[VPS]` (`24 -> 27 Des`)
+- **`RPC 8` (`alch_2...bSBN`)**: **`HTTP 200 OK`** setelah 3 hari penuh — **`0` error `429`/`403`/parked** di `supervisor_pipeline.log`.
+- **`topwallet-supervisor`**: **`active`**, **`NRestarts=0`**, **`0` OOM**, **`phase="pipeline_done"`** (`cycle=8`, `last_exit=0`, `elite_export_exit=0`, selesai `2026-12-27T13:25:12Z`).
+- **Catatan kecil log**: `src.utils.github_pusher: git push failed` di VPS masih muncul per cycle (perlu dicek auth remote URL VPS kalau ingin VPS auto-push), dan `trending_scan.log` masih mencatat temp ban GMGN `429 RATE_LIMIT_BANNED` meskipun `wallet_pool.json` ter-update (`runs=1,881`, `12,448` wallets).
+- **Resource VPS**: Mem avail **`5,008 MB`**, Swap `540/2,047 MB`, Disk **`11G Avail`** (part dump sementara dibersihkan).
+
+### B. Data, Ranking, & Audit EOA Terbaru (`27 Des`)
+- **VPS full DB / `results/stats.json`**: `tokens=3,575` · `pools=3,609` · `wallets=451,007` · `swap_events=6,716,754` (`max_ts=2026-12-27 11:00:30`) · `wallets_scored=910` · `top_wallets=149` · `wallets_classified=236,455` · `labels_assigned=256,308`.
+- **`ELITE_EDGE` (`results/elite_copytrade_wallets.json`)**: **`64` wallet** (`WHALE_ASLI: 8`, `MID: 35`, `MICRO: 21`; `HUMAN_SCALPER: 49`, `SWING_TRADER: 11`, `MOONBAG_DIAMOND: 4`).
+  - Top 3: `0x73DC...69fD` (`WHALE_ASLI/MOONBAG_DIAMOND`, FIFO `$5,699.83`, lat30 no-top1 `$4,116.79`, LCB `0.7991`), `0xB2aA...1317` (`WHALE_ASLI/SWING_TRADER`, `$2,847.73`, `$2,471.48`, `0.9263`), `0x23ad...c574` (`WHALE_ASLI/MOONBAG_DIAMOND`, `$2,280.67`, `$1,718.32`, `0.6988`).
+- **Audit EOA `eth_getCode` gratis (`results/onchain_verification_20261227.json`)**: **`64/64` valid EOA** (`56` EOA murni + `8` EIP-7702 EOA, `0` CONTRACT, `0` ERR).
+
+### C. Delta Harian, Playbook, Explorer & Tests (`[PC]`, 27 Des)
+- **`scripts/post_delta_reapply.py`**: diubah dari `--mode all` menjadi `--mode contracts --top-n 2000` (0 Alchemy CU, menghindari `--mode noise` yang bergantung pada Etherscan chain 4663 nonaktif). *(Catatan: `classify_contracts_noise.py --mode contracts` masih timeout 3600s saat memanggil public RPC batch — tetap resumable & tidak menghentikan `kerucutkan.py`.)*
+- **`night_delta.py` (`exit=0`)**: dump **19,364,920 statement** (124 part MD5-verified), rebuild `451,007` wallets / `6,716,754` swaps / `11,933,385` `price_points` / `149` `wallet_scores`.
+- **`kerucutkan.py --apply`**: DB lokal **`7,154.0 MB -> 5,464.8 MB` (−1,689.2 MB)**, `wallet_labels.json`: **`187,603` wallets / `241,785` rows**.
+- **`playbook_smart_confluence.py` (`exit=0`)**: `3,609` pool, `556` pump ≥20x, `series: 2,425`, `early >=2 pump: 12,547`, **`SMART (net>0): 573` (bersih `189`)**, **`confluence: 158`**, `priced_fallback: 0` (`priced_series: 2,582,020`).
+- **`dataset.py` (`exit=0`)**: `pricing_mode="historical"`, `priced_fallback=0`, **`calibrated: 5` pool** (`1625, 1634, 1411, 1757, 2626`), `price_points=11,223,678`.
+- **Tests `[PC]`**: `.venv\Scripts\python.exe -m pytest -q` → **`130 passed, 2 warnings`**.
+
+
 
 
 

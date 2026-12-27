@@ -146,8 +146,9 @@ def main() -> int:
     conn.close()
 
     run("classify_local.py")
-    run("classify_contracts_noise.py", "--mode", "all",
-        "--top-n", "2000", "--noise-limit", "400")
+    # Contracts-only uses free Public Robinhood RPC (eth_getCode, 0 Alchemy CU)
+    # and avoids the 3600s timeout on --mode noise (Etherscan free plan disabled on chain 4663).
+    run("classify_contracts_noise.py", "--mode", "contracts", "--top-n", "2000")
     run("apply_ct_attributed.py")
     run("dedupe_generalist.py")
 

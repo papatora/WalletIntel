@@ -1,32 +1,37 @@
-# HANDOFF — STATUS TERBARU & PANDUAN SESI BERIKUTNYA (2026-12-24 / S-74)
+# HANDOFF — STATUS TERBARU & PANDUAN SESI BERIKUTNYA (2026-12-27 / S-75)
 
 > Dokumen ringkas agar sesi berikutnya langsung nyambung tanpa kehilangan konteks.
-> Detail lengkap historis dan angka terverifikasi ada di `PRE_COMPACT.md` (**S-70..S-74**) dan `docs/FIXED_LEDGER.md`.
+> Detail lengkap historis dan angka terverifikasi ada di `PRE_COMPACT.md` (**S-70..S-75**) dan `docs/FIXED_LEDGER.md`.
 
 ---
 
 ## WAJIB BACA DULU DI AWAL SESI
 
-1. `PRE_COMPACT.md` — baca **SNAPSHOT S-72, S-73, S-74** di bagian paling bawah.
+1. `PRE_COMPACT.md` — baca **SNAPSHOT S-74, S-75** di bagian paling bawah.
 2. `SECURITY_POLICY.md` — scraping/heavy pipeline = VPS only (`TOPWALLET_RUN_ENV=vps`); jangan sentuh repo luar (`CalloutTracker/`, `TokenSniper/` tetap read-only); jangan pernah pakai solver CAPTCHA/2captcha.
 3. `docs/FIXED_LEDGER.md` — daftar bug yang sudah tuntas & terverifikasi (JANGAN re-open).
 4. Konvensi laporan: selalu tag **[VPS]** (78.31.250.202, `/opt/topwallet`) atau **[PC]** (lokal Windows `C:\Users\ROG\Documents\ClaudeCode\AlphaIntel\WalletIntel`, `.venv\Scripts\python.exe`). Jangan pernah mencetak raw key `.env`. Jangan pernah meninggalkan background task berjalan saat membalas user.
 
 ---
 
-## KONDISI SAAT INI (terverifikasi 2026-12-24 23:36 WIB / S-74)
+## KONDISI SAAT INI (terverifikasi 2026-12-27 / S-75)
 
-- **GitHub PAT & Tests `[PC]` + `[VPS]`**: PAT terbaru aktif (`papatora`, `push=True, admin=True`), remote `origin main` sinkron (`83ea314`). Unit tests `.venv\Scripts\python.exe -m pytest -q`: **`130 passed, 2 warnings`**.
-- **Engine `[VPS]` kembali AKTIF dalam MODE HEMAT CU (`RPC 8` `alch_2...bSBN`)**:
-  - 6 bug pemboros CU Alchemy sudah diperbaiki & di-deploy (`83ea314`): free public RPC (`EVM_RPC_ENDPOINTS=https://rpc.mainnet.chain.robinhood.com`) dipisah dari `ALCHEMY_API_KEYS` (`RPC 8` saja), circuit breaker 24 jam pada `401/403/429 quota`, `stage_discover` reuse DB decimals + skip duplicate `token_holders()`, `enrich_wallets` pakai 1 all-token incremental fetch (`fromBlock`).
-  - Jadwal hemat `[VPS]`: `SUPERVISOR_CHECK_INTERVAL=21600` (6 jam), `ENRICH_REFRESH_LIMIT=120`, `ENRICH_MAX_PAGES_PER_WALLET=3`, `TRADER_PAGES_PER_TOKEN=1`, `MAX_TOKENS=150`, `volume_sweep.py` `0 */2 * * *`, `trending_scanner.py` `15 */3 * * *`.
-  - Startup terverifikasi: `topwallet-supervisor.service` = **`active`**, **`NRestarts=0`**, RSS **`16 MB`**, `stage_discover` tuntas **5 detik**, **`0` error `429`/`403`**, disk **`12 GB Avail`**, RAM avail **`4,561 MB`**.
-- **Data & Verifikasi Terbaru (`[VPS]` + `[PC]`)**:
-  - Baseline DB sebelum siklus `RPC 8` pertama: `max_swap = 2026-12-20 11:57:33` (`449,020` wallets, `6,660,695` swaps, `149` verified `wallet_scores`, **`64 ELITE_EDGE`**).
-  - Audit EOA `ELITE_EDGE` (`results/onchain_verification_20261224.json`): **`64/64` valid EOA (`56` EOA murni + `8` EIP-7702 EOA, `0` CONTRACT, `0` ERR)**.
-  - GMGN `wallet_pool.json`: **`12,448` wallets** (`1,853` runs, `24 Des`).
-  - Playbook `[PC]`: **`SMART (net>0): 593` (bersih `199`)**, `confluence: 145`, `priced_fallback: 0`.
-  - Explorer `dataset.py` `[PC]`: `pricing_mode="historical"`, `priced_fallback=0`, `calibrated=[]`, `price_points=11,090,528`.
+- **GitHub & Tests `[PC]`**: `origin main` sinkron dengan PAT terbaru; `.venv\Scripts\python.exe -m pytest -q` → **`130 passed, 2 warnings`**.
+- **Engine `[VPS]` SEHAT & HEMAT CU (terbukti 3 hari penuh)**:
+  - `RPC 8` (`alch_2...bSBN`): **`200 OK`**, **`0` error `429`/`403`/parked** di `supervisor_pipeline.log`.
+  - `topwallet-supervisor.service` = **`active`**, **`NRestarts=0`**, **`0` OOM**, **`phase="pipeline_done"` (`cycle=8`, `last_exit=0`, `elite_export_exit=0`)**.
+  - Resource VPS: Mem avail **`5,008 MB`**, Swap `540/2,047 MB`, Disk **`11 GB Avail`**.
+- **Data, Ranking & Verifikasi Terbaru (`27 Des`, `[VPS]` + `[PC]`)**:
+  - DB VPS & PC: **`451,007` wallets · `6,716,754` swaps · `11,933,385` `price_points` · `149` verified `wallet_scores` · `max_ts 2026-12-27 11:00:30`**.
+  - DB lokal `[PC]` pasca `kerucutkan.py`: **`5,464.8 MB` (−1,689.2 MB)**; `wallet_labels.json`: **`187,603` wallets / `241,785` rows**.
+  - **`ELITE_EDGE` (`results/elite_copytrade_wallets.json`)**: **`64` wallet** (`WHALE_ASLI: 8`, `MID: 35`, `MICRO: 21`; `HUMAN_SCALPER: 49`, `SWING_TRADER: 11`, `MOONBAG_DIAMOND: 4`).
+  - Audit EOA (`results/onchain_verification_20261227.json`): **`64/64` valid EOA (`56` EOA murni + `8` EIP-7702 EOA, `0` CONTRACT, `0` ERR)**.
+  - Playbook `[PC]`: **`SMART (net>0): 573` (bersih `189`)**, **`confluence: 158`**, `priced_fallback: 0`.
+  - Explorer `dataset.py` `[PC]`: `pricing_mode="historical"`, `priced_fallback=0`, **`calibrated: 5` pool**, `price_points=11,223,678`.
+- **Tindak Lanjut Opsional (Prioritas Rendah)**:
+  - Segarkan remote URL auth VPS agar `src.utils.github_pusher` tidak gagal push per siklus.
+  - Percepat/batasi `classify_contracts_noise.py --mode contracts` agar tidak timeout 3600s di `post_delta_reapply.py`.
+  - `trending_scan.log` masih mencatat temp ban GMGN `429 RATE_LIMIT_BANNED` meskipun `wallet_pool.json` ter-update (`runs=1,881`, `12,448` wallets).
 
 ---
 

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-27T13:24:40.533062+00:00",
+  "generated_at": "2026-12-28T14:37:52.028347+00:00",
   "methodology": "ELITE_EDGE_V1: Exact FIFO lot accounting, non-clairvoyant pricing (<=3600s gap + S-66 outlier filter, stock tokens excluded), Wilson LCB z=1.645 >= 0.45, Profit Factor >= 1.5, Leave-Top-1-Out > 0, +30s latency + 2% RT friction > 0 (total & no-top1), <=30d recency, MICRO_SCALPER_BOT (<5m / same-block) excluded, zero penalty tags.",
   "audit_summary": {
-    "total_wallets_in_db": 451007,
-    "total_swaps_in_db": 6716754,
+    "total_wallets_in_db": 451136,
+    "total_swaps_in_db": 6736805,
     "wallet_scores_in_db": 149,
-    "basic_fifo_candidates": 609,
+    "basic_fifo_candidates": 610,
     "elite_edge_count": 64,
-    "db_max_ts": "2026-12-27 11:00:30.000000"
+    "db_max_ts": "2026-12-28 08:03:33.000000"
   },
   "tier_counts": {
     "ELITE_EDGE": 64,

@@ -58,7 +58,7 @@ MAX_SWAPS_KEEP = 2      # <= ini + dormant + tanpa label khusus = noise
 KEEP_POINTS_SMALL = 400   # pool 11-100 swap: cap poin
 KEEP_POINTS_TINY = 200    # pool 1-10 swap: cap poin
 PROTECT_SWAPS = 100     # pool >100 swap: series PENUH
-MAX_WALLET_PRUNE_PCT = 60  # sanity: Tolak bila prune >60% wallet
+MAX_WALLET_PRUNE_PCT = 75  # sanity: raised 60->75 (S-76 natural aging of <=2-swap >60d dormant wallets)
 
 # label yang menyelamatkan wallet dari prune (selain bucket generik)
 KEEP_LABEL_PREFIXES_OK = {"GENERALIST", "ACTIVE_MIN", "DORMANT", "DUST"}

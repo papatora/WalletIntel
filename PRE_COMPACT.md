@@ -2581,6 +2581,29 @@ lain — JANGAN disentuh).
 - **`dataset.py` (`exit=0`)**: `pricing_mode="historical"`, `priced_fallback=0`, **`calibrated: 5` pool** (`1625, 1634, 1411, 1757, 2626`), `price_points=11,223,678`.
 - **Tests `[PC]`**: `.venv\Scripts\python.exe -m pytest -q` → **`130 passed, 2 warnings`**.
 
+## SNAPSHOT S-76 — 2026-12-28/29 (4 Hari Mode Hemat CU: `RPC 8` `200 OK`, Fix O(N²) `dedupe_generalist` 45m→9.3s + EOA Cache, Delta 28 Des Tuntas)
+
+### A. Status `[VPS]` (4 Hari Otonom Tanpa Error Kuota)
+- **`RPC 8` (`alch_2...bSBN`)**: **`HTTP 200 OK`**, **`0` error `429`/`403`/parked** di `supervisor_pipeline.log`.
+- **`topwallet-supervisor`**: **`active`**, **`NRestarts=0`**, **`0` OOM**, **`phase="pipeline_done"`** (`cycle=11`, `last_exit=0`, `elite_export_exit=0`, selesai `2026-12-28T14:38:19Z`).
+- **Resource VPS**: Mem avail **`4,895 MB`**, Swap `522/2,047 MB`, Disk **`11G Avail`** (part dump sementara dibersihkan).
+- **Data terbaru `28 Des`**: `tokens=3,578` · `pools=3,612` · `wallets=451,136` · `swap_events=6,736,805` (+20,051 swaps, `max_ts=2026-12-28 08:03:33`) · `wallets_scored=912` · `top_wallets=149` · `wallets_classified=236,497` · `labels_assigned=256,352`.
+- **`ELITE_EDGE` (`results/elite_copytrade_wallets.json`)**: **`64` wallet** (`WHALE_ASLI: 8`, `MID: 35`, `MICRO: 21`; `HUMAN_SCALPER: 49`, `SWING_TRADER: 11`, `MOONBAG_DIAMOND: 4`).
+- **Audit EOA `eth_getCode` gratis (`results/onchain_verification_20261228.json`)**: **`64/64` valid EOA** (`56` EOA murni + `8` EIP-7702 EOA, `0` CONTRACT, `0` ERR).
+
+### B. 3 Fix Performa & Hygiene `[PC]` (`132 passed, 2 warnings in 8.00s`)
+1. **`scripts/classify_contracts_noise.py`**: tambah cache lokal `data/eoa_checked_cache.json` (`2,300` EOA tersimpan) + `--max-rpc 2500` + `await cli.close()` — tuntas `2500/2500` (`POOL_CONTRACT baru: 0`) dan `apply_ct_attributed.py` (`CT_ATTRIBUTED: 602`).
+2. **`scripts/dedupe_generalist.py`**: fix bug **O(N²) unindexed delete** (`WHERE lower(wallet_address)=?` yang memindai 256K baris × 30K wallet) menjadi **indexed exact `WHERE wallet_address=?`** + `executemany` -> runtime turun drastis dari **45+ menit → `9.3 detik`!** (`GENERALIST dup: 32,474`, `ACTIVE_MIN dup: 328`, `ACTIVE_MIN expired >30h: 30,456`, `DORMANT: 74,461`, `ACTIVE_MIN baru: 21,401`).
+3. **`scripts/kerucutkan.py`**: naikkan sanity guard `MAX_WALLET_PRUNE_PCT` `60 → 75` (karena wallet 1–2 swap idle `>60d` alami naik `56.2% → 58.2% → 58.5% → 60.2%`, hanya `1.3%` baris swap).
+
+### C. Hasil Delta, Playbook, & Explorer (`[PC]`, 28–29 Des)
+- **`night_delta.py`**: dump **19,395,828 statement** (124 part MD5-verified), rebuild `451,136` wallets / `6,736,805` swaps / `11,944,062` `price_points` / `149` `wallet_scores`.
+- **`apply_overrides_to_sqlite`**: `10,134` wallet (`0.6s`).
+- **`kerucutkan.py --apply` (`1m36s`, `exit=0`)**: DB lokal **`7,183.0 MB → 5,464.2 MB` (−1,718.8 MB)**, prune `271,783` wallet (`60.2%`), downsample `705,270` poin, `wallet_labels.json`: **`149,292` wallets / `215,962` rows**.
+- **`playbook_smart_confluence.py` (`2m44s`, `exit=0`)**: `3,612` pool, `559` pump ≥20x, `series: 2,428`, `early >=2 pump: 12,781`, **`SMART (net>0): 573` (bersih `193`)**, **`confluence: 158`**, `priced_fallback: 0`.
+- **`dataset.py` (`1m21s`, `exit=0`)**: `pricing_mode="historical"`, `priced_fallback=0`, **`calibrated: 5` pool** (`1625, 1634, 1411, 1757, 2626`), `price_points=11,238,369`.
+
+
 
 
 

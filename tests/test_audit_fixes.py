@@ -592,3 +592,105 @@ async def test_stage_discover_reuses_decimals_and_skips_dup_holders(monkeypatch)
             assert counts["token_transfers"] == 1
     finally:
         await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_classify_contracts_eoa_cache_and_cap(tmp_path, monkeypatch):
+    from scripts.classify_contracts_noise import pool_contracts
+
+    db_file = tmp_path / "t.db"
+    cache_file = tmp_path / "eoa_cache.json"
+    conn = sqlite3.connect(db_file)
+    conn.execute("CREATE TABLE pools (address TEXT)")
+    conn.execute("CREATE TABLE tokens (address TEXT)")
+    conn.execute("CREATE TABLE swap_events (wallet_address TEXT)")
+    conn.execute("CREATE TABLE wallet_labels (wallet_address TEXT, label TEXT, confidence REAL, evidence TEXT, assigned_at TEXT, PRIMARY KEY (wallet_address, label))")
+    conn.executemany(
+        "INSERT INTO swap_events VALUES (?)",
+        [("0xeoa1",), ("0xeoa1",), ("0xeoa1",), ("0xeip7702",), ("0xeip7702",), ("0xctr",)],
+    )
+    conn.commit()
+
+    calls = []
+
+    class FakeRpc:
+        async def batch_call(self, reqs):
+            addrs = [params[0] for _m, params in reqs]
+            calls.append(addrs)
+            out = []
+            for a in addrs:
+                if a == "0xeoa1":
+                    out.append("0x")
+                elif a == "0xeip7702":
+                    out.append("0xef0100" + "1" * 40)
+                else:
+                    out.append("0x6080604052")
+            return out
+
+        async def close(self):
+            pass
+
+    monkeypatch.setattr("src.utils.rpc_client.EvmRpcClient", FakeRpc)
+    try:
+        # First pass capped at 2 wallets: 0xeoa1 + 0xeip7702 cached; 0xctr deferred
+        n1 = await pool_contracts(conn, top_n=10, max_rpc=2, eoa_cache_path=cache_file)
+        assert n1 == 0
+        assert calls == [["0xeoa1", "0xeip7702"]]
+        # Second pass skips cached EOAs and checks only 0xctr
+        n2 = await pool_contracts(conn, top_n=10, max_rpc=2, eoa_cache_path=cache_file)
+        assert n2 == 1
+        assert calls == [["0xeoa1", "0xeip7702"], ["0xctr"]]
+        # Third pass has nothing left to check (0 RPC calls!)
+        n3 = await pool_contracts(conn, top_n=10, max_rpc=2, eoa_cache_path=cache_file)
+        assert n3 == 0
+        assert len(calls) == 2
+        lbls = conn.execute("SELECT wallet_address, label FROM wallet_labels").fetchall()
+        assert lbls == [("0xctr", "POOL_CONTRACT")]
+    finally:
+        conn.close()
+
+
+def test_dedupe_generalist_uses_indexed_delete(tmp_path, monkeypatch):
+    from pathlib import Path
+    import scripts.dedupe_generalist as dg
+
+    db_file = tmp_path / "t.db"
+    conn = sqlite3.connect(db_file)
+    conn.execute("CREATE TABLE wallet_labels (wallet_address TEXT, label TEXT, confidence REAL, evidence TEXT, assigned_at TEXT, PRIMARY KEY (wallet_address, label))")
+    conn.execute("CREATE TABLE swap_events (wallet_address TEXT, ts TEXT)")
+    conn.executemany(
+        "INSERT INTO wallet_labels VALUES (?, ?, 0.9, '{}', '2026-12-01')",
+        [
+            ("0xStale", "ACTIVE_MIN"),
+            ("0xFresh", "ACTIVE_MIN"),
+            ("0xGenOld", "GENERALIST"),
+            ("0xGenNew", "GENERALIST"),
+        ],
+    )
+    conn.executemany(
+        "INSERT INTO swap_events VALUES (?, ?)",
+        [
+            ("0xstale", "2026-11-01 00:00:00"),
+            ("0xfresh", "2026-12-28 00:00:00"),
+            ("0xgenold", "2026-11-01 00:00:00"),
+            ("0xgennew", "2026-12-28 00:00:00"),
+            ("0xgennew", "2026-12-28 01:00:00"),
+            ("0xgennew", "2026-12-28 02:00:00"),
+        ],
+    )
+    conn.commit()
+    conn.close()
+
+    src = Path("scripts/dedupe_generalist.py").read_text(encoding="utf-8")
+    assert "where lower(wallet_address)=?" not in src.lower()
+
+    monkeypatch.setattr(dg, "DB", db_file)
+    assert dg.main() == 0
+
+    conn = sqlite3.connect(db_file)
+    lbls = set(conn.execute("SELECT wallet_address, label FROM wallet_labels").fetchall())
+    conn.close()
+    assert ("0xStale", "ACTIVE_MIN") not in lbls
+    assert ("0xFresh", "ACTIVE_MIN") in lbls
+    assert ("0xgenold", "DORMANT") in lbls
+    assert ("0xgennew", "ACTIVE_MIN") in lbls

@@ -78,18 +78,26 @@ def main() -> int:
     cutoff_ts = (ref_dt - timedelta(days=IDLE_DAYS)).strftime("%Y-%m-%d %H:%M:%S")
 
     lbls_by_w: dict[str, set[str]] = {}
-    for wa, lbl in conn.execute("select lower(wallet_address), label from wallet_labels"):
+    raw_addr_by_lower: dict[str, set[str]] = {}
+    for raw_wa, lbl in conn.execute("select wallet_address, label from wallet_labels"):
+        wa = (raw_wa or "").lower()
         lbls_by_w.setdefault(wa, set()).add(lbl)
+        raw_addr_by_lower.setdefault(wa, set()).add(raw_wa)
 
-    # Demote expired ACTIVE_MIN labels whose latest swap is older than IDLE_DAYS
+    # Demote expired ACTIVE_MIN labels using exact indexed wallet_address=? (no lower() scan!)
     stale_active = [
         a for a, sset in lbls_by_w.items()
         if "ACTIVE_MIN" in sset and swap_max.get(a, "") < cutoff_ts
     ]
     if stale_active:
+        delete_rows = [
+            (raw_a,)
+            for a in stale_active
+            for raw_a in raw_addr_by_lower.get(a, (a,))
+        ]
         conn.executemany(
-            "delete from wallet_labels where lower(wallet_address)=? and label='ACTIVE_MIN'",
-            [(a,) for a in stale_active],
+            "delete from wallet_labels where wallet_address=? and label='ACTIVE_MIN'",
+            delete_rows,
         )
         for a in stale_active:
             lbls_by_w[a].discard("ACTIVE_MIN")
@@ -99,29 +107,31 @@ def main() -> int:
         a for a, sset in lbls_by_w.items()
         if sset == {"GENERALIST"} and 1 <= swap_cnt.get(a, 0) <= 2 and swap_max.get(a, "") < cutoff_ts
     ]
-    for a in dormant:
-        conn.execute(
+    if dormant:
+        ev_dormant = json.dumps({"rule": "1-2 swap, max ts < cutoff 30d", "cutoff_ts": cutoff_ts})
+        conn.executemany(
             """insert into wallet_labels (wallet_address, label, confidence,
                  evidence, assigned_at)
                values (?, 'DORMANT', 0.9, ?, ?)
                on conflict(wallet_address, label) do nothing""",
-            (a, json.dumps({"rule": "1-2 swap, max ts < cutoff 30d",
-                            "cutoff_ts": cutoff_ts}), now))
+            [(a, ev_dormant, now) for a in dormant],
+        )
     print(f"DORMANT dicatat: {len(dormant)} wallet")
 
     active = [
         a for a, sset in lbls_by_w.items()
         if sset == {"GENERALIST"} and swap_cnt.get(a, 0) >= 3 and swap_max.get(a, "") >= cutoff_ts
     ]
-    for a in active:
-        conn.execute(
+    if active:
+        ev_active = json.dumps({"rule": ">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain",
+                                "cutoff_ts": cutoff_ts})
+        conn.executemany(
             """insert into wallet_labels (wallet_address, label, confidence,
                  evidence, assigned_at)
                values (?, 'ACTIVE_MIN', 0.9, ?, ?)
                on conflict(wallet_address, label) do nothing""",
-            (a, json.dumps({"rule": ">=3 swap & aktif <=30 hari; belum lolos klasifikasi lain",
-                            "cutoff_ts": cutoff_ts}),
-             now))
+            [(a, ev_active, now) for a in active],
+        )
     print(f"ACTIVE_MIN dicatat: {len(active)} wallet")
     conn.commit()
     conn.close()

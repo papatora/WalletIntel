@@ -23,8 +23,26 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 DB = REPO / "data" / "topwallet.db"
+EOA_CACHE = REPO / "data" / "eoa_checked_cache.json"
 PRIORITY = ("INSIDER", "CT_ATTRIBUTED", "WHALE", "WHALE_SUS", "DEV",
             "DEV_SERIAL_RUGGER", "SNIPER", "MEV_BOT", "BOT", "SNIPER_BOT")
+
+
+def _load_eoa_cache(path: Path) -> set[str]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return {str(a).lower() for a in data if a}
+    except (OSError, json.JSONDecodeError):
+        pass
+    return set()
+
+
+def _save_eoa_cache(path: Path, checked: set[str]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(sorted(checked)), encoding="utf-8")
+    tmp.replace(path)
 
 
 def upsert_label(conn, addr, label, conf, ev, now):
@@ -39,7 +57,8 @@ def upsert_label(conn, addr, label, conf, ev, now):
         (addr, label, conf, json.dumps(ev), now))
 
 
-async def pool_contracts(conn, top_n: int) -> int:
+async def pool_contracts(conn, top_n: int, max_rpc: int = 2500,
+                         eoa_cache_path: Path | None = EOA_CACHE) -> int:
     from config.settings import settings
     from src.utils.rpc_client import EvmRpcClient
 
@@ -64,14 +83,22 @@ async def pool_contracts(conn, top_n: int) -> int:
         print(f"auto-tagged infra POOL_CONTRACT: {n_infra}", flush=True)
 
     # 1. Kandidat RPC check: swap_events.usd_value is 100% NULL, rank by active swap count + labeled priority
+    eoa_checked = _load_eoa_cache(eoa_cache_path) if eoa_cache_path else set()
     top = [r[0].lower() for r in conn.execute(
         "select lower(wallet_address), count(*) c from swap_events "
         "group by 1 order by c desc limit ?", (top_n,))]
     labeled = [r[0].lower() for r in conn.execute(
         "select distinct lower(wallet_address) from wallet_labels "
         "where label in (" + ",".join("?" * len(PRIORITY)) + ")", PRIORITY)]
-    candidates = [a for a in dict.fromkeys(top + labeled) if a not in have]
-    print(f"pool-contract check: {len(candidates)} wallet", flush=True)
+    skip = have | eoa_checked
+    all_candidates = [a for a in dict.fromkeys(top + labeled) if a not in skip]
+    candidates = all_candidates[:max_rpc] if max_rpc > 0 else all_candidates
+    print(f"pool-contract check: {len(candidates)} wallet "
+          f"(pending={len(all_candidates)}, cached_eoa={len(eoa_checked)}, max_rpc={max_rpc})",
+          flush=True)
+
+    if not candidates:
+        return n_infra
 
     cli = EvmRpcClient()
     n_contract = n_infra
@@ -88,20 +115,24 @@ async def pool_contracts(conn, top_n: int) -> int:
             for a, code in zip(chunk, res):
                 code = code if isinstance(code, str) else None
                 if not code or code == "0x":
+                    eoa_checked.add(a)
                     continue
                 # S-50e audit F: EIP-7702 delegated EOA (0xef0100 + 20-byte
                 # impl = 23 byte) adalah SMART ACCOUNT, bukan kontrak pool —
                 # jangan dilabel (re-run dulu menghasilkan 561 FP).
                 if code.startswith("0xef0100") and len(code) == 48:
+                    eoa_checked.add(a)
                     continue  # S-51h: 0x + 6 hex + 40 hex = 48 chars (audit F/P0)
                 upsert_label(conn, a, "POOL_CONTRACT", 0.98,
                              {"code_len_bytes": (len(code) - 2) // 2}, now)
                 n_contract += 1
             conn.commit()
+            if eoa_cache_path:
+                _save_eoa_cache(eoa_cache_path, eoa_checked)
             print(f"  [{i + len(chunk)}/{len(candidates)}] contracts so far: {n_contract}",
                   flush=True)
     finally:
-        pass
+        await cli.close()
     return n_contract
 
 
@@ -161,7 +192,7 @@ async def main_async(args):
     conn = sqlite3.connect(DB, timeout=60)
     conn.execute("pragma busy_timeout=60000")
     if args.mode in ("contracts", "all"):
-        n = await pool_contracts(conn, args.top_n)
+        n = await pool_contracts(conn, args.top_n, max_rpc=args.max_rpc)
         print(f"POOL_CONTRACT baru: {n}")
     if args.mode in ("noise", "all"):
         n = await noise(conn, args.noise_limit, args.idle_days)
@@ -174,6 +205,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["contracts", "noise", "all"], default="all")
     ap.add_argument("--top-n", type=int, default=2000)
+    ap.add_argument("--max-rpc", type=int, default=2500)
     ap.add_argument("--noise-limit", type=int, default=400)
     ap.add_argument("--idle-days", type=int, default=30)
     args = ap.parse_args()

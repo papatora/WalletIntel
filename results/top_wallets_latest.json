@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T15:59:01.666306+00:00",
+ "generated_at": "2026-12-28T20:07:35.346811+00:00",
  "chain": "robinhood",
  "chain_id": 4663,
  "total_ranked": 149,
@@ -48,7 +48,7 @@
    "trading_style": "dip_buyer_diamond_hands_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475558"
+   "computed_at": "2026-12-28 14:18:34.028481"
   },
   {
    "rank": 2,
@@ -93,7 +93,7 @@
    "trading_style": "dip_buyer_scalper_multi_moonshot",
    "risk_flags": [],
    "cluster_id": "cluster_6b438f4f",
-   "computed_at": "2026-12-27 13:04:57.475559"
+   "computed_at": "2026-12-28 14:18:34.028482"
   },
   {
    "rank": 3,
@@ -138,7 +138,7 @@
    "trading_style": "dip_buyer_scalper_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475561"
+   "computed_at": "2026-12-28 14:18:34.028484"
   },
   {
    "rank": 4,
@@ -183,7 +183,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e111c5e3",
-   "computed_at": "2026-12-27 13:04:57.475562"
+   "computed_at": "2026-12-28 14:18:34.028485"
   },
   {
    "rank": 5,
@@ -228,7 +228,7 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_433db4c2",
-   "computed_at": "2026-12-27 13:04:57.475452"
+   "computed_at": "2026-12-28 14:18:34.028353"
   },
   {
    "rank": 6,
@@ -273,7 +273,7 @@
    "trading_style": "dip_buyer_top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475564"
+   "computed_at": "2026-12-28 14:18:34.028487"
   },
   {
    "rank": 7,
@@ -318,7 +318,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_17bbb363",
-   "computed_at": "2026-12-27 13:04:57.475565"
+   "computed_at": "2026-12-28 14:18:34.028488"
   },
   {
    "rank": 8,
@@ -363,7 +363,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475567"
+   "computed_at": "2026-12-28 14:18:34.028489"
   },
   {
    "rank": 9,
@@ -408,7 +408,7 @@
    "trading_style": "dip_buyer_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475568"
+   "computed_at": "2026-12-28 14:18:34.028491"
   },
   {
    "rank": 10,
@@ -453,7 +453,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475569"
+   "computed_at": "2026-12-28 14:18:34.028492"
   },
   {
    "rank": 11,
@@ -498,7 +498,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_0c878223",
-   "computed_at": "2026-12-27 13:04:57.475571"
+   "computed_at": "2026-12-28 14:18:34.028494"
   },
   {
    "rank": 12,
@@ -543,7 +543,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475572"
+   "computed_at": "2026-12-28 14:18:34.028495"
   },
   {
    "rank": 13,
@@ -588,7 +588,7 @@
    "trading_style": "diamond_hands_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475574"
+   "computed_at": "2026-12-28 14:18:34.028496"
   },
   {
    "rank": 14,
@@ -633,7 +633,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475575"
+   "computed_at": "2026-12-28 14:18:34.028498"
   },
   {
    "rank": 15,
@@ -678,7 +678,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475577"
+   "computed_at": "2026-12-28 14:18:34.028499"
   },
   {
    "rank": 16,
@@ -723,7 +723,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475578"
+   "computed_at": "2026-12-28 14:18:34.028501"
   },
   {
    "rank": 17,
@@ -768,7 +768,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475580"
+   "computed_at": "2026-12-28 14:18:34.028502"
   },
   {
    "rank": 18,
@@ -813,7 +813,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475581"
+   "computed_at": "2026-12-28 14:18:34.028503"
   },
   {
    "rank": 19,
@@ -858,7 +858,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475467"
+   "computed_at": "2026-12-28 14:18:34.028370"
   },
   {
    "rank": 20,
@@ -903,7 +903,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": "cluster_57de1a19",
-   "computed_at": "2026-12-27 13:04:57.475582"
+   "computed_at": "2026-12-28 14:18:34.028505"
   },
   {
    "rank": 21,
@@ -948,7 +948,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-27 13:04:57.475584"
+   "computed_at": "2026-12-28 14:18:34.028506"
   },
   {
    "rank": 22,
@@ -993,7 +993,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475585"
+   "computed_at": "2026-12-28 14:18:34.028508"
   },
   {
    "rank": 23,
@@ -1038,7 +1038,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475470"
+   "computed_at": "2026-12-28 14:18:34.028372"
   },
   {
    "rank": 24,
@@ -1083,7 +1083,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475471"
+   "computed_at": "2026-12-28 14:18:34.028374"
   },
   {
    "rank": 25,
@@ -1128,7 +1128,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475587"
+   "computed_at": "2026-12-28 14:18:34.028509"
   },
   {
    "rank": 26,
@@ -1173,7 +1173,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475473"
+   "computed_at": "2026-12-28 14:18:34.028376"
   },
   {
    "rank": 27,
@@ -1218,7 +1218,7 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-27 13:04:57.475588"
+   "computed_at": "2026-12-28 14:18:34.028510"
   },
   {
    "rank": 28,
@@ -1263,7 +1263,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475474"
+   "computed_at": "2026-12-28 14:18:34.028378"
   },
   {
    "rank": 29,
@@ -1308,7 +1308,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475590"
+   "computed_at": "2026-12-28 14:18:34.028512"
   },
   {
    "rank": 30,
@@ -1353,7 +1353,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475591"
+   "computed_at": "2026-12-28 14:18:34.028513"
   },
   {
    "rank": 31,
@@ -1398,7 +1398,7 @@
    "trading_style": "dip_buyer_diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475592"
+   "computed_at": "2026-12-28 14:18:34.028515"
   },
   {
    "rank": 32,
@@ -1443,7 +1443,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": "cluster_953c2277",
-   "computed_at": "2026-12-27 13:04:57.475594"
+   "computed_at": "2026-12-28 14:18:34.028516"
   },
   {
    "rank": 33,
@@ -1488,7 +1488,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475595"
+   "computed_at": "2026-12-28 14:18:34.028517"
   },
   {
    "rank": 34,
@@ -1533,7 +1533,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475597"
+   "computed_at": "2026-12-28 14:18:34.028519"
   },
   {
    "rank": 35,
@@ -1578,7 +1578,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475476"
+   "computed_at": "2026-12-28 14:18:34.028380"
   },
   {
    "rank": 36,
@@ -1623,7 +1623,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f3fec3e4",
-   "computed_at": "2026-12-27 13:04:57.475598"
+   "computed_at": "2026-12-28 14:18:34.028520"
   },
   {
    "rank": 37,
@@ -1668,7 +1668,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475600"
+   "computed_at": "2026-12-28 14:18:34.028522"
   },
   {
    "rank": 38,
@@ -1713,7 +1713,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475477"
+   "computed_at": "2026-12-28 14:18:34.028382"
   },
   {
    "rank": 39,
@@ -1758,7 +1758,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-27 13:04:57.475601"
+   "computed_at": "2026-12-28 14:18:34.028523"
   },
   {
    "rank": 40,
@@ -1803,7 +1803,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475479"
+   "computed_at": "2026-12-28 14:18:34.028384"
   },
   {
    "rank": 41,
@@ -1848,7 +1848,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475603"
+   "computed_at": "2026-12-28 14:18:34.028524"
   },
   {
    "rank": 42,
@@ -1893,7 +1893,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475481"
+   "computed_at": "2026-12-28 14:18:34.028385"
   },
   {
    "rank": 43,
@@ -1938,7 +1938,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-27 13:04:57.475604"
+   "computed_at": "2026-12-28 14:18:34.028526"
   },
   {
    "rank": 44,
@@ -1985,7 +1985,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": "cluster_fc91380a",
-   "computed_at": "2026-12-27 13:04:57.475606"
+   "computed_at": "2026-12-28 14:18:34.028527"
   },
   {
    "rank": 45,
@@ -2030,7 +2030,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8671b982",
-   "computed_at": "2026-12-27 13:04:57.475607"
+   "computed_at": "2026-12-28 14:18:34.028528"
   },
   {
    "rank": 46,
@@ -2075,7 +2075,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8697332c",
-   "computed_at": "2026-12-27 13:04:57.475609"
+   "computed_at": "2026-12-28 14:18:34.028530"
   },
   {
    "rank": 47,
@@ -2120,7 +2120,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475610"
+   "computed_at": "2026-12-28 14:18:34.028531"
   },
   {
    "rank": 48,
@@ -2165,7 +2165,7 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475612"
+   "computed_at": "2026-12-28 14:18:34.028532"
   },
   {
    "rank": 49,
@@ -2210,7 +2210,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475482"
+   "computed_at": "2026-12-28 14:18:34.028387"
   },
   {
    "rank": 50,
@@ -2255,7 +2255,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_6b438f4f",
-   "computed_at": "2026-12-27 13:04:57.475613"
+   "computed_at": "2026-12-28 14:18:34.028534"
   },
   {
    "rank": 51,
@@ -2300,7 +2300,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-27 13:04:57.475614"
+   "computed_at": "2026-12-28 14:18:34.028535"
   },
   {
    "rank": 52,
@@ -2345,7 +2345,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-27 13:04:57.475483"
+   "computed_at": "2026-12-28 14:18:34.028388"
   },
   {
    "rank": 53,
@@ -2390,7 +2390,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475485"
+   "computed_at": "2026-12-28 14:18:34.028398"
   },
   {
    "rank": 54,
@@ -2435,7 +2435,7 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-27 13:04:57.475616"
+   "computed_at": "2026-12-28 14:18:34.028537"
   },
   {
    "rank": 55,
@@ -2480,7 +2480,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475618"
+   "computed_at": "2026-12-28 14:18:34.028538"
   },
   {
    "rank": 56,
@@ -2525,7 +2525,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_1a799834",
-   "computed_at": "2026-12-27 13:04:57.475619"
+   "computed_at": "2026-12-28 14:18:34.028546"
   },
   {
    "rank": 57,
@@ -2570,7 +2570,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475486"
+   "computed_at": "2026-12-28 14:18:34.028400"
   },
   {
    "rank": 58,
@@ -2615,7 +2615,7 @@
    "trading_style": "dip_buyer",
    "risk_flags": [],
    "cluster_id": "cluster_57de1a19",
-   "computed_at": "2026-12-27 13:04:57.475620"
+   "computed_at": "2026-12-28 14:18:34.028547"
   },
   {
    "rank": 59,
@@ -2660,7 +2660,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475622"
+   "computed_at": "2026-12-28 14:18:34.028549"
   },
   {
    "rank": 60,
@@ -2705,7 +2705,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-27 13:04:57.475623"
+   "computed_at": "2026-12-28 14:18:34.028550"
   },
   {
    "rank": 61,
@@ -2750,7 +2750,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475625"
+   "computed_at": "2026-12-28 14:18:34.028552"
   },
   {
    "rank": 62,
@@ -2795,7 +2795,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475626"
+   "computed_at": "2026-12-28 14:18:34.028553"
   },
   {
    "rank": 63,
@@ -2840,7 +2840,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_09c895c9",
-   "computed_at": "2026-12-27 13:04:57.475628"
+   "computed_at": "2026-12-28 14:18:34.028554"
   },
   {
    "rank": 64,
@@ -2885,7 +2885,7 @@
    "trading_style": "dip_buyer_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475488"
+   "computed_at": "2026-12-28 14:18:34.028401"
   },
   {
    "rank": 65,
@@ -2930,7 +2930,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475629"
+   "computed_at": "2026-12-28 14:18:34.028556"
   },
   {
    "rank": 66,
@@ -2975,7 +2975,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475630"
+   "computed_at": "2026-12-28 14:18:34.028557"
   },
   {
    "rank": 67,
@@ -3020,7 +3020,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475632"
+   "computed_at": "2026-12-28 14:18:34.028559"
   },
   {
    "rank": 68,
@@ -3065,7 +3065,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8671b982",
-   "computed_at": "2026-12-27 13:04:57.475633"
+   "computed_at": "2026-12-28 14:18:34.028560"
   },
   {
    "rank": 69,
@@ -3110,7 +3110,7 @@
    "trading_style": "dip_buyer_diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475489"
+   "computed_at": "2026-12-28 14:18:34.028403"
   },
   {
    "rank": 70,
@@ -3155,7 +3155,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-27 13:04:57.475635"
+   "computed_at": "2026-12-28 14:18:34.028561"
   },
   {
    "rank": 71,
@@ -3200,7 +3200,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475636"
+   "computed_at": "2026-12-28 14:18:34.028563"
   },
   {
    "rank": 72,
@@ -3245,7 +3245,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475637"
+   "computed_at": "2026-12-28 14:18:34.028564"
   },
   {
    "rank": 73,
@@ -3290,7 +3290,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475639"
+   "computed_at": "2026-12-28 14:18:34.028565"
   },
   {
    "rank": 74,
@@ -3335,7 +3335,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_09c895c9",
-   "computed_at": "2026-12-27 13:04:57.475640"
+   "computed_at": "2026-12-28 14:18:34.028567"
   },
   {
    "rank": 75,
@@ -3380,7 +3380,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475642"
+   "computed_at": "2026-12-28 14:18:34.028568"
   },
   {
    "rank": 76,
@@ -3425,7 +3425,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475643"
+   "computed_at": "2026-12-28 14:18:34.028570"
   },
   {
    "rank": 77,
@@ -3470,7 +3470,7 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475645"
+   "computed_at": "2026-12-28 14:18:34.028571"
   },
   {
    "rank": 78,
@@ -3517,7 +3517,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475646"
+   "computed_at": "2026-12-28 14:18:34.028573"
   },
   {
    "rank": 79,
@@ -3562,7 +3562,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475648"
+   "computed_at": "2026-12-28 14:18:34.028574"
   },
   {
    "rank": 80,
@@ -3607,7 +3607,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f3fec3e4",
-   "computed_at": "2026-12-27 13:04:57.475649"
+   "computed_at": "2026-12-28 14:18:34.028576"
   },
   {
    "rank": 81,
@@ -3652,7 +3652,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e592a6cf",
-   "computed_at": "2026-12-27 13:04:57.475650"
+   "computed_at": "2026-12-28 14:18:34.028577"
   },
   {
    "rank": 82,
@@ -3697,7 +3697,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475652"
+   "computed_at": "2026-12-28 14:18:34.028579"
   },
   {
    "rank": 83,
@@ -3742,7 +3742,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475653"
+   "computed_at": "2026-12-28 14:18:34.028580"
   },
   {
    "rank": 84,
@@ -3787,7 +3787,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-27 13:04:57.475655"
+   "computed_at": "2026-12-28 14:18:34.028582"
   },
   {
    "rank": 85,
@@ -3834,7 +3834,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475656"
+   "computed_at": "2026-12-28 14:18:34.028583"
   },
   {
    "rank": 86,
@@ -3879,7 +3879,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475491"
+   "computed_at": "2026-12-28 14:18:34.028404"
   },
   {
    "rank": 87,
@@ -3924,7 +3924,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-27 13:04:57.475657"
+   "computed_at": "2026-12-28 14:18:34.028584"
   },
   {
    "rank": 88,
@@ -3969,7 +3969,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_c9c0b0f1",
-   "computed_at": "2026-12-27 13:04:57.475659"
+   "computed_at": "2026-12-28 14:18:34.028586"
   },
   {
    "rank": 89,
@@ -4014,7 +4014,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f94016b0",
-   "computed_at": "2026-12-27 13:04:57.475660"
+   "computed_at": "2026-12-28 14:18:34.028587"
   },
   {
    "rank": 90,
@@ -4059,7 +4059,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8671b982",
-   "computed_at": "2026-12-27 13:04:57.475662"
+   "computed_at": "2026-12-28 14:18:34.028589"
   },
   {
    "rank": 91,
@@ -4104,7 +4104,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475663"
+   "computed_at": "2026-12-28 14:18:34.028590"
   },
   {
    "rank": 92,
@@ -4149,7 +4149,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-27 13:04:57.475665"
+   "computed_at": "2026-12-28 14:18:34.028591"
   },
   {
    "rank": 93,
@@ -4194,7 +4194,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_4f46b442",
-   "computed_at": "2026-12-27 13:04:57.475492"
+   "computed_at": "2026-12-28 14:18:34.028406"
   },
   {
    "rank": 94,
@@ -4239,7 +4239,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_17bbb363",
-   "computed_at": "2026-12-27 13:04:57.475666"
+   "computed_at": "2026-12-28 14:18:34.028593"
   },
   {
    "rank": 95,
@@ -4284,7 +4284,7 @@
    "trading_style": "dip_buyer_top_seller_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_6b438f4f",
-   "computed_at": "2026-12-27 13:04:57.475667"
+   "computed_at": "2026-12-28 14:18:34.028594"
   },
   {
    "rank": 96,
@@ -4329,7 +4329,7 @@
    "trading_style": "dip_buyer_diamond_hands_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475494"
+   "computed_at": "2026-12-28 14:18:34.028407"
   },
   {
    "rank": 97,
@@ -4374,7 +4374,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475669"
+   "computed_at": "2026-12-28 14:18:34.028595"
   },
   {
    "rank": 98,
@@ -4419,7 +4419,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_61f8cc88",
-   "computed_at": "2026-12-27 13:04:57.475670"
+   "computed_at": "2026-12-28 14:18:34.028597"
   },
   {
    "rank": 99,
@@ -4464,7 +4464,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_00e3b663",
-   "computed_at": "2026-12-27 13:04:57.475672"
+   "computed_at": "2026-12-28 14:18:34.028598"
   },
   {
    "rank": 100,
@@ -4509,7 +4509,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e111c5e3",
-   "computed_at": "2026-12-27 13:04:57.475673"
+   "computed_at": "2026-12-28 14:18:34.028600"
   },
   {
    "rank": 101,
@@ -4554,7 +4554,7 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475675"
+   "computed_at": "2026-12-28 14:18:34.028601"
   },
   {
    "rank": 102,
@@ -4599,7 +4599,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475676"
+   "computed_at": "2026-12-28 14:18:34.028602"
   },
   {
    "rank": 103,
@@ -4644,7 +4644,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_f3fec3e4",
-   "computed_at": "2026-12-27 13:04:57.475677"
+   "computed_at": "2026-12-28 14:18:34.028604"
   },
   {
    "rank": 104,
@@ -4689,7 +4689,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475495"
+   "computed_at": "2026-12-28 14:18:34.028409"
   },
   {
    "rank": 105,
@@ -4734,7 +4734,7 @@
    "trading_style": "dip_buyer_diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475679"
+   "computed_at": "2026-12-28 14:18:34.028606"
   },
   {
    "rank": 106,
@@ -4779,7 +4779,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_8a5bce7b",
-   "computed_at": "2026-12-27 13:04:57.475680"
+   "computed_at": "2026-12-28 14:18:34.028608"
   },
   {
    "rank": 107,
@@ -4824,7 +4824,7 @@
    "trading_style": "dip_buyer_scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475496"
+   "computed_at": "2026-12-28 14:18:34.028411"
   },
   {
    "rank": 108,
@@ -4869,7 +4869,7 @@
    "trading_style": "diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475498"
+   "computed_at": "2026-12-28 14:18:34.028412"
   },
   {
    "rank": 109,
@@ -4916,7 +4916,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475682"
+   "computed_at": "2026-12-28 14:18:34.028610"
   },
   {
    "rank": 110,
@@ -4961,7 +4961,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475499"
+   "computed_at": "2026-12-28 14:18:34.028414"
   },
   {
    "rank": 111,
@@ -5006,7 +5006,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_ba1dff15",
-   "computed_at": "2026-12-27 13:04:57.475501"
+   "computed_at": "2026-12-28 14:18:34.028415"
   },
   {
    "rank": 112,
@@ -5051,7 +5051,7 @@
    "trading_style": "top_seller",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475502"
+   "computed_at": "2026-12-28 14:18:34.028417"
   },
   {
    "rank": 113,
@@ -5096,7 +5096,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475503"
+   "computed_at": "2026-12-28 14:18:34.028418"
   },
   {
    "rank": 114,
@@ -5141,7 +5141,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475505"
+   "computed_at": "2026-12-28 14:18:34.028420"
   },
   {
    "rank": 115,
@@ -5186,7 +5186,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475506"
+   "computed_at": "2026-12-28 14:18:34.028421"
   },
   {
    "rank": 116,
@@ -5233,7 +5233,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": "cluster_4502ec58",
-   "computed_at": "2026-12-27 13:04:57.475508"
+   "computed_at": "2026-12-28 14:18:34.028423"
   },
   {
    "rank": 117,
@@ -5278,7 +5278,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475509"
+   "computed_at": "2026-12-28 14:18:34.028424"
   },
   {
    "rank": 118,
@@ -5325,7 +5325,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": "cluster_4502ec58",
-   "computed_at": "2026-12-27 13:04:57.475511"
+   "computed_at": "2026-12-28 14:18:34.028426"
   },
   {
    "rank": 119,
@@ -5370,7 +5370,7 @@
    "trading_style": "top_seller_scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475512"
+   "computed_at": "2026-12-28 14:18:34.028427"
   },
   {
    "rank": 120,
@@ -5415,7 +5415,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475514"
+   "computed_at": "2026-12-28 14:18:34.028429"
   },
   {
    "rank": 121,
@@ -5460,7 +5460,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475515"
+   "computed_at": "2026-12-28 14:18:34.028430"
   },
   {
    "rank": 122,
@@ -5505,7 +5505,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_17bbb363",
-   "computed_at": "2026-12-27 13:04:57.475517"
+   "computed_at": "2026-12-28 14:18:34.028432"
   },
   {
    "rank": 123,
@@ -5550,7 +5550,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475518"
+   "computed_at": "2026-12-28 14:18:34.028433"
   },
   {
    "rank": 124,
@@ -5595,7 +5595,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475519"
+   "computed_at": "2026-12-28 14:18:34.028435"
   },
   {
    "rank": 125,
@@ -5640,7 +5640,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475521"
+   "computed_at": "2026-12-28 14:18:34.028436"
   },
   {
    "rank": 126,
@@ -5685,7 +5685,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475523"
+   "computed_at": "2026-12-28 14:18:34.028438"
   },
   {
    "rank": 127,
@@ -5730,7 +5730,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475524"
+   "computed_at": "2026-12-28 14:18:34.028439"
   },
   {
    "rank": 128,
@@ -5775,7 +5775,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475525"
+   "computed_at": "2026-12-28 14:18:34.028441"
   },
   {
    "rank": 129,
@@ -5822,7 +5822,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475527"
+   "computed_at": "2026-12-28 14:18:34.028443"
   },
   {
    "rank": 130,
@@ -5867,7 +5867,7 @@
    "trading_style": "diamond_hands_multi_moonshot",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475528"
+   "computed_at": "2026-12-28 14:18:34.028451"
   },
   {
    "rank": 131,
@@ -5912,7 +5912,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475530"
+   "computed_at": "2026-12-28 14:18:34.028452"
   },
   {
    "rank": 132,
@@ -5957,7 +5957,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475531"
+   "computed_at": "2026-12-28 14:18:34.028454"
   },
   {
    "rank": 133,
@@ -6002,7 +6002,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475533"
+   "computed_at": "2026-12-28 14:18:34.028455"
   },
   {
    "rank": 134,
@@ -6047,7 +6047,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475534"
+   "computed_at": "2026-12-28 14:18:34.028457"
   },
   {
    "rank": 135,
@@ -6092,7 +6092,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475536"
+   "computed_at": "2026-12-28 14:18:34.028458"
   },
   {
    "rank": 136,
@@ -6137,7 +6137,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475537"
+   "computed_at": "2026-12-28 14:18:34.028460"
   },
   {
    "rank": 137,
@@ -6182,7 +6182,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475539"
+   "computed_at": "2026-12-28 14:18:34.028461"
   },
   {
    "rank": 138,
@@ -6227,7 +6227,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475540"
+   "computed_at": "2026-12-28 14:18:34.028463"
   },
   {
    "rank": 139,
@@ -6272,7 +6272,7 @@
    "trading_style": "generalist",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475542"
+   "computed_at": "2026-12-28 14:18:34.028464"
   },
   {
    "rank": 140,
@@ -6317,7 +6317,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475543"
+   "computed_at": "2026-12-28 14:18:34.028465"
   },
   {
    "rank": 141,
@@ -6362,7 +6362,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475545"
+   "computed_at": "2026-12-28 14:18:34.028467"
   },
   {
    "rank": 142,
@@ -6407,7 +6407,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475546"
+   "computed_at": "2026-12-28 14:18:34.028469"
   },
   {
    "rank": 143,
@@ -6452,7 +6452,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_145f7950",
-   "computed_at": "2026-12-27 13:04:57.475547"
+   "computed_at": "2026-12-28 14:18:34.028470"
   },
   {
    "rank": 144,
@@ -6497,7 +6497,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475549"
+   "computed_at": "2026-12-28 14:18:34.028471"
   },
   {
    "rank": 145,
@@ -6544,7 +6544,7 @@
     "WASH_PAIR"
    ],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475550"
+   "computed_at": "2026-12-28 14:18:34.028473"
   },
   {
    "rank": 146,
@@ -6589,7 +6589,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475552"
+   "computed_at": "2026-12-28 14:18:34.028475"
   },
   {
    "rank": 147,
@@ -6634,7 +6634,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475553"
+   "computed_at": "2026-12-28 14:18:34.028476"
   },
   {
    "rank": 148,
@@ -6679,7 +6679,7 @@
    "trading_style": "diamond_hands",
    "risk_flags": [],
    "cluster_id": null,
-   "computed_at": "2026-12-27 13:04:57.475555"
+   "computed_at": "2026-12-28 14:18:34.028478"
   },
   {
    "rank": 149,
@@ -6724,7 +6724,7 @@
    "trading_style": "scalper",
    "risk_flags": [],
    "cluster_id": "cluster_e02f424d",
-   "computed_at": "2026-12-27 13:04:57.475556"
+   "computed_at": "2026-12-28 14:18:34.028480"
   }
  ]
 }

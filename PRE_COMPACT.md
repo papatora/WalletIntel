@@ -2603,6 +2603,27 @@ lain — JANGAN disentuh).
 - **`playbook_smart_confluence.py` (`2m44s`, `exit=0`)**: `3,612` pool, `559` pump ≥20x, `series: 2,428`, `early >=2 pump: 12,781`, **`SMART (net>0): 573` (bersih `193`)**, **`confluence: 158`**, `priced_fallback: 0`.
 - **`dataset.py` (`1m21s`, `exit=0`)**: `pricing_mode="historical"`, `priced_fallback=0`, **`calibrated: 5` pool** (`1625, 1634, 1411, 1757, 2626`), `price_points=11,238,369`.
 
+## SNAPSHOT S-77 — 2026-12-29 (5 Hari `RPC 8` Stabil / 13 Siklus, `ELITE_EDGE` 64→65, `night_delta` Turun ke `1h5m`)
+
+### A. Status `[VPS]` (`2026-12-29 08:26 UTC` / `15:26 WIB`)
+- **`RPC 8` (`alch_2...bSBN`)**: **`HTTP 200 OK`**, **`0` error `429`/`403`/parked** di **13 siklus / 5 hari penuh**.
+- **`topwallet-supervisor`**: **`active`**, **`NRestarts=0`**, **`0` OOM**, **`phase="pipeline_done"`** (`cycle=13`, `last_exit=0`, `elite_export_exit=0`).
+- **Resource VPS**: Mem avail **`4,934 MB`**, Swap `629/2,047 MB`, Disk **`11G Avail`** (part dump sementara dibersihkan).
+- **Data `29 Des`**: `tokens=3,582` · `pools=3,616` · `wallets=451,329` (+193) · `swap_events=6,748,804` (+11,999, `max_ts=2026-12-29 05:40:18`) · `wallets_scored=916` · `top_wallets=148` · `wallets_classified=236,568` · `labels_assigned=256,426`.
+- **`ELITE_EDGE` (`results/elite_copytrade_wallets.json`)**: naik **`64 → 65` wallet** (`WHALE_ASLI: 8`, `MID: 36`, `MICRO: 21`; `HUMAN_SCALPER: 50`, `SWING_TRADER: 11`, `MOONBAG_DIAMOND: 4`).
+  - **Wallet baru #65**: **`0x51A84a9B5dA62a7BdBEdA577347A7C0C7C5464B9`** (`MID / HUMAN_SCALPER`, pure EOA) — FIFO `$622.50`, lat30 no-top1 `$202.54`, LCB `0.4820`, PF `7.9854`, `16` closed.
+- **Audit EOA `eth_getCode` gratis (`results/onchain_verification_20261229.json`)**: **`65/65` valid EOA** (`57` EOA murni + `8` EIP-7702 EOA, `0` CONTRACT, `0` ERR).
+
+### B. Delta Harian `[PC]` (`1h5m46s`, `post_delta_reapply` `559s` Tanpa Timeout!)
+- **`scripts/post_delta_reapply.py`**: fix 1 baris `sys.path.insert(0, str(REPO))` untuk `ModuleNotFoundError: No module named 'src'` saat `apply_overrides_to_sqlite`.
+- **`night_delta.py` (`exit=0`)**: dump **19,435,397 statement** (124 part MD5-verified), rebuild `451,329` wallets / `6,748,804` swaps / `11,971,356` `price_points` / `148` `wallet_scores`.
+- **`post_delta_reapply.py` (`559s`)**: `classify_local` `+1,014`, `classify_contracts_noise` `2500/2500` (**`POOL_CONTRACT baru: 2`**), `apply_ct_attributed` `602`, `dedupe_generalist` mulus (`DORMANT: 50,199`, `ACTIVE_MIN baru: 63`); `apply_overrides_to_sqlite` diterapkan manual pasca fix `sys.path` (`10,134` wallet).
+- **`kerucutkan.py --apply` (`164s`, `exit=0`)**: DB lokal **`7,196.2 MB → 5,471.7 MB` (−1,724.5 MB)**, `wallet_labels.json`: **`178,531` wallets / `200,437` rows**, `top_wallets_latest`: `148`.
+- **`playbook_smart_confluence.py` (`4m24s`, `exit=0`)**: `3,616` pool, `560` pump ≥20x, `series: 2,439`, `early >=2 pump: 12,801`, **`SMART (net>0): 575` (bersih `195`)**, **`confluence: 158`**, `priced_fallback: 0`.
+- **`dataset.py` (`2m11s`, `exit=0`)**: `pricing_mode="historical"`, `priced_fallback=0`, **`calibrated: 5` pool** (`1491, 1625, 2595, 1634, 1757`), `price_points=11,265,060`.
+- **Tests `[PC]`**: `.venv\Scripts\python.exe -m pytest -q` → **`132 passed, 2 warnings in 15.51s`**.
+
+
 
 
 

@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-28T14:29:19.038167+00:00",
+  "updated_at": "2026-12-29T08:17:32.932430+00:00",
   "chain": "robinhood",
   "chain_id": 4663,
   "stage_counts": {
-    "tokens_in_db": 3578,
-    "pools_in_db": 3612,
-    "wallets_in_db": 451136,
-    "swap_events": 6736805,
-    "wallets_scored": 912,
-    "wallets_excluded": 10353,
-    "wallets_classified": 236497,
-    "labels_assigned": 256352
+    "tokens_in_db": 3582,
+    "pools_in_db": 3616,
+    "wallets_in_db": 451329,
+    "swap_events": 6748804,
+    "wallets_scored": 916,
+    "wallets_excluded": 10396,
+    "wallets_classified": 236568,
+    "labels_assigned": 256426
   },
-  "top_wallets_count": 149,
-  "run_duration_seconds": 2068.7,
+  "top_wallets_count": 148,
+  "run_duration_seconds": 2197.0,
   "config": {
     "lookback_days": 70,
     "min_positions": 5,
